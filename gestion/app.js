@@ -645,7 +645,7 @@ async function changeNews(id, fn, message) {
   throw new Error('Otra persona estaba cambiando las noticias. Inténtalo de nuevo.');
 }
 
-const slugify = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 70).replace(/-$/, '');
+const slugify = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').replace(/^(.{70}).*$/, (m, c) => m[70] === '-' ? c : c.replace(/-[^-]*$/, ''));
 const MESES_ES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
 const fechaLarga = iso => { if (!iso) return ''; const [y, m, d] = iso.slice(0, 10).split('-'); return `${+d} de ${MESES_ES[+m - 1]} de ${y}`; };
 
