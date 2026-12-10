@@ -1,0 +1,759 @@
+/* CETA · Gestión — ceta.aero/gestion
+   Los datos se guardan cifrados en un archivo del PC del usuario (ver vault.js).
+   Nada se envía a ningún servidor. */
+const $ = (s, el = document) => el.querySelector(s);
+const uid = () => Math.random().toString(36).slice(2, 10);
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const eur = n => new Intl.NumberFormat('es-ES', { style: 'currency', currency: 'EUR' }).format(n || 0);
+const r2 = n => Math.round((n + Number.EPSILON) * 100) / 100;
+const today = () => new Date().toISOString().slice(0, 10);
+const addDays = (d, n) => { const x = new Date(d); x.setDate(x.getDate() + n); return x.toISOString().slice(0, 10); };
+const fdate = d => d ? d.split('-').reverse().join('/') : '';
+
+/* ---------------- datos ---------------- */
+function seed() {
+  return {
+    emisores: [
+      {
+        id: 'ceta', nombre: 'COMPAÑÍA ESPAÑOLA DE TÉCNICA AERONÁUTICA, S.A.', cif: 'A28102341',
+        direccion: 'Calle Cañas, 7 - Nave Ent.', cp: '28043', ciudad: 'Madrid', pais: 'España',
+        email: '', telefono: '', web: 'www.ceta.aero', logo: '../IMAGENES/LOGO_AZUL.png', serie: 'CETA',
+        pie: 'Compañía Española de Técnica Aeronáutica, S.A. · CIF A28102341 · Inscrita en el Registro Mercantil de Madrid',
+        cuentas: [{ id: uid(), banco: '', iban: '', swift: '' }]
+      },
+      {
+        id: 'delta', nombre: 'DELTA', cif: '', direccion: '', cp: '', ciudad: '', pais: 'España',
+        email: '', telefono: '', web: '', logo: '', serie: 'DELTA', pie: '',
+        cuentas: [{ id: uid(), banco: '', iban: '', swift: '' }]
+      }
+    ],
+    clientes: [
+      { id: uid(), nombre: 'EAE', cif: '', direccion: '', cp: '', ciudad: '', pais: 'España', email: '', referencia: 'Contrato 20256222' }
+    ],
+    facturas: [],
+    draft: null
+  };
+}
+let db = null;
+
+/* ---- guardado: en cola, para no escribir el archivo dos veces a la vez ---- */
+let saveTimer = null, writing = null, dirty = false;
+function setSaveState(txt, err) { const s = $('#save-state'); s.textContent = txt; s.classList.toggle('err', !!err); }
+function writeNow() {
+  clearTimeout(saveTimer); saveTimer = null;
+  if (writing) { dirty = true; return writing; }
+  dirty = false; setSaveState('Guardando…');
+  writing = (async () => {
+    if (!(await checkWrite())) return;
+    await Vault.save(db);
+    setSaveState('Guardado ✓');
+  })()
+    .catch(e => { setSaveState('No se ha podido guardar', true); toast('No se pudo guardar: ' + e.message); })
+    .finally(() => { writing = null; if (dirty) writeNow(); });
+  return writing;
+}
+/* Si el navegador aún no deja escribir en el archivo, se muestra un botón para permitirlo. */
+async function checkWrite() {
+  if (!(await Vault.needsWritePermission())) return true;
+  const s = $('#save-state'); s.classList.remove('err');
+  s.innerHTML = '<button class="btn small red" id="perm-btn">Permitir guardar cambios</button>';
+  $('#perm-btn').onclick = async () => { if ((await Vault.askWritePermission()) === 'granted') writeNow(); };
+  return false;
+}
+const save = () => { if (!db) return; setSaveState('Cambios sin guardar'); clearTimeout(saveTimer); saveTimer = setTimeout(writeNow, 500); };
+window.addEventListener('beforeunload', e => { if (saveTimer || writing) { writeNow(); e.preventDefault(); e.returnValue = ''; } });
+
+const emisor = id => db.emisores.find(e => e.id === id);
+const cliente = id => db.clientes.find(c => c.id === id);
+
+function nextNumber(emisorId, fecha, exceptId) {
+  const e = emisor(emisorId); if (!e) return '';
+  const prefix = `${e.serie || 'F'}-${(fecha || today()).slice(0, 4)}-`;
+  const max = db.facturas
+    .filter(f => f.emisorId === emisorId && f.id !== exceptId && f.numero.startsWith(prefix))
+    .map(f => parseInt(f.numero.slice(prefix.length), 10) || 0)
+    .reduce((a, b) => Math.max(a, b), 0);
+  return prefix + String(max + 1).padStart(3, '0');
+}
+
+function newDraft(base) {
+  const e = db.emisores[0];
+  const d = {
+    id: null, emisorId: e?.id, cuentaId: e?.cuentas[0]?.id, clienteId: db.clientes[0]?.id || '',
+    fecha: today(), vencimiento: addDays(today(), 30), referencia: db.clientes[0]?.referencia || '',
+    formaPago: 'Transferencia bancaria', retencion: 0, notas: '', numeroManual: false,
+    lineas: [{ concepto: '', cantidad: 1, precio: 0, iva: 21 }], estado: 'pendiente'
+  };
+  if (base) Object.assign(d, structuredClone(base), { id: null, numeroManual: false, estado: 'pendiente', fecha: today(), vencimiento: addDays(today(), 30) });
+  d.numero = nextNumber(d.emisorId, d.fecha);
+  return d;
+}
+
+function totals(f) {
+  const porIva = {};
+  let base = 0;
+  for (const l of f.lineas) {
+    const imp = r2((+l.cantidad || 0) * (+l.precio || 0));
+    base += imp;
+    porIva[l.iva] = (porIva[l.iva] || 0) + imp;
+  }
+  base = r2(base);
+  const ivas = Object.entries(porIva).map(([tipo, b]) => ({ tipo: +tipo, base: r2(b), cuota: r2(b * tipo / 100) }));
+  const ivaTotal = r2(ivas.reduce((a, i) => a + i.cuota, 0));
+  const ret = r2(base * (+f.retencion || 0) / 100);
+  return { base, ivas, ivaTotal, ret, total: r2(base + ivaTotal - ret) };
+}
+
+/* ---------------- factura (vista A4) ---------------- */
+function invoiceHTML(f) {
+  const e = emisor(f.emisorId) || {};
+  const c = cliente(f.clienteId) || {};
+  const cta = (e.cuentas || []).find(x => x.id === f.cuentaId);
+  const t = totals(f);
+  const addr = o => [o.direccion, [o.cp, o.ciudad].filter(Boolean).join(' '), o.pais].filter(Boolean).map(esc).join('<br>');
+  return `
+  <div class="inv">
+    <div class="inv-top">
+      ${e.logo ? `<img class="inv-logo" src="${esc(e.logo)}">` : `<div class="inv-logo-empty">${esc(e.nombre || '')}</div>`}
+      <div class="inv-title"><h1>FACTURA</h1><div class="num">Nº <b>${esc(f.numero)}</b></div></div>
+    </div>
+    <div class="inv-bar"></div>
+    <div class="inv-parties">
+      <div><h4>Emisor</h4>
+        <div class="name">${esc(e.nombre)}</div>
+        <p>${e.cif ? 'CIF: ' + esc(e.cif) + '<br>' : ''}${addr(e)}
+        ${e.telefono ? '<br>Tel. ' + esc(e.telefono) : ''}${e.email ? '<br>' + esc(e.email) : ''}${e.web ? '<br>' + esc(e.web) : ''}</p>
+      </div>
+      <div><h4>Facturar a</h4>
+        <div class="name">${esc(c.nombre || '—')}</div>
+        <p>${c.cif ? 'CIF: ' + esc(c.cif) + '<br>' : ''}${addr(c)}${c.email ? '<br>' + esc(c.email) : ''}</p>
+      </div>
+    </div>
+    <div class="inv-meta">
+      <div><h4>Fecha</h4>${fdate(f.fecha)}</div>
+      <div><h4>Vencimiento</h4>${fdate(f.vencimiento) || '—'}</div>
+      <div><h4>Referencia</h4>${esc(f.referencia) || '—'}</div>
+      <div><h4>Forma de pago</h4>${esc(f.formaPago) || '—'}</div>
+    </div>
+    <table>
+      <thead><tr><th>Concepto</th><th class="r">Cant.</th><th class="r">Precio</th><th class="r">IVA</th><th class="r">Importe</th></tr></thead>
+      <tbody>${f.lineas.map(l => `<tr><td>${esc(l.concepto) || '&nbsp;'}</td><td class="r">${esc(l.cantidad)}</td><td class="r">${eur(+l.precio)}</td><td class="r">${l.iva}%</td><td class="r">${eur(r2((+l.cantidad || 0) * (+l.precio || 0)))}</td></tr>`).join('')}</tbody>
+    </table>
+    <div class="inv-totals">
+      <div><span>Base imponible</span><span>${eur(t.base)}</span></div>
+      ${t.ivas.map(i => `<div><span>IVA ${i.tipo}%${t.ivas.length > 1 ? ' s/ ' + eur(i.base) : ''}</span><span>${eur(i.cuota)}</span></div>`).join('')}
+      ${+f.retencion ? `<div><span>Retención IRPF ${f.retencion}%</span><span>−${eur(t.ret)}</span></div>` : ''}
+      <div class="total"><span>TOTAL</span><span>${eur(t.total)}</span></div>
+    </div>
+    ${cta && cta.iban ? `<div class="inv-pay"><h4>Datos para la transferencia</h4>
+      ${cta.banco ? esc(cta.banco) + '<br>' : ''}<span class="iban">${esc(cta.iban)}</span>${cta.swift ? '<br>SWIFT/BIC: ' + esc(cta.swift) : ''}
+      <br>Concepto: ${esc(f.numero)}</div>` : ''}
+    ${f.notas ? `<div class="inv-notes">${esc(f.notas)}</div>` : ''}
+    <div class="inv-foot">${esc(e.pie || '')}</div>
+  </div>`;
+}
+
+function printInvoice(f) {
+  $('#print-area').innerHTML = invoiceHTML(f);
+  const prev = document.title;
+  document.title = `Factura ${f.numero} - ${cliente(f.clienteId)?.nombre || ''}`.trim();
+  const imgs = [...$('#print-area').querySelectorAll('img')];
+  Promise.all(imgs.map(i => i.complete ? 0 : new Promise(r => { i.onload = i.onerror = r; }))).then(() => {
+    window.print();
+    document.title = prev;
+  });
+}
+
+/* ---------------- vistas ---------------- */
+let view = 'editor';
+function go(v) {
+  view = v;
+  document.querySelectorAll('.topbar nav button').forEach(b => b.classList.toggle('active', b.dataset.view === v));
+  render();
+}
+document.querySelectorAll('.topbar nav button').forEach(b => b.onclick = () => go(b.dataset.view));
+
+function render() {
+  ({ editor: renderEditor, facturas: renderFacturas, empresas: renderEmpresas, clientes: renderClientes, noticias: renderNoticias, ajustes: renderAjustes })[view]();
+}
+
+/* ----- editor ----- */
+function renderEditor() {
+  const d = db.draft;
+  const e = emisor(d.emisorId) || db.emisores[0];
+  $('#view').innerHTML = `
+  <div class="editor">
+    <div class="editor-form">
+      <div class="card">
+        <h3>${d.id ? 'Editando ' + esc(d.numero) : 'Nueva factura'}</h3>
+        <div class="row">
+          <div><label>Empresa que factura</label><select data-k="emisorId">${db.emisores.map(x => `<option value="${x.id}" ${x.id === d.emisorId ? 'selected' : ''}>${esc(x.serie || x.nombre)}</option>`).join('')}</select></div>
+          <div><label>Cliente</label><select data-k="clienteId"><option value="">— elegir —</option>${db.clientes.map(x => `<option value="${x.id}" ${x.id === d.clienteId ? 'selected' : ''}>${esc(x.nombre)}</option>`).join('')}</select></div>
+        </div>
+        <div class="row three">
+          <div><label>Nº factura</label><input data-k="numero" value="${esc(d.numero)}"></div>
+          <div><label>Fecha</label><input type="date" data-k="fecha" value="${d.fecha}"></div>
+          <div><label>Vencimiento</label><input type="date" data-k="vencimiento" value="${d.vencimiento}"></div>
+        </div>
+        <div class="row">
+          <div><label>Referencia / contrato</label><input data-k="referencia" value="${esc(d.referencia)}" placeholder="Ej. Contrato 20256222"></div>
+          <div><label>Forma de pago</label><input data-k="formaPago" value="${esc(d.formaPago)}"></div>
+        </div>
+        <div class="field"><label>Cuenta para la transferencia</label>
+          <select data-k="cuentaId">${(e.cuentas || []).map(c => `<option value="${c.id}" ${c.id === d.cuentaId ? 'selected' : ''}>${esc(c.banco || 'Cuenta')} · ${esc(c.iban || 'sin IBAN — rellénalo en Empresas')}</option>`).join('')}</select>
+        </div>
+      </div>
+
+      <div class="card lines">
+        <h3>Conceptos</h3>
+        ${d.lineas.map((l, i) => `
+          <div class="line">
+            <textarea data-line="${i}" data-f="concepto" rows="2" placeholder="Concepto">${esc(l.concepto)}</textarea>
+            <div><label>Cant.</label><input data-line="${i}" data-f="cantidad" type="number" step="any" value="${l.cantidad}"></div>
+            <div><label>Precio unitario €</label><input data-line="${i}" data-f="precio" type="number" step="0.01" value="${l.precio}"></div>
+            <div><label>IVA</label><select data-line="${i}" data-f="iva">${[21, 10, 4, 0].map(v => `<option ${+l.iva === v ? 'selected' : ''} value="${v}">${v}%</option>`).join('')}</select></div>
+            <button class="btn ghost small" data-del-line="${i}" title="Quitar">✕</button>
+          </div>`).join('')}
+        <button class="btn small" id="add-line">+ Añadir concepto</button>
+        <div class="row" style="margin-top:16px">
+          <div><label>Retención IRPF %</label><input type="number" step="any" data-k="retencion" value="${d.retencion}"><div class="hint">Alquileres a empresas: normalmente 19%</div></div>
+          <div></div>
+        </div>
+        <div class="field"><label>Notas</label><textarea data-k="notas" rows="2">${esc(d.notas)}</textarea></div>
+      </div>
+
+      <div class="actions">
+        <button class="btn primary" id="save">Guardar</button>
+        <button class="btn red" id="pdf">Descargar PDF</button>
+        <button class="btn" id="new">Nueva en blanco</button>
+      </div>
+    </div>
+    <div class="preview-wrap" id="preview">${invoiceHTML(d)}</div>
+  </div>`;
+
+  const v = $('#view');
+  v.oninput = ev => {
+    const t = ev.target;
+    if (t.dataset.k) {
+      const k = t.dataset.k;
+      d[k] = k === 'retencion' ? (t.value === '' ? 0 : +t.value) : t.value;
+      if (k === 'numero') d.numeroManual = true;
+      if (k === 'fecha' && !d.numeroManual) { d.numero = nextNumber(d.emisorId, d.fecha, d.id); $('[data-k=numero]').value = d.numero; }
+    } else if (t.dataset.line) {
+      const l = d.lineas[+t.dataset.line];
+      l[t.dataset.f] = t.dataset.f === 'concepto' ? t.value : t.value;
+    }
+    save(); $('#preview').innerHTML = invoiceHTML(d);
+  };
+  v.onchange = ev => {
+    const k = ev.target.dataset.k;
+    if (k === 'emisorId') {
+      const ne = emisor(d.emisorId); d.cuentaId = ne?.cuentas[0]?.id;
+      if (!d.numeroManual) d.numero = nextNumber(d.emisorId, d.fecha, d.id);
+      save(); renderEditor();
+    }
+    if (k === 'clienteId') {
+      const c = cliente(d.clienteId); if (c?.referencia && !d.referencia) d.referencia = c.referencia;
+      save(); renderEditor();
+    }
+  };
+  v.onclick = ev => {
+    const t = ev.target;
+    if (t.id === 'add-line') { d.lineas.push({ concepto: '', cantidad: 1, precio: 0, iva: d.lineas.at(-1)?.iva ?? 21 }); save(); renderEditor(); }
+    if (t.dataset.delLine) { d.lineas.splice(+t.dataset.delLine, 1); if (!d.lineas.length) d.lineas.push({ concepto: '', cantidad: 1, precio: 0, iva: 21 }); save(); renderEditor(); }
+    if (t.id === 'save') saveDraft();
+    if (t.id === 'pdf') { if (saveDraft(true)) printInvoice(db.facturas.find(f => f.id === db.draft.id)); }
+    if (t.id === 'new') { db.draft = newDraft(); save(); renderEditor(); }
+  };
+}
+
+function saveDraft(quiet) {
+  const d = db.draft;
+  if (!d.clienteId) { toast('Elige un cliente'); return false; }
+  if (!d.numero.trim()) { toast('Falta el número de factura'); return false; }
+  const dup = db.facturas.find(f => f.numero === d.numero && f.id !== d.id);
+  if (dup) { toast('Ya existe una factura con el nº ' + d.numero); return false; }
+  if (!d.id) d.id = uid();
+  const copy = structuredClone(d);
+  const i = db.facturas.findIndex(f => f.id === d.id);
+  if (i >= 0) db.facturas[i] = copy; else db.facturas.push(copy);
+  writeNow();
+  if (!quiet) toast('Factura ' + d.numero + ' guardada');
+  renderEditor();
+  return true;
+}
+
+/* ----- listado de facturas ----- */
+let filtro = { emisor: '', year: String(new Date().getFullYear()) };
+function renderFacturas() {
+  const years = [...new Set(db.facturas.map(f => f.fecha.slice(0, 4)).concat(filtro.year))].sort().reverse();
+  const list = db.facturas
+    .filter(f => (!filtro.emisor || f.emisorId === filtro.emisor) && (!filtro.year || f.fecha.startsWith(filtro.year)))
+    .sort((a, b) => b.fecha.localeCompare(a.fecha) || b.numero.localeCompare(a.numero));
+  const sum = list.reduce((a, f) => a + totals(f).total, 0);
+  const pend = list.filter(f => f.estado !== 'cobrada').reduce((a, f) => a + totals(f).total, 0);
+  $('#view').innerHTML = `
+    <div class="sectionbar"><h2>Facturas</h2><button class="btn primary" id="go-new">+ Nueva factura</button></div>
+    <div class="filters">
+      <select id="f-em"><option value="">Todas las empresas</option>${db.emisores.map(e => `<option value="${e.id}" ${filtro.emisor === e.id ? 'selected' : ''}>${esc(e.serie || e.nombre)}</option>`).join('')}</select>
+      <select id="f-y">${years.map(y => `<option ${y === filtro.year ? 'selected' : ''}>${y}</option>`).join('')}<option value="" ${!filtro.year ? 'selected' : ''}>Todos los años</option></select>
+      <span class="hint" style="margin-left:auto">${list.length} facturas · Total ${eur(sum)} · Pendiente de cobro <b style="color:var(--red)">${eur(pend)}</b></span>
+    </div>
+    ${list.length ? `<table class="list">
+      <thead><tr><th>Nº</th><th>Fecha</th><th>Empresa</th><th>Cliente</th><th>Referencia</th><th style="text-align:right">Total</th><th>Estado</th><th></th></tr></thead>
+      <tbody>${list.map(f => `<tr>
+        <td><b>${esc(f.numero)}</b></td><td>${fdate(f.fecha)}</td><td>${esc(emisor(f.emisorId)?.serie || '')}</td>
+        <td>${esc(cliente(f.clienteId)?.nombre || '—')}</td><td>${esc(f.referencia)}</td>
+        <td style="text-align:right">${eur(totals(f).total)}</td>
+        <td><button class="pill ${f.estado === 'cobrada' ? 'paid' : 'pend'}" data-toggle="${f.id}">${f.estado === 'cobrada' ? 'Cobrada' : 'Pendiente'}</button></td>
+        <td class="actions" style="justify-content:flex-end">
+          <button class="btn small" data-open="${f.id}">Abrir</button>
+          <button class="btn small" data-dup="${f.id}" title="Crea una nueva igual, con la fecha de hoy">Duplicar</button>
+          <button class="btn small" data-pdf="${f.id}">PDF</button>
+          <button class="btn ghost small" data-del="${f.id}" title="Borrar">✕</button>
+        </td></tr>`).join('')}</tbody></table>`
+      : `<div class="empty">Todavía no hay facturas${filtro.year ? ' en ' + filtro.year : ''}.</div>`}`;
+  $('#f-em').onchange = e => { filtro.emisor = e.target.value; renderFacturas(); };
+  $('#f-y').onchange = e => { filtro.year = e.target.value; renderFacturas(); };
+  $('#go-new').onclick = () => { db.draft = newDraft(); save(); go('editor'); };
+  $('#view').onclick = ev => {
+    const t = ev.target, ds = t.dataset;
+    const f = id => db.facturas.find(x => x.id === id);
+    if (ds.toggle) { const x = f(ds.toggle); x.estado = x.estado === 'cobrada' ? 'pendiente' : 'cobrada'; save(); renderFacturas(); }
+    if (ds.open) { db.draft = structuredClone(f(ds.open)); save(); go('editor'); }
+    if (ds.dup) { db.draft = newDraft(f(ds.dup)); save(); go('editor'); toast('Copia creada: revisa fecha y conceptos'); }
+    if (ds.pdf) printInvoice(f(ds.pdf));
+    if (ds.del && confirm('¿Borrar la factura ' + f(ds.del).numero + '? No se puede deshacer.')) {
+      db.facturas = db.facturas.filter(x => x.id !== ds.del);
+      if (db.draft.id === ds.del) db.draft = newDraft();
+      save(); renderFacturas();
+    }
+  };
+  $('#view').oninput = $('#view').onchange = null;
+}
+
+/* ----- empresas (emisores) ----- */
+function renderEmpresas() {
+  $('#view').innerHTML = `
+    <div class="sectionbar"><h2>Empresas que facturan</h2>
+      <button class="btn primary" id="add-em">+ Añadir empresa</button></div>
+    <div class="grid2">${db.emisores.map(e => `
+      <div class="card" data-em="${e.id}">
+        <h3>${esc(e.serie || e.nombre || 'Empresa')}</h3>
+        <div class="logo-box">
+          ${e.logo ? `<img src="${esc(e.logo)}">` : '<span class="hint">Sin logo</span>'}
+          <label class="btn small" style="text-transform:none;letter-spacing:0;margin:0;color:var(--ink)">Cambiar logo<input type="file" accept="image/*" data-logo hidden></label>
+          ${e.logo ? '<button class="btn ghost small" data-nologo>Quitar</button>' : ''}
+        </div>
+        <div class="field"><label>Razón social</label><input data-f="nombre" value="${esc(e.nombre)}"></div>
+        <div class="row"><div><label>CIF</label><input data-f="cif" value="${esc(e.cif)}"></div><div><label>Serie (prefijo del nº)</label><input data-f="serie" value="${esc(e.serie)}"></div></div>
+        <div class="field"><label>Dirección</label><input data-f="direccion" value="${esc(e.direccion)}"></div>
+        <div class="row three"><div><label>C.P.</label><input data-f="cp" value="${esc(e.cp)}"></div><div><label>Ciudad</label><input data-f="ciudad" value="${esc(e.ciudad)}"></div><div><label>País</label><input data-f="pais" value="${esc(e.pais)}"></div></div>
+        <div class="row three"><div><label>Teléfono</label><input data-f="telefono" value="${esc(e.telefono)}"></div><div><label>Email</label><input data-f="email" value="${esc(e.email)}"></div><div><label>Web</label><input data-f="web" value="${esc(e.web)}"></div></div>
+        <label>Cuentas bancarias</label>
+        ${e.cuentas.map(c => `<div class="bank" data-cta="${c.id}">
+          <input data-c="banco" placeholder="Banco" value="${esc(c.banco)}">
+          <input data-c="iban" placeholder="IBAN" value="${esc(c.iban)}">
+          <input data-c="swift" placeholder="SWIFT" value="${esc(c.swift)}">
+          <button class="btn ghost small" data-delcta title="Quitar">✕</button></div>`).join('')}
+        <button class="btn small" data-addcta>+ Añadir cuenta</button>
+        <div class="field" style="margin-top:14px"><label>Texto al pie de la factura</label><textarea data-f="pie" rows="2">${esc(e.pie)}</textarea></div>
+        ${db.emisores.length > 1 ? '<button class="btn ghost small" data-delem>Eliminar empresa</button>' : ''}
+      </div>`).join('')}</div>`;
+
+  const v = $('#view');
+  const em = el => emisor(el.closest('[data-em]')?.dataset.em);
+  v.oninput = ev => {
+    const t = ev.target, e = em(t); if (!e) return;
+    if (t.dataset.f) e[t.dataset.f] = t.value;
+    if (t.dataset.c) e.cuentas.find(c => c.id === t.closest('[data-cta]').dataset.cta)[t.dataset.c] = t.value;
+    save();
+  };
+  v.onchange = ev => {
+    const t = ev.target;
+    if (t.dataset.logo !== undefined && t.files[0]) {
+      const e = em(t), r = new FileReader();
+      r.onload = () => { e.logo = r.result; save(); renderEmpresas(); };
+      r.readAsDataURL(t.files[0]);
+    }
+    if (t.dataset.f === 'serie' || t.dataset.f === 'nombre') renderEmpresas();
+  };
+  v.onclick = ev => {
+    const t = ev.target, e = em(t);
+    if (t.dataset.nologo !== undefined) { e.logo = ''; save(); renderEmpresas(); }
+    if (t.dataset.addcta !== undefined) { e.cuentas.push({ id: uid(), banco: '', iban: '', swift: '' }); save(); renderEmpresas(); }
+    if (t.dataset.delcta !== undefined) { const id = t.closest('[data-cta]').dataset.cta; if (e.cuentas.length > 1) { e.cuentas = e.cuentas.filter(c => c.id !== id); save(); renderEmpresas(); } }
+    if (t.dataset.delem !== undefined) {
+      if (db.facturas.some(f => f.emisorId === e.id)) return toast('Tiene facturas: no se puede eliminar');
+      if (confirm('¿Eliminar ' + (e.serie || e.nombre) + '?')) { db.emisores = db.emisores.filter(x => x !== e); if (db.draft.emisorId === e.id) db.draft = newDraft(); save(); renderEmpresas(); }
+    }
+    if (t.id === 'add-em') { db.emisores.push({ id: uid(), nombre: '', cif: '', direccion: '', cp: '', ciudad: '', pais: 'España', email: '', telefono: '', web: '', logo: '', serie: 'NUEVA', pie: '', cuentas: [{ id: uid(), banco: '', iban: '', swift: '' }] }); save(); renderEmpresas(); }
+  };
+}
+
+/* ----- clientes ----- */
+function renderClientes() {
+  $('#view').innerHTML = `
+    <div class="sectionbar"><h2>Clientes</h2><button class="btn primary" id="add-cl">+ Añadir cliente</button></div>
+    <div class="grid2">${db.clientes.map(c => `
+      <div class="card" data-cl="${c.id}">
+        <div class="field"><label>Razón social</label><input data-f="nombre" value="${esc(c.nombre)}"></div>
+        <div class="row"><div><label>CIF / NIF</label><input data-f="cif" value="${esc(c.cif)}"></div><div><label>Email</label><input data-f="email" value="${esc(c.email)}"></div></div>
+        <div class="field"><label>Dirección</label><input data-f="direccion" value="${esc(c.direccion)}"></div>
+        <div class="row three"><div><label>C.P.</label><input data-f="cp" value="${esc(c.cp)}"></div><div><label>Ciudad</label><input data-f="ciudad" value="${esc(c.ciudad)}"></div><div><label>País</label><input data-f="pais" value="${esc(c.pais)}"></div></div>
+        <div class="field"><label>Referencia habitual (contrato, pedido…)</label><input data-f="referencia" value="${esc(c.referencia)}"></div>
+        <button class="btn ghost small" data-delcl>Eliminar cliente</button>
+      </div>`).join('') || '<div class="empty">Sin clientes todavía.</div>'}</div>`;
+  const v = $('#view');
+  const cl = el => cliente(el.closest('[data-cl]')?.dataset.cl);
+  v.oninput = ev => { const c = cl(ev.target); if (c && ev.target.dataset.f) { c[ev.target.dataset.f] = ev.target.value; save(); } };
+  v.onchange = null;
+  v.onclick = ev => {
+    const t = ev.target;
+    if (t.id === 'add-cl') { db.clientes.unshift({ id: uid(), nombre: '', cif: '', direccion: '', cp: '', ciudad: '', pais: 'España', email: '', referencia: '' }); save(); renderClientes(); $('[data-cl] input').focus(); }
+    if (t.dataset.delcl !== undefined) {
+      const c = cl(t);
+      if (db.facturas.some(f => f.clienteId === c.id)) return toast('Tiene facturas: no se puede eliminar');
+      if (confirm('¿Eliminar ' + (c.nombre || 'este cliente') + '?')) { db.clientes = db.clientes.filter(x => x !== c); save(); renderClientes(); }
+    }
+  };
+}
+
+function toast(msg) { const t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('show'), 2600); }
+
+
+/* ----- ajustes ----- */
+function renderAjustes() {
+  $('#view').innerHTML = `
+    <div class="sectionbar"><h2>Ajustes</h2></div>
+    <div class="grid2">
+      <div class="card">
+        <h3>Archivo de datos</h3>
+        <p>Todo se guarda en este archivo de tu ordenador, cifrado con tu contraseña:</p>
+        <p><b>${esc(Vault.fileName())}</b></p>
+        <p class="hint">Consejo: si el archivo está dentro de una carpeta de OneDrive, tendrás copia en la nube sin hacer nada.</p>
+        <div class="actions" style="margin-top:14px">
+          <button class="btn" id="aj-copy">Descargar copia de seguridad</button>
+          <button class="btn" id="aj-other">Usar otro archivo</button>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Publicación en la web</h3>
+        <p class="hint">Se configura una sola vez. La clave se guarda cifrada dentro del archivo de datos.</p>
+        <div class="row"><div><label>Repositorio</label><input id="gh-repo" value="${esc(ghCfg().repo || 'BlancaP99/CETA-WEB')}"></div><div><label>Rama</label><input id="gh-rama" value="${esc(ghCfg().rama || 'master')}"></div></div>
+        <div class="field"><label>Clave de acceso de GitHub</label><input id="gh-token" type="password" autocomplete="off" placeholder="${ghCfg().token ? '•••••••• (guardada)' : 'github_pat_…'}"></div>
+        <div class="actions"><button class="btn primary" id="gh-save">Guardar y probar</button>${ghCfg().token ? '<button class="btn ghost" id="gh-del">Quitar clave</button>' : ''}</div>
+      </div>
+      <div class="card">
+        <h3>Cambiar contraseña</h3>
+        <div class="field"><label>Nueva contraseña</label><input type="password" id="aj-p1" autocomplete="new-password"></div>
+        <div class="field"><label>Repítela</label><input type="password" id="aj-p2" autocomplete="new-password"></div>
+        <p class="hint">Mínimo 10 caracteres. Mejor una frase fácil de recordar.</p>
+        <button class="btn primary" id="aj-pass">Cambiar contraseña</button>
+      </div>
+    </div>`;
+  const v = $('#view');
+  v.oninput = v.onchange = null;
+  v.onclick = async ev => {
+    const t = ev.target;
+    if (t.id === 'gh-save') {
+      const tok = $('#gh-token').value.trim();
+      db.github = { repo: $('#gh-repo').value.trim(), rama: $('#gh-rama').value.trim() || 'master', token: tok || ghCfg().token || '' };
+      if (!db.github.token) return toast('Pega la clave de acceso');
+      try { await loadNews(); writeNow(); toast('Conectado con la web ✓'); renderAjustes(); }
+      catch (e) { toast('No funciona: ' + e.message); }
+    }
+    if (t.id === 'gh-del' && confirm('¿Quitar la clave de GitHub de este archivo?')) { delete db.github; writeNow(); renderAjustes(); }
+    if (t.id === 'aj-copy') { await Vault.exportCopy(db); toast('Copia descargada (se abre con la misma contraseña)'); }
+    if (t.id === 'aj-other' && confirm('Se cerrará la sesión y podrás elegir otro archivo de datos. ¿Seguir?')) { await Vault.forgetFile(); lockApp(); }
+    if (t.id === 'aj-pass') {
+      const p1 = $('#aj-p1').value, p2 = $('#aj-p2').value;
+      if (p1.length < 10) return toast('La contraseña debe tener al menos 10 caracteres');
+      if (p1 !== p2) return toast('Las dos contraseñas no coinciden');
+      await writeNow();
+      try { await Vault.changePassword(db, p1); toast('Contraseña cambiada'); renderAjustes(); }
+      catch (e) { toast('No se pudo cambiar: ' + e.message); }
+    }
+  };
+}
+
+/* ---------------- entrada con contraseña ---------------- */
+const lockBody = () => $('#lock-body');
+const lockMsg = (m = '') => { $('#lock-msg').textContent = m; };
+const cancelled = e => e && e.name === 'AbortError';
+
+async function showLock(msg = '') {
+  document.body.classList.add('locked');
+  lockMsg(msg);
+  if (!Vault.supported()) {
+    lockBody().innerHTML = '<p>Esta página necesita <b>Microsoft Edge</b> o <b>Google Chrome</b>.</p>';
+    return;
+  }
+  const h = await Vault.rememberedFile();
+  h ? lockLogin(h) : lockWelcome();
+}
+
+function lockLogin(h) {
+  lockBody().innerHTML = `
+    <form id="lf">
+      <div class="field"><label>Contraseña</label><input type="password" id="lp" autocomplete="current-password" autofocus></div>
+      <p class="file">Archivo: ${esc(h.name)}</p>
+      <button class="btn primary" type="submit">Entrar</button>
+    </form>
+    <button class="link" id="l-other">Usar otro archivo de datos</button>`;
+  $('#lp').focus();
+  $('#lf').onsubmit = async ev => {
+    ev.preventDefault(); lockMsg('');
+    const pass = $('#lp').value; if (!pass) return lockMsg('Escribe la contraseña');
+    busy(true);
+    try { db = await Vault.unlock(pass, h); enterApp(); }
+    catch (e) { lockMsg(e.message); }
+    finally { busy(false); $('#lp') && $('#lp').select(); }
+  };
+  $('#l-other').onclick = () => { lockMsg(''); lockWelcome(); };
+}
+
+function lockWelcome() {
+  lockBody().innerHTML = `
+    <button class="btn primary" id="l-open">Abrir mi archivo de datos</button>
+    <button class="btn" id="l-new">Empezar por primera vez</button>`;
+  $('#l-open').onclick = () => lockOpen();
+  $('#l-new').onclick = () => lockCreate();
+}
+
+function lockOpen() {
+  lockBody().innerHTML = `
+    <form id="lf">
+      <div class="field"><label>Contraseña</label><input type="password" id="lp" autocomplete="current-password"></div>
+      <p class="hint">Después elige el archivo <b>.ceta</b> (por ejemplo en Documentos u OneDrive).</p>
+      <button class="btn primary" type="submit">Elegir archivo y entrar</button>
+    </form>
+    <button class="link" id="l-back">Volver</button>`;
+  $('#lp').focus();
+  $('#lf').onsubmit = async ev => {
+    ev.preventDefault(); lockMsg('');
+    const pass = $('#lp').value; if (!pass) return lockMsg('Escribe la contraseña');
+    busy(true);
+    try { db = await Vault.openExisting(pass); enterApp(); }
+    catch (e) { if (!cancelled(e)) lockMsg(e.message); }
+    finally { busy(false); }
+  };
+  $('#l-back').onclick = () => { lockMsg(''); lockWelcome(); };
+}
+
+function lockCreate() {
+  lockBody().innerHTML = `
+    <form id="lf">
+      <p class="hint">Elige una contraseña. Protege todos los datos: guárdala bien, <b>sin ella no se pueden recuperar</b>.</p>
+      <div class="field"><label>Contraseña nueva</label><input type="password" id="lp" autocomplete="new-password"></div>
+      <div class="field"><label>Repítela</label><input type="password" id="lp2" autocomplete="new-password"></div>
+      <p class="hint">Después elige dónde guardar el archivo de datos (mejor en Documentos u OneDrive).</p>
+      <button class="btn primary" type="submit">Crear archivo de datos</button>
+    </form>
+    <button class="link" id="l-back">Volver</button>`;
+  $('#lp').focus();
+  $('#lf').onsubmit = async ev => {
+    ev.preventDefault(); lockMsg('');
+    const p1 = $('#lp').value, p2 = $('#lp2').value;
+    if (p1.length < 10) return lockMsg('Mínimo 10 caracteres. Mejor una frase fácil de recordar.');
+    if (p1 !== p2) return lockMsg('Las dos contraseñas no coinciden');
+    busy(true);
+    try { db = await Vault.create(p1, seed()); enterApp(); }
+    catch (e) { if (!cancelled(e)) lockMsg(e.message); }
+    finally { busy(false); }
+  };
+  $('#l-back').onclick = () => { lockMsg(''); lockWelcome(); };
+}
+
+function busy(on) { lockBody().querySelectorAll('button, input').forEach(el => el.disabled = on); if (on) lockMsg('Abriendo…'); else if ($('#lock-msg').textContent === 'Abriendo…') lockMsg(''); }
+
+function enterApp() {
+  if (!db.draft) db.draft = newDraft();
+  document.body.classList.remove('locked');
+  lockBody().innerHTML = ''; lockMsg('');
+  setSaveState('Guardado ✓');
+  checkWrite();
+  go('editor');
+  resetIdle();
+}
+
+async function lockApp(msg) {
+  if (db && (saveTimer || writing)) await writeNow();
+  Vault.lock(); db = null;
+  $('#view').innerHTML = ''; $('#print-area').innerHTML = '';
+  clearTimeout(idleTimer);
+  showLock(msg);
+}
+$('#lock-btn').onclick = () => lockApp();
+
+/* Se cierra sola tras 30 minutos sin usarla. */
+let idleTimer = null;
+function resetIdle() { clearTimeout(idleTimer); if (db) idleTimer = setTimeout(() => lockApp('Sesión cerrada por inactividad'), 30 * 60 * 1000); }
+['mousemove', 'keydown', 'click'].forEach(ev => window.addEventListener(ev, resetIdle, { passive: true }));
+
+showLock();
+
+/* ======================================================================
+   NOTICIAS — borradores preparados cada mañana en GitHub; aquí se aprueban.
+   La clave de GitHub se guarda dentro del archivo de datos cifrado.
+   ====================================================================== */
+const NEWS_PATH = 'datos-noticias/noticias.json';
+let news = null;            // { data, sha }
+let newsTab = 'borrador';
+
+const b64enc = s => { const b = new TextEncoder().encode(s); let t = ''; for (let i = 0; i < b.length; i += 0x8000) t += String.fromCharCode.apply(null, b.subarray(i, i + 0x8000)); return btoa(t); };
+const b64dec = s => new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\n/g, '')), c => c.charCodeAt(0)));
+const ghCfg = () => db.github || {};
+const ghReady = () => !!(ghCfg().token && ghCfg().repo);
+
+async function gh(method, path, body) {
+  const { repo, token } = ghCfg();
+  const r = await fetch(`https://api.github.com/repos/${repo}/contents/${path}`, {
+    method, cache: 'no-store',
+    headers: { Authorization: `Bearer ${token}`, Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28', ...(body ? { 'Content-Type': 'application/json' } : {}) },
+    body: body ? JSON.stringify(body) : undefined
+  });
+  if (r.status === 401) throw new Error('La clave de GitHub no es válida o ha caducado (Ajustes).');
+  if (r.status === 404) throw Object.assign(new Error('No encontrado'), { status: 404 });
+  if (!r.ok) throw Object.assign(new Error(`GitHub respondió ${r.status}`), { status: r.status });
+  return r.json();
+}
+async function loadNews() {
+  const branch = ghCfg().rama || 'master';
+  try {
+    const j = await gh('GET', `${NEWS_PATH}?ref=${encodeURIComponent(branch)}`);
+    news = { data: JSON.parse(b64dec(j.content)), sha: j.sha };
+  } catch (e) {
+    if (e.status === 404) news = { data: { vistas: [], items: [] }, sha: null };
+    else throw e;
+  }
+  return news;
+}
+/* Cambia una noticia y la sube. Siempre parte de la versión más reciente (la búsqueda diaria también escribe). */
+async function changeNews(id, fn, message) {
+  for (let intento = 0; intento < 2; intento++) {
+    await loadNews();
+    const item = news.data.items.find(n => n.id === id);
+    if (!item) throw new Error('Esa noticia ya no existe');
+    fn(item);
+    try {
+      const j = await gh('PUT', NEWS_PATH, { message, content: b64enc(JSON.stringify(news.data, null, 2) + '\n'), sha: news.sha || undefined, branch: ghCfg().rama || 'master' });
+      news.sha = j.content.sha;
+      return;
+    } catch (e) { if (e.status !== 409 && e.status !== 422) throw e; }
+  }
+  throw new Error('Otra persona estaba cambiando las noticias. Inténtalo de nuevo.');
+}
+
+const slugify = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 70).replace(/-$/, '');
+const MESES_ES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+const fechaLarga = iso => { if (!iso) return ''; const [y, m, d] = iso.slice(0, 10).split('-'); return `${+d} de ${MESES_ES[+m - 1]} de ${y}`; };
+
+async function renderNoticias() {
+  const v = $('#view');
+  v.oninput = v.onchange = null;
+  if (!ghReady()) {
+    v.innerHTML = `<div class="sectionbar"><h2>Noticias</h2></div>
+      <div class="card empty">Para ver y publicar noticias hace falta conectar la web una sola vez en <b>Ajustes → Publicación en la web</b>.</div>`;
+    v.onclick = null; return;
+  }
+  v.innerHTML = `<div class="sectionbar"><h2>Noticias</h2></div><div class="empty">Cargando noticias…</div>`;
+  try { await loadNews(); } catch (e) { v.innerHTML = `<div class="sectionbar"><h2>Noticias</h2></div><div class="card empty">No se pudieron cargar: ${esc(e.message)}</div>`; return; }
+  drawNoticias();
+}
+
+function drawNoticias() {
+  const items = news.data.items;
+  const count = e => items.filter(n => n.estado === e).length;
+  const list = items.filter(n => n.estado === newsTab)
+    .sort((a, b) => newsTab === 'publicada' ? (b.publicada || '').localeCompare(a.publicada || '') : (b.fechaOriginal || '').localeCompare(a.fechaOriginal || ''));
+  const stars = n => n ? '★'.repeat(n) + '☆'.repeat(5 - n) : '';
+  $('#view').innerHTML = `
+    <div class="sectionbar"><h2>Noticias</h2>
+      <div class="actions"><button class="btn small" id="nw-reload">Actualizar</button></div></div>
+    <div class="filters tabs">
+      <button class="pill ${newsTab === 'borrador' ? 'on' : ''}" data-tab="borrador">Pendientes (${count('borrador')})</button>
+      <button class="pill ${newsTab === 'publicada' ? 'on' : ''}" data-tab="publicada">Publicadas (${count('publicada')})</button>
+      <button class="pill ${newsTab === 'descartada' ? 'on' : ''}" data-tab="descartada">Descartadas (${count('descartada')})</button>
+    </div>
+    ${list.length ? list.map(n => `
+      <div class="card news" data-id="${esc(n.id)}">
+        <div class="news-side">
+          ${n.imagen ? `<img src="${esc(n.imagen)}" alt="">` : '<div class="news-noimg">Sin imagen</div>'}
+          <div class="hint"><b>${esc(n.fuente)}</b> · ${fechaLarga(n.fechaOriginal)}</div>
+          <a class="hint" href="${esc(n.url)}" target="_blank" rel="noopener">Ver noticia original ↗</a>
+          ${n.relevancia ? `<div class="stars" title="Interés para CETA">${stars(n.relevancia)}</div><div class="hint">${esc(n.motivo || '')}</div>` : ''}
+          ${n.estado === 'publicada' ? `<div class="hint">Publicada el ${fechaLarga(n.publicada)}</div>` : ''}
+        </div>
+        <div class="news-main">
+          <div class="field"><label>Titular</label><input data-n="titulo" value="${esc(n.titulo)}"></div>
+          <div class="field"><label>Entradilla</label><textarea data-n="entradilla" rows="2">${esc(n.entradilla)}</textarea></div>
+          <div class="field"><label>Texto (deja una línea en blanco entre párrafos)</label><textarea data-n="cuerpo" rows="7">${esc((n.cuerpo || []).join('\n\n'))}</textarea></div>
+          <div class="field"><label>Imagen (dirección web, opcional)</label><input data-n="imagen" value="${esc(n.imagen)}"></div>
+          <div class="actions">
+            ${n.estado === 'borrador' ? '<button class="btn primary" data-act="publicar">Publicar en la web</button><button class="btn" data-act="descartar">Descartar</button>' : ''}
+            ${n.estado === 'publicada' ? '<button class="btn primary" data-act="guardar">Guardar cambios en la web</button><button class="btn" data-act="retirar">Retirar de la web</button>' : ''}
+            ${n.estado === 'descartada' ? '<button class="btn" data-act="recuperar">Volver a pendientes</button>' : ''}
+            <button class="btn" data-act="pdf">PDF</button>
+          </div>
+        </div>
+      </div>`).join('')
+      : `<div class="empty">${newsTab === 'borrador' ? 'No hay noticias pendientes. Cada mañana se buscan noticias nuevas.' : 'Nada por aquí.'}</div>`}`;
+
+  const v = $('#view');
+  v.onclick = async ev => {
+    const t = ev.target;
+    if (t.dataset.tab) { newsTab = t.dataset.tab; drawNoticias(); return; }
+    if (t.id === 'nw-reload') { renderNoticias(); return; }
+    const act = t.dataset.act; if (!act) return;
+    const card = t.closest('[data-id]'), id = card.dataset.id;
+    const val = k => card.querySelector(`[data-n="${k}"]`).value.trim();
+    const edits = item => {
+      item.titulo = val('titulo'); item.entradilla = val('entradilla'); item.imagen = val('imagen');
+      item.cuerpo = val('cuerpo').split(/\n\s*\n/).map(p => p.replace(/\s*\n\s*/g, ' ').trim()).filter(Boolean);
+    };
+    if (act === 'pdf') { const n = { ...news.data.items.find(x => x.id === id) }; edits(n); printNews(n); return; }
+    if ((act === 'publicar' || act === 'guardar') && (!val('titulo') || !val('cuerpo'))) return toast('Falta el titular o el texto');
+    if (act === 'retirar' && !confirm('¿Quitar esta noticia de la web?')) return;
+    const msgs = { publicar: 'Publicar noticia', guardar: 'Actualizar noticia', descartar: 'Descartar noticia', retirar: 'Retirar noticia', recuperar: 'Recuperar noticia' };
+    card.querySelectorAll('button').forEach(b => b.disabled = true);
+    try {
+      await changeNews(id, item => {
+        if (act === 'publicar' || act === 'guardar') edits(item);
+        if (act === 'publicar') {
+          item.estado = 'publicada'; item.publicada = new Date().toISOString();
+          const used = new Set(news.data.items.filter(x => x !== item).map(x => x.slug).filter(Boolean));
+          let s = slugify(item.titulo) || item.id, k = 2; while (used.has(s)) s = slugify(item.titulo) + '-' + k++;
+          item.slug = s;
+        }
+        if (act === 'descartar') item.estado = 'descartada';
+        if (act === 'retirar' || act === 'recuperar') { item.estado = act === 'retirar' ? 'descartada' : 'borrador'; }
+      }, `${msgs[act]}: ${val('titulo').slice(0, 60)}`);
+      toast({ publicar: 'Publicada. Aparecerá en ceta.aero en unos minutos', guardar: 'Cambios enviados a la web', descartar: 'Descartada', retirar: 'Retirada de la web', recuperar: 'Vuelve a estar pendiente' }[act]);
+      drawNoticias();
+    } catch (e) { toast(e.message); card.querySelectorAll('button').forEach(b => b.disabled = false); }
+  };
+}
+
+/* PDF de la noticia en papel de CETA */
+function printNews(n) {
+  const e = db.emisores.find(x => x.id === 'ceta') || db.emisores[0] || {};
+  $('#print-area').innerHTML = `
+  <div class="inv newsdoc">
+    <div class="inv-top">
+      <img class="inv-logo" src="../IMAGENES/LOGO_AZUL.png">
+      <div class="inv-title"><h1>NOTICIAS</h1><div class="num">${fechaLarga((n.publicada || new Date().toISOString()))}</div></div>
+    </div>
+    <div class="inv-bar"></div>
+    <div class="nd-src">${esc(n.fuente)}</div>
+    <h2 class="nd-title">${esc(n.titulo)}</h2>
+    <p class="nd-lead">${esc(n.entradilla)}</p>
+    ${n.imagen ? `<img class="nd-img" src="${esc(n.imagen)}">` : ''}
+    ${(n.cuerpo || []).map(p => `<p class="nd-p">${esc(p)}</p>`).join('')}
+    <p class="nd-ref">Fuente: ${esc(n.fuente)} — ${esc(n.tituloOriginal || '')}<br>${esc(n.url || '')}</p>
+    <div class="inv-foot">${esc(e.nombre || 'CETA')} · ${esc([e.direccion, e.cp, e.ciudad].filter(Boolean).join(', '))} · www.ceta.aero</div>
+  </div>`;
+  const prev = document.title; document.title = 'CETA - ' + n.titulo.slice(0, 80);
+  const imgs = [...$('#print-area').querySelectorAll('img')];
+  Promise.all(imgs.map(i => i.complete ? 0 : new Promise(r => { i.onload = i.onerror = r; }))).then(() => { window.print(); document.title = prev; });
+}

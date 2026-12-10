@@ -1,0 +1,13 @@
+{
+  "name": "ceta-noticias",
+  "private": true,
+  "type": "module",
+  "description": "Busca noticias de fabricantes de RPAS y prepara borradores para ceta.aero",
+  "scripts": {
+    "buscar": "node buscar.mjs",
+    "publicar": "node publicar.mjs"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.19.0"
+  }
+}

@@ -1,0 +1,144 @@
+@font-face { font-family: "Eurostile"; src: url("../FONTS/EUROSTILE.TTF"); }
+@font-face { font-family: "Eurostile"; src: url("../FONTS/EUROSTILE-BOLD.TTF"); font-weight: 700; }
+
+:root {
+  --navy: #0a1f5c;
+  --red: #d52522;
+  --ink: #1a1f2e;
+  --soft: #6b7280;
+  --line: #e5e7eb;
+  --bg: #f5f6f8;
+}
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Segoe UI", Arial, sans-serif; color: var(--ink); background: var(--bg); font-size: 15px; }
+
+/* ---------- barra superior ---------- */
+.topbar { display: flex; align-items: center; gap: 32px; padding: 14px 28px; background: #fff; border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 5; }
+.topbar-logo { height: 30px; }
+.topbar nav { display: flex; gap: 6px; }
+.topbar nav button { border: 0; background: none; padding: 10px 16px; border-radius: 10px; font-size: 15px; cursor: pointer; color: var(--soft); }
+.topbar nav button.active { background: var(--navy); color: #fff; }
+.topbar nav button:hover:not(.active) { background: var(--bg); color: var(--ink); }
+
+main { padding: 24px 28px 60px; }
+
+/* ---------- controles ---------- */
+label { display: block; font-size: 12px; color: var(--soft); margin-bottom: 4px; text-transform: uppercase; letter-spacing: .04em; }
+input, select, textarea { width: 100%; font: inherit; padding: 9px 11px; border: 1px solid var(--line); border-radius: 8px; background: #fff; color: var(--ink); }
+input:focus, select:focus, textarea:focus { outline: 2px solid var(--navy); outline-offset: -1px; }
+textarea { resize: vertical; min-height: 42px; }
+.btn { border: 1px solid var(--line); background: #fff; padding: 10px 16px; border-radius: 10px; font: inherit; cursor: pointer; }
+.btn:hover { border-color: var(--navy); }
+.btn.primary { background: var(--navy); color: #fff; border-color: var(--navy); }
+.btn.red { background: var(--red); color: #fff; border-color: var(--red); }
+.btn.small { padding: 6px 10px; font-size: 13px; }
+.btn.ghost { border-color: transparent; background: none; color: var(--soft); }
+.btn.ghost:hover { color: var(--red); }
+.row { display: grid; gap: 12px; grid-template-columns: 1fr 1fr; margin-bottom: 12px; }
+.row.three { grid-template-columns: 1.4fr 1fr 1fr; }
+.field { margin-bottom: 12px; }
+.card { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 20px; margin-bottom: 16px; }
+.card h3 { margin: 0 0 14px; font-family: "Eurostile", sans-serif; color: var(--navy); font-size: 17px; letter-spacing: .03em; }
+.hint { font-size: 13px; color: var(--soft); }
+.actions { display: flex; gap: 10px; flex-wrap: wrap; }
+
+/* ---------- editor ---------- */
+.editor { display: grid; grid-template-columns: 500px 1fr; gap: 28px; align-items: start; }
+.editor-form { position: sticky; top: 84px; max-height: calc(100vh - 100px); overflow: auto; padding-right: 4px; }
+.lines .line { display: grid; grid-template-columns: 70px 1fr 80px 28px; gap: 6px; margin-bottom: 14px; padding-bottom: 14px; border-bottom: 1px dashed var(--line); align-items: end; }
+.lines .line textarea { grid-column: 1 / -1; min-height: 44px; }
+.lines .line:last-of-type { border-bottom: 0; }
+.preview-wrap { display: flex; justify-content: center; }
+.preview-wrap .inv { box-shadow: 0 8px 30px rgba(10,31,92,.10); }
+
+/* ---------- factura (A4) ---------- */
+.inv { width: 210mm; min-height: 297mm; background: #fff; padding: 16mm 16mm 14mm; font-family: Arial, Helvetica, sans-serif; font-size: 9.5pt; color: var(--ink); display: flex; flex-direction: column; }
+.inv-top { display: flex; justify-content: space-between; align-items: flex-start; }
+.inv-logo { max-height: 22mm; max-width: 95mm; object-fit: contain; }
+.inv-logo-empty { font-family: "Eurostile", sans-serif; font-size: 20pt; font-weight: 700; color: var(--navy); }
+.inv-title { text-align: right; }
+.inv-title h1 { font-family: "Eurostile", Arial, sans-serif; font-weight: 700; margin: 0; color: var(--navy); font-size: 24pt; letter-spacing: .08em; }
+.inv-title .num { font-size: 11pt; margin-top: 2mm; }
+.inv-bar { height: 1.2mm; background: linear-gradient(90deg, var(--navy) 0 82%, var(--red) 82% 100%); margin: 7mm 0 8mm; }
+.inv-parties { display: grid; grid-template-columns: 1fr 1fr; gap: 10mm; margin-bottom: 8mm; }
+.inv-parties h4, .inv-meta h4, .inv-pay h4 { margin: 0 0 2mm; font-size: 7.5pt; letter-spacing: .12em; text-transform: uppercase; color: var(--red); }
+.inv-parties .name { font-weight: 700; font-size: 10.5pt; color: var(--navy); margin-bottom: 1mm; }
+.inv-parties p { margin: 0; line-height: 1.5; }
+.inv-meta { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4mm; background: #f3f5fa; padding: 4mm 5mm; border-radius: 2mm; margin-bottom: 8mm; }
+.inv-meta div { line-height: 1.4; }
+.inv table { width: 100%; border-collapse: collapse; }
+.inv th { text-align: left; font-size: 7.5pt; letter-spacing: .1em; text-transform: uppercase; color: #fff; background: var(--navy); padding: 2.5mm 3mm; font-weight: 600; }
+.inv td { padding: 3mm; border-bottom: 1px solid var(--line); vertical-align: top; white-space: pre-wrap; }
+.inv .r { text-align: right; white-space: nowrap; }
+.inv-totals { margin-left: auto; width: 80mm; margin-top: 6mm; }
+.inv-totals div { display: flex; justify-content: space-between; padding: 1.6mm 3mm; }
+.inv-totals .total { background: var(--navy); color: #fff; font-weight: 700; font-size: 12pt; padding: 3mm; margin-top: 1.5mm; }
+.inv-pay { margin-top: 10mm; border-left: 1mm solid var(--red); padding: 1mm 0 1mm 5mm; line-height: 1.6; }
+.inv-pay .iban { font-family: Consolas, monospace; font-size: 10.5pt; letter-spacing: .05em; color: var(--navy); font-weight: 700; }
+.inv-notes { margin-top: 7mm; white-space: pre-wrap; color: #374151; line-height: 1.5; }
+.inv-foot { margin-top: auto; padding-top: 6mm; border-top: 1px solid var(--line); font-size: 7pt; color: var(--soft); text-align: center; line-height: 1.5; }
+
+/* ---------- listados ---------- */
+table.list { width: 100%; border-collapse: collapse; background: #fff; border-radius: 14px; overflow: hidden; border: 1px solid var(--line); }
+table.list th { text-align: left; font-size: 12px; color: var(--soft); text-transform: uppercase; letter-spacing: .04em; padding: 12px 14px; border-bottom: 1px solid var(--line); background: #fafbfc; }
+table.list td { padding: 12px 14px; border-bottom: 1px solid var(--line); }
+table.list tr:last-child td { border-bottom: 0; }
+.pill { display: inline-block; padding: 4px 10px; border-radius: 99px; font-size: 12px; cursor: pointer; border: 0; }
+.pill.pend { background: #fdecec; color: var(--red); }
+.pill.paid { background: #e7f6ec; color: #17803d; }
+.filters { display: flex; gap: 10px; margin-bottom: 16px; align-items: center; }
+.filters select, .filters input { width: auto; }
+.empty { text-align: center; padding: 50px; color: var(--soft); }
+.grid2 { display: grid; grid-template-columns: repeat(auto-fill, minmax(460px, 1fr)); gap: 16px; }
+.logo-box { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
+.logo-box img { max-height: 50px; max-width: 200px; border: 1px dashed var(--line); padding: 6px; border-radius: 8px; }
+.bank { display: grid; grid-template-columns: 1fr 1.6fr 0.8fr 28px; gap: 6px; margin-bottom: 6px; }
+.sectionbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+.sectionbar h2 { margin: 0; font-family: "Eurostile", sans-serif; color: var(--navy); }
+
+#toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(80px); background: var(--navy); color: #fff; padding: 12px 20px; border-radius: 10px; transition: transform .25s; }
+#toast.show { transform: translateX(-50%) translateY(0); }
+
+/* ---------- impresión: solo la factura ---------- */
+#print-area { display: none; }
+@page { size: A4; margin: 0; }
+@media print {
+  body { background: #fff; }
+  .topbar, main, #toast { display: none !important; }
+  #print-area { display: block; }
+  #print-area .inv { box-shadow: none; min-height: 296mm; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+
+/* ---------- entrada con contraseña ---------- */
+#lock { display: none; min-height: 100vh; align-items: center; justify-content: center; padding: 24px; }
+body.locked #lock { display: flex; }
+body.locked .topbar, body.locked main { display: none; }
+.lock-card { width: 100%; max-width: 420px; background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 36px 32px; text-align: center; box-shadow: 0 10px 40px rgba(10,31,92,.08); }
+.lock-logo { width: 220px; }
+.lock-card h1 { font-family: "Eurostile", sans-serif; color: var(--navy); font-size: 18px; letter-spacing: .25em; text-transform: uppercase; margin: 14px 0 26px; font-weight: 400; }
+.lock-card .field { text-align: left; }
+.lock-card .btn { width: 100%; padding: 13px; font-size: 16px; margin-top: 6px; }
+.lock-card .link { background: none; border: 0; color: var(--soft); font: inherit; font-size: 13px; margin-top: 18px; cursor: pointer; text-decoration: underline; }
+.lock-card .link:hover { color: var(--navy); }
+.lock-card p.hint { margin: 6px 0 16px; text-align: left; }
+.lock-msg { min-height: 20px; margin: 14px 0 0; color: var(--red); font-size: 14px; }
+.lock-card .file { font-size: 13px; color: var(--soft); margin: 0 0 16px; text-align: left; }
+.save-state { margin-left: auto; font-size: 13px; color: var(--soft); }
+.save-state.err { color: var(--red); }
+
+/* ---------- noticias ---------- */
+.tabs .pill { background: #fff; border: 1px solid var(--line); color: var(--soft); padding: 8px 14px; font-size: 14px; }
+.tabs .pill.on { background: var(--navy); color: #fff; border-color: var(--navy); }
+.card.news { display: grid; grid-template-columns: 280px 1fr; gap: 24px; }
+.news-side img { width: 100%; aspect-ratio: 16/9; object-fit: cover; border-radius: 10px; margin-bottom: 10px; }
+.news-noimg { aspect-ratio: 16/9; border-radius: 10px; background: var(--bg); display: flex; align-items: center; justify-content: center; color: var(--soft); margin-bottom: 10px; }
+.news-side .hint { display: block; margin-bottom: 6px; }
+.news-side a.hint { color: var(--navy); }
+.stars { color: #e0a100; letter-spacing: 2px; margin-top: 8px; }
+.newsdoc .nd-src { font-size: 8pt; letter-spacing: .14em; text-transform: uppercase; color: var(--red); margin-bottom: 3mm; }
+.newsdoc .nd-title { font-family: "Eurostile", Arial, sans-serif; color: var(--navy); font-size: 19pt; line-height: 1.2; margin: 0 0 5mm; }
+.newsdoc .nd-lead { font-size: 12pt; font-weight: 600; line-height: 1.45; margin: 0 0 6mm; }
+.newsdoc .nd-img { width: 100%; max-height: 90mm; object-fit: cover; border-radius: 2mm; margin-bottom: 6mm; }
+.newsdoc .nd-p { font-size: 10.5pt; line-height: 1.6; margin: 0 0 4mm; text-align: justify; }
+.newsdoc .nd-ref { margin-top: 6mm; font-size: 8pt; color: var(--soft); word-break: break-all; }

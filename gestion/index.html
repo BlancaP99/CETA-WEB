@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>CETA · Gestión</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body class="locked">
+
+<section id="lock">
+  <div class="lock-card">
+    <img src="../IMAGENES/LOGO_AZUL.png" alt="CETA" class="lock-logo">
+    <h1>Gestión</h1>
+    <div id="lock-body"></div>
+    <p id="lock-msg" class="lock-msg"></p>
+  </div>
+</section>
+
+<header class="topbar">
+  <img src="../IMAGENES/LOGO_AZUL.png" alt="CETA" class="topbar-logo">
+  <nav>
+    <button data-view="editor" class="active">Nueva factura</button>
+    <button data-view="facturas">Facturas</button>
+    <button data-view="empresas">Empresas</button>
+    <button data-view="clientes">Clientes</button>
+    <button data-view="noticias">Noticias</button>
+    <button data-view="ajustes">Ajustes</button>
+  </nav>
+  <span id="save-state" class="save-state"></span>
+  <button class="btn small" id="lock-btn">Cerrar sesión</button>
+</header>
+<main id="view"></main>
+<div id="print-area"></div>
+<div id="toast"></div>
+<script src="vault.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
