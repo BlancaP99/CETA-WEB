@@ -199,7 +199,7 @@
     },
     {
       "id": "2026-11-02-red-cat-announces-strategic-partnership-with-sine-engineering-to-stren",
-      "estado": "borrador",
+      "estado": "publicada",
       "fuente": "Red Cat",
       "url": "https://ir.redcatholdings.com/news-events/press-releases/detail/248/red-cat-announces-strategic-partnership-with-sine-engineering-to-strengthen-resilient-communications-and-navigation-across-air-and-maritime-systems",
       "fechaOriginal": "2026-11-02",
@@ -215,7 +215,9 @@
       ],
       "relevancia": 4,
       "motivo": "Afecta a la hoja de ruta tecnológica de Red Cat, representada por CETA, en un aspecto crítico para las Fuerzas Armadas como la operación de drones en entornos con guerra electrónica y sin GPS, con experiencia contrastada en Ucrania.",
-      "creada": "2026-12-10T15:35:12.292Z"
+      "creada": "2026-12-10T15:35:12.292Z",
+      "publicada": "2026-12-10T16:06:48.486Z",
+      "slug": "red-cat-se-alia-con-sine-engineering-para-reforzar-comunicaciones-y-na"
     }
   ]
 }
