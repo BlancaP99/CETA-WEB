@@ -94,7 +94,8 @@
     "https://www.tekever.com/news/tekever-technology-supports-esas-hera-mission-as-it-reveals-stadium-sized-crater-on-dimorphos-asteroid-system/",
     "https://www.tekever.com/news/arkeus-and-tekever-demonstrate-integrated-shipborne-isr-capability-for-amphibious-operations-at-repmus-2026/",
     "https://ir.redcatholdings.com/news-events/press-releases/detail/249/red-cat-reports-q3-2026-revenue-growth-of-22-yy-ytd-q3-2026-revenue-growth-of-227-yy-announced-public-purchase-to-acquire-steyr-motors-ag-and-advancement-to-dow-swarm-forge-crucible-4",
-    "https://ir.redcatholdings.com/news-events/press-releases/detail/248/red-cat-announces-strategic-partnership-with-sine-engineering-to-strengthen-resilient-communications-and-navigation-across-air-and-maritime-systems"
+    "https://ir.redcatholdings.com/news-events/press-releases/detail/248/red-cat-announces-strategic-partnership-with-sine-engineering-to-strengthen-resilient-communications-and-navigation-across-air-and-maritime-systems",
+    "https://ir.redcatholdings.com/news-events/press-releases/detail/250/red-cats-quaze-leads-autonomous-sustainment-solution-to-win-u-s-army-xtech-kinetic-reach-competition"
   ],
   "items": [
     {
@@ -218,6 +219,26 @@
       "creada": "2026-12-10T15:35:12.292Z",
       "publicada": "2026-12-10T16:06:48.486Z",
       "slug": "red-cat-se-alia-con-sine-engineering-para-reforzar-comunicaciones-y-na"
+    },
+    {
+      "id": "2026-12-10-red-cat-s-quaze-leads-autonomous-sustainment-solution-to-win-u-s-army",
+      "estado": "borrador",
+      "fuente": "Red Cat",
+      "url": "https://ir.redcatholdings.com/news-events/press-releases/detail/250/red-cats-quaze-leads-autonomous-sustainment-solution-to-win-u-s-army-xtech-kinetic-reach-competition",
+      "fechaOriginal": "2026-12-10",
+      "tituloOriginal": "Red Cat’s Quaze Leads Autonomous Sustainment Solution to Win U.S. Army xTech Kinetic Reach Competition",
+      "imagen": "https://ir.redcatholdings.com/_assets/_9ce1928aa6671ba1a4b29d1483912be5/redcatholdings/db/1176/10132/social_image_resized.jpg",
+      "titulo": "Una solución de recarga autónoma liderada por Quaze, de Red Cat, gana el concurso xTech Kinetic Reach del U.S. Army",
+      "entradilla": "El sistema FOX, que combina carga inalámbrica, enjambres de drones y comunicaciones de largo alcance, ha sido uno de los cinco ganadores del concurso del U.S. Army y ha recibido un premio de 150.000 dólares.",
+      "cuerpo": [
+        "Red Cat Holdings ha anunciado que una propuesta liderada por su filial Quaze Technologies figura entre los cinco ganadores del concurso xTech | Kinetic Reach del U.S. Army. La solución premiada, denominada FOX: Autonomous Forward Recharge System for Contested Environments, ha obtenido un premio de 150.000 dólares. El sistema integra tecnologías de Quaze, Red Cat Aerial y Apium Swarm Robotics, dos empresas que Red Cat adquirió a lo largo de este año.",
+        "La propuesta se basa en la tecnología de carga inalámbrica FOX de Quaze y aborda tres aspectos de la autonomía persistente: acceso a la energía, robótica y comunicaciones. Su objetivo es que los drones puedan recargarse de forma autónoma en entornos disputados, de modo que los soldados puedan realizar misiones ISR y emplear sistemas FPV con capacidad de ataque sin tener que permanecer en el punto avanzado de lanzamiento y recarga. Según la compañía, esto permite ampliar la autonomía operativa, reducir la carga logística y limitar la exposición del personal. El sistema está pensado para equipos pequeños, puede transportarse en mochilas y se despliega y recupera con rapidez.",
+        "En pruebas militares anteriores, la solución demostró más de 12 horas de disponibilidad en espera antes de activar la misión ISR, recarga sin contacto fiable en condiciones ambientales exigentes y conectividad constante por satélite. También mostró capacidad de vuelo en enjambre con varios drones y la gestión de las distintas tecnologías desde una única interfaz de control terrestre basada en ATAK (Android Team Awareness Kit). El concurso incluyó un ejercicio de campo de diez días en Alemania, en el que los soldados evaluaron las tecnologías y aportaron sus valoraciones directamente.",
+        "Francis Roy, presidente de Quaze Technologies, señaló que la carga inalámbrica autónoma, integrada con las plataformas de Red Cat Aerial y las capacidades de enjambre de Apium, abre nuevas posibilidades operativas y reduce la exposición de los soldados en primera línea. Por su parte, Jeff Thompson, consejero delegado de Red Cat, consideró que el reconocimiento demuestra el valor de combinar las tecnologías de las empresas del grupo. Red Cat seguirá perfeccionando el sistema de cara a una nueva evaluación del U.S. Army prevista para febrero de 2027, que podría dar lugar a futuros contratos."
+      ],
+      "relevancia": 4,
+      "motivo": "Muestra una capacidad operativa novedosa de recarga autónoma y enjambres de drones validada por el U.S. Army, de interés directo para las Fuerzas Armadas españolas y para la cartera de Red Cat que representa CETA.",
+      "creada": "2026-12-11T22:59:30.672Z"
     }
   ]
 }
