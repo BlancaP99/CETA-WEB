@@ -1,6 +1,8 @@
 /* CETA · Gestión — ceta.aero/gestion
    Los datos se guardan cifrados en un archivo del PC del usuario (ver vault.js).
-   Nada se envía a ningún servidor. */
+   Ese archivo puede estar en una carpeta compartida (OneDrive…) y usarlo varias personas:
+   los cambios de cada una se juntan (ver "varias personas" más abajo).
+   El ciclo comercial (tarifas, ofertas, pedidos) está en ciclo.js. */
 const $ = (s, el = document) => el.querySelector(s);
 const uid = () => Math.random().toString(36).slice(2, 10);
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -36,6 +38,63 @@ function seed() {
 }
 let db = null;
 
+/* ---- varias personas con el mismo archivo ----
+   "base" es la última versión del archivo que conocemos. Si al guardar resulta que otro ordenador
+   lo ha cambiado, se juntan las dos versiones registro a registro (factura, oferta, cliente…):
+   gana lo que haya cambiado cada uno, y si los dos han tocado lo mismo, lo nuestro.
+   El borrador de factura es de cada ordenador (drafts[DEV]), no se comparte. */
+const DEV = (() => { let d = localStorage.getItem('ceta-dev'); if (!d) { d = uid() + uid(); localStorage.setItem('ceta-dev', d); } return d; })();
+let base = null;
+const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+const pick = (b, o, t) => same(t, b) ? o : same(o, b) ? t : o;
+const isList = v => Array.isArray(v) && v.every(x => x && typeof x === 'object' && 'id' in x);
+function mergeList(b = [], o = [], t = []) {
+  const B = new Map(b.map(x => [x.id, x])), T = new Map(t.map(x => [x.id, x])), O = new Set(o.map(x => x.id));
+  const out = [];
+  for (const x of o) { const bx = B.get(x.id), tx = T.get(x.id); if (tx) out.push(pick(bx, x, tx)); else if (!bx || !same(x, bx)) out.push(x); }
+  for (const x of t) if (!O.has(x.id)) { const bx = B.get(x.id); if (!bx || !same(x, bx)) out.push(x); }
+  return out;
+}
+function merge3(b, o, t) {
+  const out = {};
+  for (const k of new Set([...Object.keys(o), ...Object.keys(t)])) {
+    const bv = b?.[k], ov = o[k], tv = t[k];
+    let v;
+    if ((isList(ov) || ov === undefined) && (isList(tv) || tv === undefined)) v = mergeList(bv, ov, tv);
+    else if (k === 'drafts') v = merge3(bv || {}, ov || {}, tv || {});
+    else if (ov === undefined) v = same(tv, bv) ? undefined : tv;
+    else v = pick(bv, ov, tv);
+    if (v !== undefined) out[k] = v;
+  }
+  return out;
+}
+const toFile = () => { const f = { ...db }; f.drafts = { ...(db.drafts || {}), [DEV]: db.draft }; delete f.draft; return f; };
+function adopt(merged, theirs) {
+  base = structuredClone(theirs);
+  merged.draft = merged.drafts?.[DEV] || db.draft;
+  db = merged;
+  if (typeof migrate === 'function') migrate(db);
+  refreshSoon();
+}
+/* Repinta la pantalla, pero sin quitarle el cursor a quien está escribiendo. */
+function refreshSoon() {
+  const a = document.activeElement, v = $('#view');
+  if (a && v.contains(a) && /INPUT|TEXTAREA|SELECT/.test(a.tagName))
+    v.addEventListener('focusout', () => setTimeout(() => { if (db && !v.contains(document.activeElement)) render(); }, 0), { once: true });
+  else if (db) render();
+}
+/* Cada 15 s mira si otro ordenador ha guardado cambios. */
+setInterval(async () => {
+  if (!db || saveTimer || writing || document.hidden) return;
+  try {
+    const theirs = await Vault.peek(); if (!theirs) return;
+    const merged = merge3(base, toFile(), theirs), diff = !same(merged, theirs);
+    adopt(merged, theirs);
+    if (diff) save();
+    toast('Datos actualizados desde otro ordenador');
+  } catch (e) { if (e.code === 'PASS') lockApp(e.message); }
+}, 15000);
+
 /* ---- guardado: en cola, para no escribir el archivo dos veces a la vez ---- */
 let saveTimer = null, writing = null, dirty = false;
 function setSaveState(txt, err) { const s = $('#save-state'); s.textContent = txt; s.classList.toggle('err', !!err); }
@@ -45,10 +104,18 @@ function writeNow() {
   dirty = false; setSaveState('Guardando…');
   writing = (async () => {
     if (!(await checkWrite())) return;
-    await Vault.save(db);
-    setSaveState('Guardado ✓');
+    for (let intento = 0; intento < 4; intento++) {
+      const f = toFile();
+      try { await Vault.save(f); base = structuredClone(f); setSaveState('Guardado ✓'); return; }
+      catch (e) {
+        if (e.code !== 'CHANGED') throw e;
+        adopt(merge3(base, f, e.theirs), e.theirs);
+        toast('Otra persona también ha hecho cambios: se han juntado con los tuyos');
+      }
+    }
+    throw new Error('el archivo está cambiando continuamente, inténtalo en un momento');
   })()
-    .catch(e => { setSaveState('No se ha podido guardar', true); toast('No se pudo guardar: ' + e.message); })
+    .catch(e => { setSaveState('No se ha podido guardar', true); toast('No se pudo guardar: ' + e.message); if (e.code === 'PASS') lockApp(e.message); })
     .finally(() => { writing = null; if (dirty) writeNow(); });
   return writing;
 }
@@ -165,17 +232,19 @@ function printInvoice(f) {
 }
 
 /* ---------------- vistas ---------------- */
-let view = 'editor';
+let view = 'ofertas';
+const PARENT = { editor: 'facturas', oferta: 'ofertas', pedido: 'pedidos', empresas: 'ajustes' };
 function go(v) {
   view = v;
-  document.querySelectorAll('.topbar nav button').forEach(b => b.classList.toggle('active', b.dataset.view === v));
+  document.querySelectorAll('.topbar nav button').forEach(b => b.classList.toggle('active', b.dataset.view === (PARENT[v] || v)));
+  window.scrollTo(0, 0);
   render();
 }
 document.querySelectorAll('.topbar nav button').forEach(b => b.onclick = () => go(b.dataset.view));
 
-function render() {
-  ({ editor: renderEditor, facturas: renderFacturas, empresas: renderEmpresas, clientes: renderClientes, noticias: renderNoticias, ajustes: renderAjustes })[view]();
-}
+/* ciclo.js añade aquí ofertas, pedidos, tarifas y proveedores */
+const VIEWS = { editor: renderEditor, facturas: renderFacturas, empresas: renderEmpresas, clientes: renderClientes, noticias: renderNoticias, ajustes: renderAjustes };
+function render() { (VIEWS[view] || VIEWS.facturas)(); }
 
 /* ----- editor ----- */
 function renderEditor() {
@@ -349,7 +418,8 @@ function renderEmpresas() {
         <div class="row"><div><label>CIF</label><input data-f="cif" value="${esc(e.cif)}"></div><div><label>Serie (prefijo del nº)</label><input data-f="serie" value="${esc(e.serie)}"></div></div>
         <div class="field"><label>Dirección</label><input data-f="direccion" value="${esc(e.direccion)}"></div>
         <div class="row three"><div><label>C.P.</label><input data-f="cp" value="${esc(e.cp)}"></div><div><label>Ciudad</label><input data-f="ciudad" value="${esc(e.ciudad)}"></div><div><label>País</label><input data-f="pais" value="${esc(e.pais)}"></div></div>
-        <div class="row three"><div><label>Teléfono</label><input data-f="telefono" value="${esc(e.telefono)}"></div><div><label>Email</label><input data-f="email" value="${esc(e.email)}"></div><div><label>Web</label><input data-f="web" value="${esc(e.web)}"></div></div>
+        <div class="row three"><div><label>Teléfono</label><input data-f="telefono" value="${esc(e.telefono)}"></div><div><label>Fax</label><input data-f="fax" value="${esc(e.fax || '')}"></div><div><label>Email</label><input data-f="email" value="${esc(e.email)}"></div></div>
+        <div class="field"><label>Web</label><input data-f="web" value="${esc(e.web)}"></div>
         <label>Cuentas bancarias</label>
         ${e.cuentas.map(c => `<div class="bank" data-cta="${c.id}">
           <input data-c="banco" placeholder="Banco" value="${esc(c.banco)}">
@@ -358,6 +428,7 @@ function renderEmpresas() {
           <button class="btn ghost small" data-delcta title="Quitar">✕</button></div>`).join('')}
         <button class="btn small" data-addcta>+ Añadir cuenta</button>
         <div class="field" style="margin-top:14px"><label>Texto al pie de la factura</label><textarea data-f="pie" rows="2">${esc(e.pie)}</textarea></div>
+        <div class="field"><label>Texto final de las ofertas</label><textarea data-f="textoOferta" rows="4">${esc(e.textoOferta || '')}</textarea></div>
         ${db.emisores.length > 1 ? '<button class="btn ghost small" data-delem>Eliminar empresa</button>' : ''}
       </div>`).join('')}</div>`;
 
@@ -401,19 +472,21 @@ function renderClientes() {
         <div class="row"><div><label>CIF / NIF</label><input data-f="cif" value="${esc(c.cif)}"></div><div><label>Email</label><input data-f="email" value="${esc(c.email)}"></div></div>
         <div class="field"><label>Dirección</label><input data-f="direccion" value="${esc(c.direccion)}"></div>
         <div class="row three"><div><label>C.P.</label><input data-f="cp" value="${esc(c.cp)}"></div><div><label>Ciudad</label><input data-f="ciudad" value="${esc(c.ciudad)}"></div><div><label>País</label><input data-f="pais" value="${esc(c.pais)}"></div></div>
-        <div class="field"><label>Referencia habitual (contrato, pedido…)</label><input data-f="referencia" value="${esc(c.referencia)}"></div>
+        <div class="row"><div><label>Referencia habitual (contrato, pedido…)</label><input data-f="referencia" value="${esc(c.referencia)}"></div><div><label>IVA habitual %</label><input data-f="iva" type="number" step="any" value="${esc(c.iva ?? 21)}"></div></div>
+        <div class="field"><label>Usuario final habitual (para los pedidos a proveedores)</label><textarea data-f="usuarioFinal" rows="2">${esc(c.usuarioFinal || '')}</textarea></div>
         <button class="btn ghost small" data-delcl>Eliminar cliente</button>
       </div>`).join('') || '<div class="empty">Sin clientes todavía.</div>'}</div>`;
   const v = $('#view');
   const cl = el => cliente(el.closest('[data-cl]')?.dataset.cl);
-  v.oninput = ev => { const c = cl(ev.target); if (c && ev.target.dataset.f) { c[ev.target.dataset.f] = ev.target.value; save(); } };
+  v.oninput = ev => { const c = cl(ev.target), k = ev.target.dataset.f; if (c && k) { c[k] = k === 'iva' ? +ev.target.value || 0 : ev.target.value; save(); } };
   v.onchange = null;
   v.onclick = ev => {
     const t = ev.target;
-    if (t.id === 'add-cl') { db.clientes.unshift({ id: uid(), nombre: '', cif: '', direccion: '', cp: '', ciudad: '', pais: 'España', email: '', referencia: '' }); save(); renderClientes(); $('[data-cl] input').focus(); }
+    if (t.id === 'add-cl') { db.clientes.unshift({ id: uid(), nombre: '', cif: '', direccion: '', cp: '', ciudad: '', pais: 'España', email: '', referencia: '', iva: 21, usuarioFinal: '' }); save(); renderClientes(); $('[data-cl] input').focus(); }
     if (t.dataset.delcl !== undefined) {
       const c = cl(t);
       if (db.facturas.some(f => f.clienteId === c.id)) return toast('Tiene facturas: no se puede eliminar');
+      if ((db.ofertas || []).some(o => o.clienteId === c.id)) return toast('Tiene ofertas: no se puede eliminar');
       if (confirm('¿Eliminar ' + (c.nombre || 'este cliente') + '?')) { db.clientes = db.clientes.filter(x => x !== c); save(); renderClientes(); }
     }
   };
@@ -431,11 +504,16 @@ function renderAjustes() {
         <h3>Archivo de datos</h3>
         <p>Todo se guarda en este archivo de tu ordenador, cifrado con tu contraseña:</p>
         <p><b>${esc(Vault.fileName())}</b></p>
-        <p class="hint">Consejo: si el archivo está dentro de una carpeta de OneDrive, tendrás copia en la nube sin hacer nada.</p>
+        <p class="hint">Para trabajar varias personas, el archivo tiene que estar en una carpeta compartida de OneDrive y cada una lo abre desde su ordenador con la misma contraseña. Los cambios de cada una se juntan solos.</p>
         <div class="actions" style="margin-top:14px">
           <button class="btn" id="aj-copy">Descargar copia de seguridad</button>
           <button class="btn" id="aj-other">Usar otro archivo</button>
         </div>
+      </div>
+      <div class="card">
+        <h3>Empresas que facturan</h3>
+        <p>Datos fiscales, logos, cuentas bancarias y textos de CETA y DELTA que salen en facturas, ofertas y pedidos.</p>
+        <button class="btn" id="aj-emp">Editar empresas</button>
       </div>
       <div class="card">
         <h3>Publicación en la web</h3>
@@ -464,6 +542,7 @@ function renderAjustes() {
       catch (e) { toast('No funciona: ' + e.message); }
     }
     if (t.id === 'gh-del' && confirm('¿Quitar la clave de GitHub de este archivo?')) { delete db.github; writeNow(); renderAjustes(); }
+    if (t.id === 'aj-emp') go('empresas');
     if (t.id === 'aj-copy') { await Vault.exportCopy(db); toast('Copia descargada (se abre con la misma contraseña)'); }
     if (t.id === 'aj-other' && confirm('Se cerrará la sesión y podrás elegir otro archivo de datos. ¿Seguir?')) { await Vault.forgetFile(); lockApp(); }
     if (t.id === 'aj-pass') {
@@ -568,18 +647,21 @@ function lockCreate() {
 function busy(on) { lockBody().querySelectorAll('button, input').forEach(el => el.disabled = on); if (on) lockMsg('Abriendo…'); else if ($('#lock-msg').textContent === 'Abriendo…') lockMsg(''); }
 
 function enterApp() {
+  base = structuredClone(db);
+  db.draft = db.drafts?.[DEV] || db.draft || null;
+  if (typeof migrate === 'function') migrate(db);
   if (!db.draft) db.draft = newDraft();
   document.body.classList.remove('locked');
   lockBody().innerHTML = ''; lockMsg('');
   setSaveState('Guardado ✓');
   checkWrite();
-  go('editor');
+  go('ofertas');
   resetIdle();
 }
 
 async function lockApp(msg) {
   if (db && (saveTimer || writing)) await writeNow();
-  Vault.lock(); db = null;
+  Vault.lock(); db = null; base = null;
   $('#view').innerHTML = ''; $('#print-area').innerHTML = '';
   clearTimeout(idleTimer);
   showLock(msg);
