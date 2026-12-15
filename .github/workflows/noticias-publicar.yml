@@ -1,9 +1,12 @@
 # Cuando se aprueba o retira una noticia desde ceta.aero/gestion,
 # regenera noticias.html y las páginas noticia-*.html,
-# y publica en LinkedIn las noticias marcadas con "Publicar en LinkedIn".
+# publica en LinkedIn las noticias marcadas con "Publicar en LinkedIn"
+# y, cada 15 minutos, publica las noticias programadas cuya hora ya ha llegado.
 name: Noticias - publicar
 
 on:
+  schedule:
+    - cron: "*/15 * * * *"   # cada 15 minutos: noticias y publicaciones de LinkedIn programadas
   push:
     branches: [master]
     paths: ["datos-noticias/noticias.json"]
@@ -24,6 +27,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Noticias programadas
+        run: node tools/noticias/programadas.mjs --cambios /tmp/programadas.json
       - name: LinkedIn
         env:
           LINKEDIN_TOKEN: ${{ secrets.LINKEDIN_TOKEN }}
@@ -38,6 +43,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           for i in 1 2 3 4; do
             git fetch -q origin master && git reset -q --hard origin/master
+            node tools/noticias/aplicar.mjs /tmp/programadas.json
             node tools/noticias/aplicar.mjs /tmp/linkedin.json
             node tools/noticias/publicar.mjs
             git add -A

@@ -19,7 +19,8 @@ const CAMBIOS = args.includes('--cambios') ? args[args.indexOf('--cambios') + 1]
 const DOMINIO = (fs.existsSync(path.join(ROOT, 'CNAME')) ? fs.readFileSync(path.join(ROOT, 'CNAME'), 'utf8').trim() : 'ceta.aero');
 
 const datos = JSON.parse(fs.readFileSync(DATA, 'utf8'));
-const pendientes = datos.items.filter(n => n.estado === 'publicada' && n.linkedin?.estado === 'pendiente');
+const toca = li => li?.estado === 'pendiente' || (li?.estado === 'programada' && new Date(li.cuando) <= new Date());
+const pendientes = datos.items.filter(n => n.estado === 'publicada' && toca(n.linkedin));
 const cambios = { items: {} };
 const fin = () => { fs.writeFileSync(CAMBIOS, JSON.stringify(cambios, null, 1)); };
 if (!pendientes.length) { console.log('LinkedIn: nada pendiente'); fin(); process.exit(0); }

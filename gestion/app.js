@@ -786,13 +786,16 @@ function drawNoticias() {
   const items = news.data.items;
   const count = e => items.filter(n => n.estado === e).length;
   const list = items.filter(n => n.estado === newsTab)
-    .sort((a, b) => newsTab === 'publicada' ? (b.publicada || '').localeCompare(a.publicada || '') : (b.fechaOriginal || '').localeCompare(a.fechaOriginal || ''));
+    .sort((a, b) => newsTab === 'publicada' ? (b.publicada || '').localeCompare(a.publicada || '')
+      : newsTab === 'programada' ? (a.programada || '').localeCompare(b.programada || '')
+      : (b.fechaOriginal || '').localeCompare(a.fechaOriginal || ''));
   const stars = n => n ? '★'.repeat(n) + '☆'.repeat(5 - n) : '';
   $('#view').innerHTML = `
     <div class="sectionbar"><h2>Noticias</h2>
       <div class="actions"><button class="btn small" id="nw-reload">Actualizar</button></div></div>
     <div class="filters tabs">
       <button class="pill ${newsTab === 'borrador' ? 'on' : ''}" data-tab="borrador">Pendientes (${count('borrador')})</button>
+      <button class="pill ${newsTab === 'programada' ? 'on' : ''}" data-tab="programada">Programadas (${count('programada')})</button>
       <button class="pill ${newsTab === 'publicada' ? 'on' : ''}" data-tab="publicada">Publicadas (${count('publicada')})</button>
       <button class="pill ${newsTab === 'descartada' ? 'on' : ''}" data-tab="descartada">Descartadas (${count('descartada')})</button>
       <button class="pill ${newsTab === 'fuentes' ? 'on' : ''}" data-tab="fuentes">Fuentes (${3 + (news.data.fuentes || []).length})</button>
@@ -805,6 +808,7 @@ function drawNoticias() {
           <a class="hint" href="${esc(n.url)}" target="_blank" rel="noopener">Ver noticia original ↗</a>
           ${n.relevancia ? `<div class="stars" title="Interés para CETA">${stars(n.relevancia)}</div><div class="hint">${esc(n.motivo || '')}</div>` : ''}
           ${n.estado === 'publicada' ? `<div class="hint">Publicada el ${fechaLarga(n.publicada)}</div>${linkedinHTML(n)}` : ''}
+          ${n.estado === 'programada' ? `<div class="li-st ok">🕒 Se publicará el ${fechaHora(n.programada)}</div>${n.programaLinkedin ? '<div class="hint">…y a la vez en LinkedIn</div>' : ''}` : ''}
         </div>
         <div class="news-main">
           <div class="field"><label>Titular</label><input data-n="titulo" value="${esc(n.titulo)}"></div>
@@ -812,11 +816,13 @@ function drawNoticias() {
           <div class="field"><label>Texto (deja una línea en blanco entre párrafos)</label><textarea data-n="cuerpo" rows="7">${esc((n.cuerpo || []).join('\n\n'))}</textarea></div>
           <div class="field"><label>Imagen (dirección web, opcional)</label><input data-n="imagen" value="${esc(n.imagen)}"></div>
           <div class="actions">
-            ${n.estado === 'borrador' ? '<button class="btn primary" data-act="publicar">Publicar en la web</button><button class="btn" data-act="descartar">Descartar</button>' : ''}
-            ${n.estado === 'publicada' ? `<button class="btn primary" data-act="guardar">Guardar cambios en la web</button>${!n.linkedin || n.linkedin.estado === 'error' ? `<button class="btn li" data-act="linkedin">${n.linkedin ? 'Reintentar en LinkedIn' : 'Publicar en LinkedIn'}</button>` : ''}<button class="btn" data-act="retirar">Retirar de la web</button>` : ''}
+            ${n.estado === 'borrador' ? '<button class="btn primary" data-act="publicar">Publicar en la web</button><button class="btn" data-act="programar">🕒 Programar</button><button class="btn" data-act="descartar">Descartar</button>' : ''}
+            ${n.estado === 'programada' ? '<button class="btn primary" data-act="guardar">Guardar cambios</button><button class="btn" data-act="programar">🕒 Cambiar fecha</button><button class="btn" data-act="publicar">Publicar ahora</button><button class="btn" data-act="desprogramar">Quitar programación</button>' : ''}
+            ${n.estado === 'publicada' ? `<button class="btn primary" data-act="guardar">Guardar cambios en la web</button>${!n.linkedin || n.linkedin.estado === 'error' ? `<button class="btn li" data-act="linkedin">${n.linkedin ? 'Reintentar en LinkedIn' : 'Publicar en LinkedIn'}</button><button class="btn" data-act="li-programar">🕒 Programar en LinkedIn</button>` : ''}<button class="btn" data-act="retirar">Retirar de la web</button>` : ''}
             ${n.estado === 'descartada' ? '<button class="btn" data-act="recuperar">Volver a pendientes</button>' : ''}
             <button class="btn" data-act="pdf">PDF</button>
           </div>
+          ${progBox(n)}
         </div>
       </div>`).join('')
       : `<div class="empty">${newsTab === 'borrador' ? 'No hay noticias pendientes. Cada mañana se buscan noticias nuevas.' : 'Nada por aquí.'}</div>`}`;
@@ -829,11 +835,33 @@ function drawNoticias() {
     if (t.id === 'fu-add' || t.dataset.fudel || t.dataset.fure) return fuentesClick(t);
     const act = t.dataset.act; if (!act) return;
     const card = t.closest('[data-id]'), id = card.dataset.id;
+    if (act === 'programar' || act === 'li-programar') {
+      const box = card.querySelector('.prog-box');
+      const nuevo = act === 'programar' ? 'web' : 'li';
+      box.hidden = !box.hidden && box.dataset.modo === nuevo;   // el mismo botón lo abre y lo cierra
+      box.dataset.modo = nuevo;
+      box.querySelector('.prog-li').hidden = box.dataset.modo === 'li' ? false : !box.querySelector('[data-p="conLi"]').checked;
+      box.querySelector('.prog-conli').hidden = box.dataset.modo === 'li';
+      box.querySelector('[data-act="prog-ok"]').textContent = box.dataset.modo === 'li' ? 'Programar en LinkedIn' : 'Programar publicación';
+      return;
+    }
     const val = k => card.querySelector(`[data-n="${k}"]`).value.trim();
     const edits = item => {
       item.titulo = val('titulo'); item.entradilla = val('entradilla'); item.imagen = val('imagen');
       item.cuerpo = val('cuerpo').split(/\n\s*\n/).map(p => p.replace(/\s*\n\s*/g, ' ').trim()).filter(Boolean);
     };
+    let cuando = '', progLi = null;
+    if (act === 'prog-ok') {
+      const box = card.querySelector('.prog-box'), modo = box.dataset.modo;
+      const d = new Date(box.querySelector('[data-p="cuando"]').value);
+      if (isNaN(d)) return toast('Elige el día y la hora');
+      if (d < new Date(Date.now() + 60000)) return toast('La fecha tiene que ser en el futuro');
+      if (modo === 'web' && (!val('titulo') || !val('cuerpo'))) return toast('Falta el titular o el texto');
+      cuando = d.toISOString();
+      const conLi = modo === 'li' || box.querySelector('[data-p="conLi"]').checked;
+      progLi = conLi ? { texto: box.querySelector('[data-p="liTexto"]').value.trim() } : null;
+      t.dataset.modo = modo;
+    }
     if (act === 'pdf') { const n = { ...news.data.items.find(x => x.id === id) }; edits(n); printNews(n); return; }
     if ((act === 'publicar' || act === 'guardar') && (!val('titulo') || !val('cuerpo'))) return toast('Falta el titular o el texto');
     if (act === 'retirar' && !confirm('¿Quitar esta noticia de la web?')) return;
@@ -843,25 +871,54 @@ function drawNoticias() {
       liTexto = prompt('Texto de la publicación en LinkedIn (debajo se añade el enlace a la noticia en ceta.aero). Puedes cambiarlo:', n.linkedin?.texto || `${val('titulo')}\n\n${val('entradilla')}`);
       if (liTexto === null) return;
     }
-    const msgs = { publicar: 'Publicar noticia', guardar: 'Actualizar noticia', descartar: 'Descartar noticia', retirar: 'Retirar noticia', recuperar: 'Recuperar noticia', linkedin: 'LinkedIn' };
+    const modo = t.dataset.modo;
+    const msgs = { 'prog-ok': modo === 'li' ? 'Programar en LinkedIn' : 'Programar noticia', desprogramar: 'Quitar programación', 'li-cancelar': 'Cancelar LinkedIn programado', publicar: 'Publicar noticia', guardar: 'Actualizar noticia', descartar: 'Descartar noticia', retirar: 'Retirar noticia', recuperar: 'Recuperar noticia', linkedin: 'LinkedIn' };
     card.querySelectorAll('button').forEach(b => b.disabled = true);
     try {
       await changeNews(id, item => {
-        if (act === 'publicar' || act === 'guardar') edits(item);
-        if (act === 'publicar') {
-          item.estado = 'publicada'; item.publicada = new Date().toISOString();
+        if (act === 'publicar' || act === 'guardar' || (act === 'prog-ok' && modo === 'web')) edits(item);
+        const ponSlug = () => {
           const used = new Set(news.data.items.filter(x => x !== item).map(x => x.slug).filter(Boolean));
           let s = slugify(item.titulo) || item.id, k = 2; while (used.has(s)) s = slugify(item.titulo) + '-' + k++;
           item.slug = s;
+        };
+        if (act === 'publicar') {
+          if (item.estado === 'programada' && item.programaLinkedin) item.linkedin = { estado: 'pendiente', texto: item.programaLinkedin.texto, pedida: new Date().toISOString() };
+          item.estado = 'publicada'; item.publicada = new Date().toISOString();
+          delete item.programada; delete item.programaLinkedin;
+          ponSlug();
         }
+        if (act === 'prog-ok' && modo === 'web') { item.estado = 'programada'; item.programada = cuando; item.programaLinkedin = progLi; ponSlug(); }
+        if (act === 'prog-ok' && modo === 'li') item.linkedin = { estado: 'programada', cuando, texto: progLi.texto, pedida: new Date().toISOString() };
+        if (act === 'desprogramar') { item.estado = 'borrador'; delete item.programada; delete item.programaLinkedin; }
+        if (act === 'li-cancelar') delete item.linkedin;
         if (act === 'descartar') item.estado = 'descartada';
         if (act === 'linkedin') item.linkedin = { estado: 'pendiente', texto: liTexto.trim(), pedida: new Date().toISOString() };
         if (act === 'retirar' || act === 'recuperar') { item.estado = act === 'retirar' ? 'descartada' : 'borrador'; }
       }, `${msgs[act]}: ${val('titulo').slice(0, 60)}`);
-      toast({ linkedin: 'Enviada: saldrá en LinkedIn en un par de minutos', publicar: 'Publicada. Aparecerá en ceta.aero en unos minutos', guardar: 'Cambios enviados a la web', descartar: 'Descartada', retirar: 'Retirada de la web', recuperar: 'Vuelve a estar pendiente' }[act]);
+      toast({ 'prog-ok': `Programada para el ${fechaHora(cuando)}`, desprogramar: 'Vuelve a estar pendiente', 'li-cancelar': 'Publicación en LinkedIn cancelada', linkedin: 'Enviada: saldrá en LinkedIn en un par de minutos', publicar: 'Publicada. Aparecerá en ceta.aero en unos minutos', guardar: 'Cambios enviados a la web', descartar: 'Descartada', retirar: 'Retirada de la web', recuperar: 'Vuelve a estar pendiente' }[act]);
+      if (act === 'prog-ok' && modo === 'web') newsTab = 'programada';
       drawNoticias();
     } catch (e) { toast(e.message); card.querySelectorAll('button').forEach(b => b.disabled = false); }
   };
+  v.onchange = ev => {
+    if (ev.target.dataset.p === 'conLi') ev.target.closest('.prog-box').querySelector('.prog-li').hidden = !ev.target.checked;
+  };
+}
+
+/* ---- programar ---- */
+const fechaHora = iso => new Date(iso).toLocaleString('es-ES', { day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+const localInput = d => { const p = x => String(x).padStart(2, '0'); return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}T${p(d.getHours())}:${p(d.getMinutes())}`; };
+function progBox(n) {
+  const def = n.programada ? new Date(n.programada) : (() => { const d = new Date(); d.setDate(d.getDate() + 1); d.setHours(9, 0, 0, 0); return d; })();
+  const liTxt = n.programaLinkedin?.texto || n.linkedin?.texto || `${n.titulo}\n\n${n.entradilla}`;
+  return `<div class="prog-box" hidden data-modo="web">
+    <div class="row"><div><label>Día y hora (hora de España)</label><input type="datetime-local" data-p="cuando" value="${localInput(def)}" min="${localInput(new Date())}"></div></div>
+    <label class="check prog-conli"><input type="checkbox" data-p="conLi" ${n.programaLinkedin ? 'checked' : ''}> Publicar también en LinkedIn a la misma hora</label>
+    <div class="field prog-li" hidden><label>Texto para LinkedIn (debajo se añade el enlace a la noticia)</label><textarea data-p="liTexto" rows="4">${esc(liTxt)}</textarea></div>
+    <p class="hint">Se publica sola a esa hora (con unos minutos de margen). Puedes cambiarla o quitarla cuando quieras.</p>
+    <button class="btn primary" data-act="prog-ok">Programar publicación</button>
+  </div>`;
 }
 
 /* ---- LinkedIn ---- */
@@ -871,6 +928,7 @@ function linkedinHTML(n) {
   const li = n.linkedin;
   const est = !li ? '' : li.estado === 'publicada' ? `<div class="li-st ok">En LinkedIn ✓${li.post ? ` · <a href="https://www.linkedin.com/feed/update/${esc(li.post)}" target="_blank" rel="noopener">ver</a>` : ''}</div>`
     : li.estado === 'pendiente' ? '<div class="li-st">LinkedIn: publicando… (pulsa Actualizar en un par de minutos)</div>'
+    : li.estado === 'programada' ? `<div class="li-st ok">🕒 LinkedIn: el ${fechaHora(li.cuando)}</div><button class="link" data-act="li-cancelar">Cancelar</button>`
     : `<div class="li-st err">LinkedIn: ${esc(li.error || 'error')}</div>`;
   return `${est}<a class="hint" href="${share}" target="_blank" rel="noopener">Compartir en LinkedIn a mano ↗</a>`;
 }

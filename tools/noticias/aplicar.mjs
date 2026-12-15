@@ -23,6 +23,12 @@ export function aplicar(datos, c) {
     if (ch.en && ch.en.de !== huella(n)) delete ch.en;   // el texto ha cambiado mientras: se traducirá en la próxima vuelta
     if (ch.linkedin) n.linkedin = { ...(n.linkedin || {}), ...ch.linkedin };
     if (ch.en) n.en = ch.en;
+    // Noticia programada cuya hora ha llegado (solo si nadie la ha cambiado mientras tanto)
+    if (ch.programadaHecha && n.estado === 'programada' && n.programada === ch.programadaHecha) {
+      n.estado = 'publicada'; n.publicada = ch.programadaHecha;
+      if (n.programaLinkedin) n.linkedin = { estado: 'pendiente', texto: n.programaLinkedin.texto || '', pedida: ch.programadaHecha };
+      delete n.programada; delete n.programaLinkedin;
+    }
     if (ch.imagen && !n.imagen) n.imagen = ch.imagen;
     if (ch.sinImagen && !n.imagen) n.sinImagen = true;
   }

@@ -260,3 +260,6 @@ label.btn.primary { color: #fff; }
 .li-st.ok { color: #1a7f37; font-weight: 600; }
 .li-st.err { color: var(--red); }
 .fu-tipo { display: flex; }
+.prog-box { margin-top: 14px; padding: 14px; background: #f6f8fc; border-radius: 10px; }
+.prog-box label.check { display: flex; gap: 8px; align-items: center; margin: 10px 0; text-transform: none; letter-spacing: 0; font-size: 14px; }
+.prog-box input[type=datetime-local] { max-width: 260px; }
