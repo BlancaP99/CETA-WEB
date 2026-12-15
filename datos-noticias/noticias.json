@@ -96,7 +96,8 @@
     "https://ir.redcatholdings.com/news-events/press-releases/detail/249/red-cat-reports-q3-2026-revenue-growth-of-22-yy-ytd-q3-2026-revenue-growth-of-227-yy-announced-public-purchase-to-acquire-steyr-motors-ag-and-advancement-to-dow-swarm-forge-crucible-4",
     "https://ir.redcatholdings.com/news-events/press-releases/detail/248/red-cat-announces-strategic-partnership-with-sine-engineering-to-strengthen-resilient-communications-and-navigation-across-air-and-maritime-systems",
     "https://ir.redcatholdings.com/news-events/press-releases/detail/250/red-cats-quaze-leads-autonomous-sustainment-solution-to-win-u-s-army-xtech-kinetic-reach-competition",
-    "https://www.avinc.com/2026/12/15/p550-successfully-completes-mosa-verification-testing/"
+    "https://www.avinc.com/2026/12/15/p550-successfully-completes-mosa-verification-testing/",
+    "https://www.avinc.com/2025/05/06/av-launches-titan-4-and-expands-titan-family-ushering-in-the-next-era-of-rf-counter-uas-dominance/"
   ],
   "items": [
     {
@@ -356,6 +357,37 @@
       "creada": "2026-12-15T14:25:09.547Z",
       "publicada": "2026-12-15T14:26:27.348Z",
       "slug": "el-p550-de-aerovironment-supera-la-verificacion-independiente-de-su"
+    },
+    {
+      "id": "2025-05-06-av-launches-titan-4-and-expands-titan-family-ushering-in-the-next-era",
+      "estado": "borrador",
+      "fuente": "avinc.com",
+      "url": "https://www.avinc.com/2025/05/06/av-launches-titan-4-and-expands-titan-family-ushering-in-the-next-era-of-rf-counter-uas-dominance/",
+      "fechaOriginal": "2025-05-06",
+      "tituloOriginal": "AV Launches Titan 4 and Expands Titan Family, Ushering in the Next Era of RF Counter-UAS Dominance - AeroVironment",
+      "imagen": "https://www.avinc.com/wp-content/uploads/2026/04/titan_av_media__banner.jpg",
+      "titulo": "AeroVironment presenta Titan 4 y amplía su familia de sistemas antidrón por radiofrecuencia",
+      "entradilla": "AV ha lanzado Titan 4, nueva generación de su sistema C-UAS basado en radiofrecuencia para detectar y neutralizar drones de los Grupos 1 y 2, y ha ampliado la familia Titan con varias soluciones complementarias.",
+      "cuerpo": [
+        "AeroVironment (AV) ha anunciado Titan 4, la nueva generación de su tecnología contra sistemas aéreos no tripulados (C-UAS) basada en radiofrecuencia, orientada a detectar y neutralizar amenazas de drones de los Grupos 1 y 2. El sistema es portátil y puede emplearse en configuración móvil, desembarcada o en instalación fija, con un tiempo de despliegue inferior a cinco minutos para crear una cúpula de protección sobre personal e infraestructuras. Frente a su predecesor de doble chasis, Titan 4 se integra en un único chasis compacto, es un 17 % más ligero y un 73 % más pequeño, y ofrece casi un 250 % más de potencia de transmisión, con 540 W en total repartidos en seis bandas de RF. Además, incorpora el sistema Titan-SV para la detección pasiva y de largo alcance de amenazas, apoyada en inteligencia artificial y aprendizaje automático.",
+        "Según Trace Stevenson, presidente del segmento de Sistemas Autónomos de AV, el desarrollo se basa en la experiencia de más de mil unidades desplegadas y cientos de miles de horas de operación, y permitirá responder tanto a amenazas individuales como a enjambres de drones en entornos exigentes mediante contramedidas adaptativas, autónomas y escalonadas.",
+        "Titan 4 encabeza la gama Titan C-UAS, que AV amplía con nuevas soluciones: Titan-MS, el sistema más potente de la familia, que fusiona sensores de RF, radar y ópticos con algoritmos de IA para instalaciones fijas en los dominios aéreo, marítimo y terrestre; Titan-EO/IR, plataforma portátil que combina las capacidades de RF con sensores infrarrojos de onda media (MWIR); Titan-SV LOB, solución fija o embarcada en vehículo que añade azimut y elevación precisos y seguimiento 3D a la cobertura de 360° de Titan-SV; y Titan-SV MOSA/SOSA, en desarrollo, que traslada la detección pasiva de Titan-SV a una tarjeta de sensores de arquitectura abierta. Jimmy Jenkins, vicepresidente ejecutivo del Grupo de Ataque de Precisión y Sistemas de Defensa de AV, señaló que estas soluciones pasan de prototipo a producción a gran escala.",
+        "Titan fue seleccionado en 2022 como capacidad de programa oficial (Program of Record) C-UAS por un cliente no revelado del Departamento de Defensa estadounidense. Desde entonces, el Ejército de Tierra, la Armada, la Fuerza Aérea, los Marines y las Fuerzas de Operaciones Especiales de EE. UU. han desplegado más de 1.000 unidades en todo el mundo. También lo emplean departamentos federales para la protección de grandes eventos y países de la OTAN, Latinoamérica y otros socios aliados."
+      ],
+      "relevancia": 5,
+      "motivo": "Lanzamiento de un nuevo sistema C-UAS de AeroVironment, fabricante representado por CETA, con capacidades de gran interés para las Fuerzas Armadas españolas y ya en uso en países de la OTAN.",
+      "en": {
+        "titulo": "AeroVironment unveils Titan 4 and expands its family of RF counter-drone systems",
+        "entradilla": "AV has launched Titan 4, the new generation of its radio frequency-based C-UAS system for detecting and defeating Group 1 and 2 drones, and has expanded the Titan family with several complementary solutions.",
+        "cuerpo": [
+          "AeroVironment (AV) has announced Titan 4, the new generation of its radio frequency-based Counter-Unmanned Aerial Systems (C-UAS) technology, designed to detect and defeat Group 1 and 2 drone threats. The system is portable and can be used in mobile, dismounted or fixed-site configurations, deploying in under five minutes to create a protective dome over personnel and infrastructure. Compared with its dual-chassis predecessor, Titan 4 is integrated into a single compact chassis, is 17% lighter and 73% smaller, and offers nearly 250% more transmit power, with 540 W in total across six RF bands. It also incorporates the Titan-SV system for passive, long-range threat detection supported by artificial intelligence and machine learning.",
+          "According to Trace Stevenson, President of AV's Autonomous Systems Segment, the development draws on experience from more than a thousand units fielded and hundreds of thousands of operational hours, and will enable responses to both individual threats and drone swarms in demanding environments through adaptive, autonomous and escalating countermeasures.",
+          "Titan 4 leads the Titan C-UAS range, which AV is expanding with new solutions: Titan-MS, the most powerful system in the family, which fuses RF, radar and optical sensors with AI algorithms for fixed-site installations in the air, sea and land domains; Titan-EO/IR, a portable platform combining RF capabilities with Middle Wavelength Infrared (MWIR) sensors; Titan-SV LOB, a fixed-site or vehicle-mounted solution that adds precise azimuth, elevation and 3D tracking to Titan-SV's 360° coverage; and Titan-SV MOSA/SOSA, in development, which brings Titan-SV's passive detection to an open-architecture sensor card. Jimmy Jenkins, Executive Vice President of AV's Precision Strike and Defense Systems Group, said these solutions are moving from prototype to full-scale production.",
+          "Titan was selected in 2022 as a C-UAS Program of Record capability by an undisclosed US Department of Defense customer. Since then, the US Army, Navy, Air Force, Marines and Special Operations Forces have deployed more than 1,000 units worldwide. It is also used by federal departments to protect major events, and by countries across NATO, Latin America and other allied partners."
+        ],
+        "de": "7de11afffefa"
+      },
+      "creada": "2026-12-15T14:39:30.680Z"
     }
   ],
   "fuentes": [
@@ -375,8 +407,11 @@
       "url": "https://www.avinc.com/2025/05/06/av-launches-titan-4-and-expands-titan-family-ushering-in-the-next-era-of-rf-counter-uas-dominance/",
       "nombre": "",
       "tipo": "puntual",
-      "estado": "pendiente",
-      "creada": "2026-12-15T14:38:53.156Z"
+      "estado": "hecha",
+      "creada": "2026-12-15T14:38:53.156Z",
+      "itemId": "2025-05-06-av-launches-titan-4-and-expands-titan-family-ushering-in-the-next-era",
+      "revisada": "2026-12-15T14:39:30.680Z",
+      "error": ""
     }
   ]
 }
