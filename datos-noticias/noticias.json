@@ -362,8 +362,11 @@
       "url": "https://www.tekever.com/news/tekever-signs-up-to-400-million-corvus-contract-to-deliver-next-generation-battlefield-intelligence-capability-to-the-british-army/",
       "nombre": "",
       "tipo": "puntual",
-      "estado": "pendiente",
-      "creada": "2026-12-15T14:27:11.201Z"
+      "estado": "hecha",
+      "creada": "2026-12-15T14:27:11.201Z",
+      "itemId": "2026-12-15-tekever-signs-up-to-400-million-corvus-contract-to-deliver-next-genera",
+      "revisada": "2026-12-15T14:27:50.930Z",
+      "error": ""
     }
   ]
 }
