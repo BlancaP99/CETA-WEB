@@ -173,12 +173,21 @@ for (const f of datos.fuentes || []) {
   }
 }
 
+/* ---------------- 2b. buscar la foto de las noticias que se quedaron sin ella ---------------- */
+for (const n of datos.items.filter(n => !n.imagen && n.url && !n.sinImagen).slice(0, 10)) {
+  try {
+    const { imagen } = await textoArticulo(n.url);
+    cambios.items[n.id] = { ...(cambios.items[n.id] || {}), ...(imagen ? { imagen } : { sinImagen: true }) };
+    console.log(`  foto ${imagen ? '✓' : '—'} ${n.titulo}`);
+  } catch (e) { console.error(`  foto ✗ ${n.id}: ${e.message}`); }
+}
+
 /* ---------------- 3. versión inglesa de las noticias que no la tienen ---------------- */
 if (client) {
   const falta = datos.items.filter(n => n.estado !== 'descartada' && n.titulo && n.cuerpo?.length && (!n.en || n.en.de !== huella(n)))
     .sort((a, b) => (a.estado === 'publicada' ? 0 : 1) - (b.estado === 'publicada' ? 0 : 1));
   for (const n of falta.slice(0, MAX_TRADUCCIONES)) {
-    try { cambios.items[n.id] = { en: await traducir(n) }; console.log(`  EN: ${n.titulo}`); }
+    try { cambios.items[n.id] = { ...(cambios.items[n.id] || {}), en: await traducir(n) }; console.log(`  EN: ${n.titulo}`); }
     catch (e) { console.error(`  ✗ traducción ${n.id}: ${e.message}`); }
   }
 }

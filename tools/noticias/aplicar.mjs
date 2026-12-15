@@ -23,6 +23,8 @@ export function aplicar(datos, c) {
     if (ch.en && ch.en.de !== huella(n)) delete ch.en;   // el texto ha cambiado mientras: se traducirá en la próxima vuelta
     if (ch.linkedin) n.linkedin = { ...(n.linkedin || {}), ...ch.linkedin };
     if (ch.en) n.en = ch.en;
+    if (ch.imagen && !n.imagen) n.imagen = ch.imagen;
+    if (ch.sinImagen && !n.imagen) n.sinImagen = true;
   }
   for (const [id, ch] of Object.entries(c.fuentes || {})) {
     const f = (datos.fuentes || []).find(x => x.id === id); if (f) Object.assign(f, ch);

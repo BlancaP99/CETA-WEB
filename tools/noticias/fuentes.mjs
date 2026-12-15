@@ -73,15 +73,50 @@ async function redcat() {
 export const FUENTES = { aerovironment, tekever, redcat };
 
 /* Texto principal de un artículo (para que Claude lo resuma). */
-export async function textoArticulo(url) { return textoArticuloDesde(await get(url)); }
-export async function textoArticuloDesde(html) {
+export async function textoArticulo(url) { return textoArticuloDesde(await get(url), url); }
+
+/* Imagen principal de una página: og:image / twitter:image, la de los datos estructurados,
+   o la primera foto grande del artículo (o su imagen de fondo). */
+export function imagenDe(html, base) {
+  const abs = u => { try { return new URL(decode(u).trim(), base).href; } catch { return ''; } };
+  const malo = u => !u || /^data:|\.svg(\?|$)|logo|icon|avatar|sprite|placeholder|blank\.gif|pixel/i.test(u);
+  const metaRe = /<meta\b[^>]*>/gi;
+  for (const m of html.matchAll(metaRe)) {
+    const tag = m[0];
+    const key = (tag.match(/(?:property|name|itemprop)=["']([^"']+)["']/i) || [])[1] || '';
+    if (/^(og:image(:url|:secure_url)?|twitter:image(:src)?|image)$/i.test(key)) {
+      const c = (tag.match(/content=["']([^"']+)["']/i) || [])[1];
+      if (c && !malo(c)) return abs(c);
+    }
+  }
+  const rel = html.match(/<link[^>]+rel=["']image_src["'][^>]*href=["']([^"']+)["']/i);
+  if (rel && !malo(rel[1])) return abs(rel[1]);
+  for (const ld of html.matchAll(/<script[^>]+application\/ld\+json[^>]*>([\s\S]*?)<\/script>/gi)) {
+    const m = ld[1].match(/"image"\s*:\s*(?:\{[^}]*?"url"\s*:\s*)?\[?\s*"([^"]+)"/);
+    if (m && !malo(m[1])) return abs(m[1].replace(/\\\//g, '/'));
+  }
+  const zona = (html.match(/<article[\s\S]*?<\/article>/i) || html.match(/<main[\s\S]*?<\/main>/i) || [html])[0];
+  for (const zonaHtml of [zona, html]) {
+    for (const im of zonaHtml.matchAll(/<img\b[^>]*>/gi)) {
+      const t = im[0];
+      const src = (t.match(/\b(?:data-src|data-lazy-src|src)=["']([^"']+)["']/i) || [])[1]
+        || ((t.match(/\bsrcset=["']([^"']+)["']/i) || [])[1] || '').split(',').pop().trim().split(/\s+/)[0];
+      const w = +((t.match(/\bwidth=["']?(\d+)/i) || [])[1] || 0);
+      if (!malo(src) && (w === 0 || w >= 300)) return abs(src);
+    }
+    const bg = zonaHtml.match(/background-image:\s*url\((['"]?)([^'")]+\.(?:jpe?g|png|webp)[^'")]*)\1\)/i);
+    if (bg && !malo(bg[2])) return abs(bg[2]);
+  }
+  return '';
+}
+
+export async function textoArticuloDesde(html, base = '') {
   const pick = re => { const m = html.match(re); return m ? m[1] : ''; };
   let main = pick(/<article[^>]*>([\s\S]*?)<\/article>/) || pick(/<main[^>]*>([\s\S]*?)<\/main>/) || pick(/<body[^>]*>([\s\S]*?)<\/body>/) || html;
   main = main.replace(/<(script|style|nav|header|footer|form|svg|noscript)[\s\S]*?<\/\1>/gi, ' ');
   const parrafos = [...main.matchAll(/<(p|h2|h3|li)[^>]*>([\s\S]*?)<\/\1>/gi)].map(m => decode(m[2])).filter(t => t.length > 30);
   const texto = (parrafos.length ? parrafos.join('\n\n') : decode(main));
-  const og = (html.match(/<meta property="og:image" content="([^"]+)"/) || [])[1];
-  return { texto, imagen: og ? decode(og) : '' };
+  return { texto, imagen: imagenDe(html, base) };
 }
 
 /* ======================================================================
@@ -100,7 +135,7 @@ const fechaISO = s => { const d = new Date(s); return s && !isNaN(d) ? d.toISOSt
 /* Un artículo concreto: titular, fecha, imagen y texto. */
 export async function infoArticulo(url) {
   const html = await get(url);
-  const { texto, imagen } = await textoArticuloDesde(html);
+  const { texto, imagen } = await textoArticuloDesde(html, url);
   const titulo = meta(html, 'og:title', 'twitter:title') || decode((html.match(/<title[^>]*>([\s\S]*?)<\/title>/i) || [])[1]) || url;
   const fecha = fechaISO(meta(html, 'article:published_time', 'date', 'pubdate', 'publish-date', 'DC.date.issued'))
     || fechaISO((html.match(/<time[^>]+datetime=["']([^"']+)["']/i) || [])[1]) || '';
