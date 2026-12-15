@@ -356,17 +356,5 @@
       "slug": "el-p550-de-aerovironment-supera-la-verificacion-independiente-de-su"
     }
   ],
-  "fuentes": [
-    {
-      "id": "qp6kw4nw",
-      "url": "https://www.tekever.com/news/tekever-signs-up-to-400-million-corvus-contract-to-deliver-next-generation-battlefield-intelligence-capability-to-the-british-army/",
-      "nombre": "",
-      "tipo": "puntual",
-      "estado": "hecha",
-      "creada": "2026-12-15T14:10:31.827Z",
-      "itemId": "2026-12-15-tekever-signs-up-to-400-million-corvus-contract-to-deliver-next-genera",
-      "revisada": "2026-12-15T14:11:05.316Z",
-      "error": ""
-    }
-  ]
+  "fuentes": []
 }
