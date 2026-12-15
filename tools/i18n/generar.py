@@ -19,13 +19,17 @@ js = js.replace('/*EN_ES*/{}', json.dumps(EN_ES, ensure_ascii=False, indent=0)).
 open(os.path.join(ROOT, 'i18n.js'), 'w', encoding='utf-8').write(js)
 
 PAGES = [p for p in glob.glob(os.path.join(ROOT, '*.html')) if not p.endswith('index-nuevo.html')]
-TAG = '<script src="i18n.js"></script>'
+# El número de versión (?v=…) cambia cuando cambian las traducciones: así el navegador no usa una copia vieja.
+import hashlib
+ver = hashlib.sha1(js.encode()).hexdigest()[:8]
+TAG = f'<script src="i18n.js?v={ver}"></script>'
 for p in PAGES:
     h = open(p, encoding='utf-8').read()
-    if TAG not in h:
-        h = re.sub(r'(<meta charset="[^"]*"\s*/?>)', r'\1\n  ' + TAG, h, count=1, flags=re.I)
-        if TAG not in h: h = h.replace('<head>', '<head>\n  ' + TAG, 1)
-        open(p, 'w', encoding='utf-8').write(h)
+    h2 = re.sub(r'<script src="i18n\.js(\?v=\w+)?"></script>', TAG, h)
+    if TAG not in h2:
+        h2 = re.sub(r'(<meta charset="[^"]*"\s*/?>)', r'\1\n  ' + TAG, h2, count=1, flags=re.I)
+        if TAG not in h2: h2 = h2.replace('<head>', '<head>\n  ' + TAG, 1)
+    if h2 != h: open(p, 'w', encoding='utf-8').write(h2)
 
 # Comprobar qué textos visibles se quedan sin traducir
 class P(HTMLParser):
