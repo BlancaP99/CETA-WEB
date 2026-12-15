@@ -324,7 +324,7 @@
     },
     {
       "id": "2026-12-15-p550-successfully-completes-mosa-verification-testing",
-      "estado": "borrador",
+      "estado": "publicada",
       "fuente": "AeroVironment",
       "url": "https://www.avinc.com/2026/12/15/p550-successfully-completes-mosa-verification-testing/",
       "fechaOriginal": "2026-12-15",
@@ -351,7 +351,9 @@
         ],
         "de": "979f64c65d58"
       },
-      "creada": "2026-12-15T14:25:09.547Z"
+      "creada": "2026-12-15T14:25:09.547Z",
+      "publicada": "2026-12-15T14:26:27.348Z",
+      "slug": "el-p550-de-aerovironment-supera-la-verificacion-independiente-de-su"
     }
   ],
   "fuentes": [
