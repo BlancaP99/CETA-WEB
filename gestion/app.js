@@ -724,11 +724,16 @@ async function loadNews() {
 }
 /* Cambia una noticia y la sube. Siempre parte de la versión más reciente (la búsqueda diaria también escribe). */
 async function changeNews(id, fn, message) {
-  for (let intento = 0; intento < 2; intento++) {
-    await loadNews();
-    const item = news.data.items.find(n => n.id === id);
+  return changeNewsData(d => {
+    const item = d.items.find(n => n.id === id);
     if (!item) throw new Error('Esa noticia ya no existe');
     fn(item);
+  }, message);
+}
+async function changeNewsData(fn, message) {
+  for (let intento = 0; intento < 3; intento++) {
+    await loadNews();
+    fn(news.data);
     try {
       const j = await gh('PUT', NEWS_PATH, { message, content: b64enc(JSON.stringify(news.data, null, 2) + '\n'), sha: news.sha || undefined, branch: ghCfg().rama || 'master' });
       news.sha = j.content.sha;
@@ -768,15 +773,16 @@ function drawNoticias() {
       <button class="pill ${newsTab === 'borrador' ? 'on' : ''}" data-tab="borrador">Pendientes (${count('borrador')})</button>
       <button class="pill ${newsTab === 'publicada' ? 'on' : ''}" data-tab="publicada">Publicadas (${count('publicada')})</button>
       <button class="pill ${newsTab === 'descartada' ? 'on' : ''}" data-tab="descartada">Descartadas (${count('descartada')})</button>
+      <button class="pill ${newsTab === 'fuentes' ? 'on' : ''}" data-tab="fuentes">Fuentes (${3 + (news.data.fuentes || []).length})</button>
     </div>
-    ${list.length ? list.map(n => `
+    ${newsTab === 'fuentes' ? fuentesHTML() : list.length ? list.map(n => `
       <div class="card news" data-id="${esc(n.id)}">
         <div class="news-side">
           ${n.imagen ? `<img src="${esc(n.imagen)}" alt="">` : '<div class="news-noimg">Sin imagen</div>'}
           <div class="hint"><b>${esc(n.fuente)}</b> · ${fechaLarga(n.fechaOriginal)}</div>
           <a class="hint" href="${esc(n.url)}" target="_blank" rel="noopener">Ver noticia original ↗</a>
           ${n.relevancia ? `<div class="stars" title="Interés para CETA">${stars(n.relevancia)}</div><div class="hint">${esc(n.motivo || '')}</div>` : ''}
-          ${n.estado === 'publicada' ? `<div class="hint">Publicada el ${fechaLarga(n.publicada)}</div>` : ''}
+          ${n.estado === 'publicada' ? `<div class="hint">Publicada el ${fechaLarga(n.publicada)}</div>${linkedinHTML(n)}` : ''}
         </div>
         <div class="news-main">
           <div class="field"><label>Titular</label><input data-n="titulo" value="${esc(n.titulo)}"></div>
@@ -785,7 +791,7 @@ function drawNoticias() {
           <div class="field"><label>Imagen (dirección web, opcional)</label><input data-n="imagen" value="${esc(n.imagen)}"></div>
           <div class="actions">
             ${n.estado === 'borrador' ? '<button class="btn primary" data-act="publicar">Publicar en la web</button><button class="btn" data-act="descartar">Descartar</button>' : ''}
-            ${n.estado === 'publicada' ? '<button class="btn primary" data-act="guardar">Guardar cambios en la web</button><button class="btn" data-act="retirar">Retirar de la web</button>' : ''}
+            ${n.estado === 'publicada' ? `<button class="btn primary" data-act="guardar">Guardar cambios en la web</button>${!n.linkedin || n.linkedin.estado === 'error' ? `<button class="btn li" data-act="linkedin">${n.linkedin ? 'Reintentar en LinkedIn' : 'Publicar en LinkedIn'}</button>` : ''}<button class="btn" data-act="retirar">Retirar de la web</button>` : ''}
             ${n.estado === 'descartada' ? '<button class="btn" data-act="recuperar">Volver a pendientes</button>' : ''}
             <button class="btn" data-act="pdf">PDF</button>
           </div>
@@ -798,6 +804,7 @@ function drawNoticias() {
     const t = ev.target;
     if (t.dataset.tab) { newsTab = t.dataset.tab; drawNoticias(); return; }
     if (t.id === 'nw-reload') { renderNoticias(); return; }
+    if (t.id === 'fu-add' || t.dataset.fudel || t.dataset.fure) return fuentesClick(t);
     const act = t.dataset.act; if (!act) return;
     const card = t.closest('[data-id]'), id = card.dataset.id;
     const val = k => card.querySelector(`[data-n="${k}"]`).value.trim();
@@ -808,7 +815,13 @@ function drawNoticias() {
     if (act === 'pdf') { const n = { ...news.data.items.find(x => x.id === id) }; edits(n); printNews(n); return; }
     if ((act === 'publicar' || act === 'guardar') && (!val('titulo') || !val('cuerpo'))) return toast('Falta el titular o el texto');
     if (act === 'retirar' && !confirm('¿Quitar esta noticia de la web?')) return;
-    const msgs = { publicar: 'Publicar noticia', guardar: 'Actualizar noticia', descartar: 'Descartar noticia', retirar: 'Retirar noticia', recuperar: 'Recuperar noticia' };
+    let liTexto = '';
+    if (act === 'linkedin') {
+      const n = news.data.items.find(x => x.id === id);
+      liTexto = prompt('Texto de la publicación en LinkedIn (debajo se añade el enlace a la noticia en ceta.aero). Puedes cambiarlo:', n.linkedin?.texto || `${val('titulo')}\n\n${val('entradilla')}`);
+      if (liTexto === null) return;
+    }
+    const msgs = { publicar: 'Publicar noticia', guardar: 'Actualizar noticia', descartar: 'Descartar noticia', retirar: 'Retirar noticia', recuperar: 'Recuperar noticia', linkedin: 'LinkedIn' };
     card.querySelectorAll('button').forEach(b => b.disabled = true);
     try {
       await changeNews(id, item => {
@@ -820,12 +833,75 @@ function drawNoticias() {
           item.slug = s;
         }
         if (act === 'descartar') item.estado = 'descartada';
+        if (act === 'linkedin') item.linkedin = { estado: 'pendiente', texto: liTexto.trim(), pedida: new Date().toISOString() };
         if (act === 'retirar' || act === 'recuperar') { item.estado = act === 'retirar' ? 'descartada' : 'borrador'; }
       }, `${msgs[act]}: ${val('titulo').slice(0, 60)}`);
-      toast({ publicar: 'Publicada. Aparecerá en ceta.aero en unos minutos', guardar: 'Cambios enviados a la web', descartar: 'Descartada', retirar: 'Retirada de la web', recuperar: 'Vuelve a estar pendiente' }[act]);
+      toast({ linkedin: 'Enviada: saldrá en LinkedIn en un par de minutos', publicar: 'Publicada. Aparecerá en ceta.aero en unos minutos', guardar: 'Cambios enviados a la web', descartar: 'Descartada', retirar: 'Retirada de la web', recuperar: 'Vuelve a estar pendiente' }[act]);
       drawNoticias();
     } catch (e) { toast(e.message); card.querySelectorAll('button').forEach(b => b.disabled = false); }
   };
+}
+
+/* ---- LinkedIn ---- */
+function linkedinHTML(n) {
+  const enlace = `https://ceta.aero/noticia-${n.slug || n.id}.html`;
+  const share = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(enlace)}`;
+  const li = n.linkedin;
+  const est = !li ? '' : li.estado === 'publicada' ? `<div class="li-st ok">En LinkedIn ✓${li.post ? ` · <a href="https://www.linkedin.com/feed/update/${esc(li.post)}" target="_blank" rel="noopener">ver</a>` : ''}</div>`
+    : li.estado === 'pendiente' ? '<div class="li-st">LinkedIn: publicando… (pulsa Actualizar en un par de minutos)</div>'
+    : `<div class="li-st err">LinkedIn: ${esc(li.error || 'error')}</div>`;
+  return `${est}<a class="hint" href="${share}" target="_blank" rel="noopener">Compartir en LinkedIn a mano ↗</a>`;
+}
+
+/* ---- fuentes de noticias ---- */
+const FIJAS = [['AeroVironment', 'https://www.avinc.com/news/'], ['TEKEVER', 'https://www.tekever.com/news/'], ['Red Cat', 'https://ir.redcatholdings.com/news-events/press-releases']];
+function fuentesHTML() {
+  fuTipo = 'puntual';
+  const fu = news.data.fuentes || [];
+  const estado = f => f.tipo === 'puntual'
+    ? (f.estado === 'pendiente' ? 'Leyendo… el borrador aparecerá en Pendientes en unos minutos' : f.estado === 'hecha' ? 'Hecho: borrador creado en Pendientes' : 'Error: ' + esc(f.error || ''))
+    : (f.estado === 'error' ? 'Error: ' + esc(f.error || '') : f.revisada ? `Revisada el ${fechaLarga(f.revisada)}${f.ultimas ? ' · ' + esc(f.ultimas) : ''}` : 'Se revisará en unos minutos');
+  return `
+    <div class="card">
+      <h3>Añadir una fuente</h3>
+      <div class="field"><label>Dirección web (URL)</label><input id="fu-url" placeholder="https://… (un artículo, la página de noticias de una revista o su RSS)"></div>
+      <div class="row"><div><label>Nombre (opcional)</label><input id="fu-nombre" placeholder="Ej. Infodefensa"></div>
+        <div><label>Tipo</label><div class="seg fu-tipo"><button class="on" data-futipo="puntual">Artículo concreto (una vez)</button><button data-futipo="semanal">Revista o web (cada semana)</button></div></div></div>
+      <p class="hint"><b>Artículo concreto:</b> se lee una sola vez y se prepara el borrador en unos minutos. <b>Revista o web:</b> cada semana se miran sus artículos nuevos y se preparan borradores de los que interesan a CETA (como mucho 3 por semana).</p>
+      <button class="btn primary" id="fu-add">Añadir</button>
+    </div>
+    <div class="card"><h3>Fuentes</h3>
+      <table class="list"><thead><tr><th>Fuente</th><th>Tipo</th><th>Estado</th><th></th></tr></thead><tbody>
+        ${FIJAS.map(([n, u]) => `<tr><td><b>${n}</b><br><a class="hint" href="${u}" target="_blank" rel="noopener">${u}</a></td><td>Cada día</td><td class="hint">Fija</td><td></td></tr>`).join('')}
+        ${fu.map(f => `<tr><td><b>${esc(f.nombre || f.url.replace(/^https?:\/\/(www\.)?/, '').split('/')[0])}</b><br><a class="hint" href="${esc(f.url)}" target="_blank" rel="noopener">${esc(f.url.length > 70 ? f.url.slice(0, 70) + '…' : f.url)}</a></td>
+          <td>${f.tipo === 'puntual' ? 'Artículo' : 'Cada semana'}</td><td class="hint">${estado(f)}</td>
+          <td class="actions" style="justify-content:flex-end">${f.estado === 'error' ? `<button class="btn small" data-fure="${f.id}">Reintentar</button>` : ''}<button class="btn ghost small" data-fudel="${f.id}" title="Quitar">✕</button></td></tr>`).join('')}
+      </tbody></table></div>`;
+}
+let fuTipo = 'puntual';
+document.addEventListener('click', ev => {
+  const b = ev.target.closest('[data-futipo]'); if (!b) return;
+  fuTipo = b.dataset.futipo; document.querySelectorAll('[data-futipo]').forEach(x => x.classList.toggle('on', x === b));
+});
+async function fuentesClick(t) {
+  try {
+    if (t.id === 'fu-add') {
+      const url = $('#fu-url').value.trim(), nombre = $('#fu-nombre').value.trim();
+      if (!/^https?:\/\/\S+\.\S+/.test(url)) return toast('Escribe una dirección web completa (https://…)');
+      t.disabled = true;
+      await changeNewsData(d => {
+        d.fuentes ||= [];
+        if (d.fuentes.some(f => f.url === url)) throw new Error('Esa fuente ya está añadida');
+        d.fuentes.push({ id: uid(), url, nombre, tipo: fuTipo, estado: 'pendiente', creada: new Date().toISOString() });
+      }, `Nueva fuente de noticias: ${nombre || url}`.slice(0, 90));
+      toast(fuTipo === 'puntual' ? 'Añadido: el borrador aparecerá en Pendientes en unos minutos' : 'Añadida: se revisa ahora y después cada semana');
+    }
+    if (t.dataset.fudel && confirm('¿Quitar esta fuente? Las noticias ya creadas no se borran.'))
+      await changeNewsData(d => { d.fuentes = (d.fuentes || []).filter(f => f.id !== t.dataset.fudel); }, 'Quitar fuente de noticias');
+    if (t.dataset.fure)
+      await changeNewsData(d => { const f = (d.fuentes || []).find(x => x.id === t.dataset.fure); if (f) { f.estado = 'pendiente'; f.error = ''; f.revisada = ''; } }, 'Reintentar fuente de noticias');
+    drawNoticias();
+  } catch (e) { toast(e.message); t.disabled = false; }
 }
 
 /* PDF de la noticia en papel de CETA */

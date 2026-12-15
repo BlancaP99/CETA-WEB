@@ -73,8 +73,8 @@ async function redcat() {
 export const FUENTES = { aerovironment, tekever, redcat };
 
 /* Texto principal de un artículo (para que Claude lo resuma). */
-export async function textoArticulo(url) {
-  const html = await get(url);
+export async function textoArticulo(url) { return textoArticuloDesde(await get(url)); }
+export async function textoArticuloDesde(html) {
   const pick = re => { const m = html.match(re); return m ? m[1] : ''; };
   let main = pick(/<article[^>]*>([\s\S]*?)<\/article>/) || pick(/<main[^>]*>([\s\S]*?)<\/main>/) || pick(/<body[^>]*>([\s\S]*?)<\/body>/) || html;
   main = main.replace(/<(script|style|nav|header|footer|form|svg|noscript)[\s\S]*?<\/\1>/gi, ' ');
@@ -82,4 +82,61 @@ export async function textoArticulo(url) {
   const texto = (parrafos.length ? parrafos.join('\n\n') : decode(main));
   const og = (html.match(/<meta property="og:image" content="([^"]+)"/) || [])[1];
   return { texto, imagen: og ? decode(og) : '' };
+}
+
+/* ======================================================================
+   FUENTES AÑADIDAS DESDE EL PANEL (cualquier web)
+   ====================================================================== */
+const meta = (html, ...names) => {
+  for (const n of names) {
+    const m = html.match(new RegExp(`<meta[^>]+(?:property|name)=["']${n}["'][^>]*content=["']([^"']+)["']`, 'i'))
+      || html.match(new RegExp(`<meta[^>]+content=["']([^"']+)["'][^>]*(?:property|name)=["']${n}["']`, 'i'));
+    if (m) return decode(m[1]);
+  }
+  return '';
+};
+const fechaISO = s => { const d = new Date(s); return s && !isNaN(d) ? d.toISOString().slice(0, 10) : ''; };
+
+/* Un artículo concreto: titular, fecha, imagen y texto. */
+export async function infoArticulo(url) {
+  const html = await get(url);
+  const { texto, imagen } = await textoArticuloDesde(html);
+  const titulo = meta(html, 'og:title', 'twitter:title') || decode((html.match(/<title[^>]*>([\s\S]*?)<\/title>/i) || [])[1]) || url;
+  const fecha = fechaISO(meta(html, 'article:published_time', 'date', 'pubdate', 'publish-date', 'DC.date.issued'))
+    || fechaISO((html.match(/<time[^>]+datetime=["']([^"']+)["']/i) || [])[1]) || '';
+  return { titulo, fecha, imagen, texto };
+}
+
+function leerFeed(xml, fuente) {
+  const out = [];
+  const bloques = xml.match(/<item[\s>][\s\S]*?<\/item>/g) || xml.match(/<entry[\s>][\s\S]*?<\/entry>/g) || [];
+  for (const it of bloques) {
+    const tag = n => { const m = it.match(new RegExp(`<${n}[^>]*>([\\s\\S]*?)</${n}>`)); return m ? decode(m[1]) : ''; };
+    const url = tag('link') || (it.match(/<link[^>]+href=["']([^"']+)["']/) || [])[1] || '';
+    if (!url) continue;
+    const img = (it.match(/<(?:media:content|media:thumbnail|enclosure)[^>]+url=["']([^"']+\.(?:jpe?g|png|webp)[^"']*)["']/i) || [])[1] || '';
+    out.push({ fuente, url: url.trim(), titulo: tag('title'), fecha: fechaISO(tag('pubDate') || tag('published') || tag('updated') || tag('dc:date')), imagen: img });
+  }
+  return out;
+}
+
+/* Una revista o web de noticias: sus artículos más recientes (por RSS si tiene, si no por los enlaces de la página). */
+export async function listarRevista(url, fuente) {
+  const html = await get(url);
+  if (/^\s*(<\?xml|<rss|<feed)/i.test(html)) return leerFeed(html, fuente);
+  const feed = (html.match(/<link[^>]+type=["']application\/(?:rss|atom)\+xml["'][^>]*>/i) || [''])[0].match(/href=["']([^"']+)["']/);
+  if (feed) {
+    try { const l = leerFeed(await get(new URL(decode(feed[1]), url).href), fuente); if (l.length) return l; } catch { /* sigue con los enlaces */ }
+  }
+  const base = new URL(url), vistos = new Map();
+  for (const m of html.matchAll(/<a\s[^>]*href=["']([^"'#]+)["'][^>]*>([\s\S]*?)<\/a>/gi)) {
+    let u; try { u = new URL(decode(m[1]), url); } catch { continue; }
+    if (u.host !== base.host || u.pathname === base.pathname || u.pathname.length < 12) continue;
+    const t = decode(m[2]);
+    const pareceArticulo = (u.pathname.match(/-/g) || []).length >= 3 || /\/20\d\d\//.test(u.pathname);
+    if (!pareceArticulo || t.length < 25 || t.length > 220) continue;
+    const href = u.origin + u.pathname;
+    if (!vistos.has(href)) vistos.set(href, { fuente, url: href, titulo: t, fecha: (u.pathname.match(/\/(20\d\d)\/(\d\d)\/(\d\d)\//) || []).slice(1).join('-'), imagen: '' });
+  }
+  return [...vistos.values()].slice(0, 40);
 }

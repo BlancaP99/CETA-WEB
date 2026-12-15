@@ -1,17 +1,22 @@
-# Cada mañana busca noticias nuevas de AeroVironment, TEKEVER y Red Cat
+# Cada mañana busca noticias nuevas (AeroVironment, TEKEVER, Red Cat y las fuentes añadidas en el panel)
 # y deja borradores en datos-noticias/noticias.json para aprobarlos en ceta.aero/gestion.
+# Además, cada vez que se cambian las noticias desde el panel, procesa al momento las fuentes nuevas
+# (artículos sueltos y revistas recién añadidas) y prepara la versión en inglés de las noticias.
 name: Noticias - buscar
 
 on:
   schedule:
     - cron: "0 6 * * *"   # 06:00 UTC (07:00/08:00 en Madrid)
+  push:
+    branches: [master]
+    paths: ["datos-noticias/noticias.json"]
   workflow_dispatch: {}
 
 permissions:
   contents: write
 
 concurrency:
-  group: noticias
+  group: noticias-buscar
   cancel-in-progress: false
 
 jobs:
@@ -29,13 +34,19 @@ jobs:
         working-directory: tools/noticias
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-        run: node buscar.mjs
+        run: node buscar.mjs ${{ github.event_name == 'push' && '--solo-fuentes' || '' }} --cambios /tmp/cambios.json
       - name: Guardar borradores
         run: |
           git config user.name "CETA noticias"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add datos-noticias/noticias.json
-          git diff --cached --quiet && exit 0
-          git commit -m "Noticias: nuevos borradores"
-          git pull --rebase
-          git push
+          for i in 1 2 3 4; do
+            git fetch -q origin master && git reset -q --hard origin/master
+            node tools/noticias/aplicar.mjs /tmp/cambios.json
+            node tools/noticias/publicar.mjs
+            git add -A
+            git diff --cached --quiet && exit 0
+            git commit -q -m "Noticias: nuevos borradores"
+            git push -q origin HEAD:master && exit 0
+            sleep $((i * 5))
+          done
+          exit 1

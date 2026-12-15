@@ -255,3 +255,8 @@ label.btn.primary { color: #fff; }
 .ex-card details pre { white-space: pre-wrap; font-size: 11px; max-height: 220px; overflow: auto; background: #f6f8fc; padding: 8px; border-radius: 8px; }
 .grid-ex { display: grid; grid-template-columns: 1fr 1fr; gap: 0 14px; }
 .grid-ex .field:first-child { grid-column: 1 / -1; }
+.btn.li { background: #0a66c2; color: #fff; border-color: #0a66c2; }
+.li-st { font-size: 13px; margin-top: 6px; color: var(--soft); }
+.li-st.ok { color: #1a7f37; font-weight: 600; }
+.li-st.err { color: var(--red); }
+.fu-tipo { display: flex; }
