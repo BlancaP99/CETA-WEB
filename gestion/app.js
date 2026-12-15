@@ -610,41 +610,12 @@ async function afterLogin() {
       return lockMsg('Tu usuario no tiene acceso a los datos de CETA. Pide que te añadan.');
     }
     const data = await Vault.load();
-    if (data) { db = data; enterApp(); } else lockFirstTime();
+    db = data || await Vault.start(seed());   // la primera vez se crean los datos en Supabase
+    enterApp();
   } catch (e) {
     if (e.code === 'PASS') { await Vault.lock(); lockLogin(); }
     lockMsg(e.message);
   } finally { busy(false); }
-}
-
-/* Primera vez que se entra: traer los datos del antiguo archivo .ceta o empezar de cero. */
-function lockFirstTime() {
-  lockBody().innerHTML = `
-    <p class="hint">Todavía no hay datos guardados en la nube.</p>
-    <form id="lf">
-      <p><b>Traer los datos del archivo .ceta</b></p>
-      <div class="field"><label>Archivo .ceta</label><input type="file" id="lfile" accept=".ceta"></div>
-      <div class="field"><label>Contraseña de ese archivo</label><input type="password" id="lp" autocomplete="off"></div>
-      <button class="btn primary" type="submit">Traer los datos</button>
-    </form>
-    <button class="link" id="l-new">Empezar sin datos (solo si nunca se ha usado el panel)</button>`;
-  $('#lf').onsubmit = async ev => {
-    ev.preventDefault(); lockMsg('');
-    const file = $('#lfile').files[0], pass = $('#lp').value;
-    if (!file) return lockMsg('Elige el archivo .ceta');
-    if (!pass) return lockMsg('Escribe la contraseña del archivo');
-    busy(true);
-    try { db = await Vault.start(await Vault.readCetaFile(file, pass)); enterApp(); toast('Datos traídos a la nube ✓'); }
-    catch (e) { lockMsg(e.message); }
-    finally { busy(false); }
-  };
-  $('#l-new').onclick = async () => {
-    if (!confirm('Se empezará con los datos vacíos. ¿Seguro que no hay un archivo .ceta con datos?')) return;
-    busy(true);
-    try { db = await Vault.start(seed()); enterApp(); }
-    catch (e) { lockMsg(e.message); }
-    finally { busy(false); }
-  };
 }
 
 /* Se llega aquí desde el enlace del correo de "he olvidado mi contraseña". */

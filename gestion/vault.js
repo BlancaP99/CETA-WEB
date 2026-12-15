@@ -5,8 +5,7 @@
    - Todos los datos van en una fila con número de versión: si al guardar otra persona
      ha guardado antes, se avisa (error con code 'CHANGED' y los datos del otro)
      para juntar los cambios en vez de pisarlos.
-   - Supabase guarda además una copia por hora durante 90 días (tabla "historial").
-   - También sabe leer el antiguo archivo cifrado .ceta, para traer los datos una vez. */
+   - Supabase guarda además una copia por hora durante 90 días (tabla "historial"). */
 
 const Vault = (() => {
   const cfg = window.CETA_SUPABASE || {};
@@ -16,9 +15,6 @@ const Vault = (() => {
 
   let known = 0;       // versión de los datos que tenemos
   let email = '';
-
-  const dec = new TextDecoder(), enc = new TextEncoder();
-  const unb64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
 
   /* ---------- mensajes de error en castellano ---------- */
   function nice(err) {
@@ -34,18 +30,6 @@ const Vault = (() => {
     return new Error(m);
   }
   const ok = r => { if (r.error) throw nice(r.error); return r.data; };
-
-  /* ---------- antiguo archivo .ceta (cifrado AES-GCM + PBKDF2) ---------- */
-  async function unsealCeta(text, pass) {
-    let f;
-    try { f = JSON.parse(text); } catch { throw new Error('Ese archivo no es un archivo de datos de CETA.'); }
-    if (!f || f.app !== 'ceta-gestion') throw new Error('Ese archivo no es un archivo de datos de CETA.');
-    const base = await crypto.subtle.importKey('raw', enc.encode(pass), 'PBKDF2', false, ['deriveKey']);
-    const k = await crypto.subtle.deriveKey({ name: 'PBKDF2', salt: unb64(f.salt), iterations: f.iter || 600000, hash: 'SHA-256' },
-      base, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
-    try { return JSON.parse(dec.decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: unb64(f.iv) }, k, unb64(f.data)))); }
-    catch { throw new Error('Contraseña del archivo incorrecta.'); }
-  }
 
   return {
     supported: () => !!sb,
@@ -113,8 +97,6 @@ const Vault = (() => {
 
     /* Llama a fn() cuando se entra desde el enlace de "he olvidado la contraseña". */
     onRecovery(fn) { sb && sb.auth.onAuthStateChange(ev => { if (ev === 'PASSWORD_RECOVERY') fn(); }); },
-
-    readCetaFile: async (file, pass) => unsealCeta(await file.text(), pass),
 
     userEmail: () => email,
     async needsWritePermission() { return false; },
