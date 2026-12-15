@@ -3,6 +3,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+  <script src="i18n.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Company | CETA</title>
 <script id="Cookiebot" src="https://consent.cookiebot.com/uc.js" data-cbid="32ae8fb9-0700-4415-92fd-a329c0ab975e" data-blockingmode="auto" type="text/javascript"></script>
@@ -979,7 +980,7 @@ newsletterForm.addEventListener('submit',async event=>{
     newsletterForm.reset();
     newsletterSuccess.style.display='block';
   } catch(error) {
-    alert('Error. Please try again.');
+    alert((window.cetaT||String)('Error. Please try again.'));
   } finally {
     button.disabled=false;
   }

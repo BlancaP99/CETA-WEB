@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
+  <script src="i18n.js"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Aerospace Design &amp; Engineering | CETA</title>
 
@@ -1127,10 +1128,10 @@
           form.reset();
           success.style.display = 'block';
         } else {
-          alert('Sorry, there was a problem. Please try again.');
+          alert((window.cetaT||String)('Sorry, there was a problem. Please try again.'));
         }
       } catch (err) {
-        alert('Sorry, there was a problem. Please try again.');
+        alert((window.cetaT||String)('Sorry, there was a problem. Please try again.'));
       }
     });
   </script>

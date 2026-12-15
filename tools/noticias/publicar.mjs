@@ -16,6 +16,11 @@ const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '
 const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
 const fechaLarga = iso => { if (!iso) return ''; const [y, m, d] = iso.slice(0, 10).split('-'); return `${+d} de ${MESES[+m - 1]} de ${y}`; };
 const pagina = n => `noticia-${n.slug || n.id}.html`;
+const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const dateEN = iso => { if (!iso) return ''; const [y, m, d] = iso.slice(0, 10).split('-'); return `${+d} ${MONTHS[+m - 1]} ${y}`; };
+// Texto en los dos idiomas: la web enseña solo el elegido (ver i18n.js). Si aún no hay versión inglesa, sale el español.
+const bi = (es, en, tag = 'span') => en ? `<${tag} class="i18n-es">${es}</${tag}><${tag} class="i18n-en">${en}</${tag}>` : es;
+const en = (n, k) => n.en && n.en[k] ? n.en[k] : '';
 
 const datos = JSON.parse(fs.readFileSync(DATA, 'utf8'));
 const publicadas = datos.items.filter(n => n.estado === 'publicada')
@@ -52,9 +57,9 @@ const tarjetas = publicadas.map(n => `
       <a class="ceta-card" href="${pagina(n)}">
         ${n.imagen ? `<img src="${esc(n.imagen)}" alt="" loading="lazy">` : '<div class="ph"><img src="IMAGENES/LOGO_BLANCO.png" alt=""></div>'}
         <div class="b">
-          <div class="meta">${esc(n.fuente)} · ${fechaLarga(n.publicada)}</div>
-          <h3>${esc(n.titulo)}</h3>
-          <p>${esc(n.entradilla)}</p>
+          <div class="meta">${esc(n.fuente)} · ${bi(fechaLarga(n.publicada), dateEN(n.publicada))}</div>
+          <h3>${bi(esc(n.titulo), esc(en(n, 'titulo')))}</h3>
+          <p>${bi(esc(n.entradilla), esc(en(n, 'entradilla')))}</p>
         </div>
       </a>`).join('');
 const bloque = `${INI}
@@ -84,17 +89,18 @@ if (iHero < 0 || iPie < 0) throw new Error('noticias.html no tiene las marcas HE
 
 const hechas = new Set();
 for (const n of publicadas) {
-  const cuerpo = (n.cuerpo || []).map(p => `<p>${esc(p)}</p>`).join('\n      ');
+  const parr = l => (l || []).map(p => `<p>${esc(p)}</p>`).join('\n      ');
+  const cuerpo = bi(parr(n.cuerpo), n.en?.cuerpo?.length ? parr(n.en.cuerpo) : '', 'div');
   const art = `<!-- HERO -->
   ${CSS}
   <article class="ceta-article">
     <a class="ceta-back" href="noticias.html">← Noticias</a>
-    <div class="meta">${esc(n.fuente)} · ${fechaLarga(n.publicada)}</div>
-    <h1>${esc(n.titulo)}</h1>
-    <p class="lead">${esc(n.entradilla)}</p>
+    <div class="meta">${esc(n.fuente)} · ${bi(fechaLarga(n.publicada), dateEN(n.publicada))}</div>
+    <h1>${bi(esc(n.titulo), esc(en(n, 'titulo')))}</h1>
+    <p class="lead">${bi(esc(n.entradilla), esc(en(n, 'entradilla')))}</p>
     ${n.imagen ? `<img src="${esc(n.imagen)}" alt="">` : ''}
       ${cuerpo}
-    <div class="src">Fuente: <a href="${esc(n.url)}" target="_blank" rel="noopener">${esc(n.fuente)} — ${esc(n.tituloOriginal)}</a>${n.imagen ? ` · Imagen: ${esc(n.fuente)}` : ''}</div>
+    <div class="src">${bi('Fuente', 'Source')}: <a href="${esc(n.url)}" target="_blank" rel="noopener">${esc(n.fuente)} — ${esc(n.tituloOriginal)}</a>${n.imagen ? ` · ${bi('Imagen', 'Image')}: ${esc(n.fuente)}` : ''}</div>
   </article>
 
   `;

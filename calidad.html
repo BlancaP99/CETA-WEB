@@ -3,6 +3,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+  <script src="i18n.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Quality Assurance | CETA</title>
 
@@ -942,10 +943,10 @@ form?.addEventListener('submit',async(event) => {
       form.reset();
       success.style.display='block';
     } else {
-      alert('Error. Please try again.');
+      alert((window.cetaT||String)('Error. Please try again.'));
     }
   } catch(error) {
-    alert('Error. Please try again.');
+    alert((window.cetaT||String)('Error. Please try again.'));
   }
 });
 
