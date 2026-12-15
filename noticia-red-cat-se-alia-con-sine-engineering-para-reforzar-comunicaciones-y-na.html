@@ -41,18 +41,6 @@
       position:relative;
     }
 
-    /* ===== BACKGROUND ===== */
-    body::before{
-      content:"";
-      position:fixed;
-      inset:0;
-      background:
-        linear-gradient(180deg, rgba(0,30,70,.35), rgba(0,20,50,.55)),
-        url("IMAGENES/COCKPIT.webp") center/cover no-repeat fixed;
-      opacity:.40;
-      z-index:0;
-      pointer-events:none;
-    }
 
     .wrap{ position:relative; z-index:2; }
     .container{ width:min(var(--max),92vw); margin:0 auto; }
@@ -296,6 +284,7 @@
   <!-- ===== ELFSIGHT PLATFORM (LinkedIn Feed) ===== -->
   <!-- Oculto (no borrado). Para volver a mostrar el feed de LinkedIn, quitar este comentario y el style="display:none" de la seccion LINKEDIN FEED.
   <script src="https://elfsightcdn.com/platform.js" async></script> -->
+  <script src="fondo.js" defer></script>
 </head>
 
 <body>
