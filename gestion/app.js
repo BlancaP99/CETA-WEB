@@ -760,7 +760,29 @@ async function renderNoticias() {
   drawNoticias();
 }
 
+/* Mientras haya algo en marcha (una fuente que se está leyendo o una publicación en LinkedIn),
+   la lista se actualiza sola cada 20 segundos y avisa cuando llega el borrador. */
+let newsTimer = null;
+function vigilarNoticias() {
+  clearTimeout(newsTimer);
+  const d = news.data;
+  const enMarcha = (d.fuentes || []).some(f => f.estado === 'pendiente' || (f.tipo === 'semanal' && !f.revisada))
+    || d.items.some(n => n.linkedin?.estado === 'pendiente');
+  if (!enMarcha) return;
+  newsTimer = setTimeout(async () => {
+    if (view !== 'noticias' || !db) return;
+    const el = document.activeElement;
+    if (el && $('#view').contains(el) && /INPUT|TEXTAREA|SELECT/.test(el.tagName)) return vigilarNoticias();
+    const antes = news.data.items.filter(n => n.estado === 'borrador').length;
+    try { await loadNews(); } catch { return vigilarNoticias(); }
+    const ahora = news.data.items.filter(n => n.estado === 'borrador').length;
+    drawNoticias();
+    if (ahora > antes) toast(`${ahora - antes === 1 ? 'Ha llegado un borrador nuevo' : `Han llegado ${ahora - antes} borradores nuevos`} a Pendientes`);
+  }, 20000);
+}
+
 function drawNoticias() {
+  vigilarNoticias();
   const items = news.data.items;
   const count = e => items.filter(n => n.estado === e).length;
   const list = items.filter(n => n.estado === newsTab)
