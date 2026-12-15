@@ -95,7 +95,8 @@
     "https://www.tekever.com/news/arkeus-and-tekever-demonstrate-integrated-shipborne-isr-capability-for-amphibious-operations-at-repmus-2026/",
     "https://ir.redcatholdings.com/news-events/press-releases/detail/249/red-cat-reports-q3-2026-revenue-growth-of-22-yy-ytd-q3-2026-revenue-growth-of-227-yy-announced-public-purchase-to-acquire-steyr-motors-ag-and-advancement-to-dow-swarm-forge-crucible-4",
     "https://ir.redcatholdings.com/news-events/press-releases/detail/248/red-cat-announces-strategic-partnership-with-sine-engineering-to-strengthen-resilient-communications-and-navigation-across-air-and-maritime-systems",
-    "https://ir.redcatholdings.com/news-events/press-releases/detail/250/red-cats-quaze-leads-autonomous-sustainment-solution-to-win-u-s-army-xtech-kinetic-reach-competition"
+    "https://ir.redcatholdings.com/news-events/press-releases/detail/250/red-cats-quaze-leads-autonomous-sustainment-solution-to-win-u-s-army-xtech-kinetic-reach-competition",
+    "https://www.avinc.com/2026/12/15/p550-successfully-completes-mosa-verification-testing/"
   ],
   "items": [
     {
@@ -297,7 +298,7 @@
       "url": "https://www.tekever.com/news/tekever-signs-up-to-400-million-corvus-contract-to-deliver-next-generation-battlefield-intelligence-capability-to-the-british-army/",
       "fechaOriginal": "",
       "tituloOriginal": "TEKEVER signs up to £400 million CORVUS contract to deliver next-generation battlefield intelligence capability to the British Army – Tekever",
-      "imagen": "",
+      "imagen": "https://www.tekever.com/wp-content/uploads/2026/09/AR5_gray_mk3-scaled.jpeg",
       "titulo": "TEKEVER firma un contrato de hasta 400 millones de libras para dotar al Ejército británico del AR5 en el marco de CORVUS",
       "entradilla": "El Ministerio de Defensa del Reino Unido ha formalizado con TEKEVER un contrato de hasta 400 millones de libras dentro del Project CORVUS para incorporar al British Army el sistema aéreo no tripulado de larga autonomía AR5, destinado a misiones de inteligencia, vigilancia y reconocimiento.",
       "cuerpo": [
@@ -320,6 +321,37 @@
         "de": "e3c684e081a2"
       },
       "creada": "2026-12-15T14:11:05.315Z"
+    },
+    {
+      "id": "2026-12-15-p550-successfully-completes-mosa-verification-testing",
+      "estado": "borrador",
+      "fuente": "AeroVironment",
+      "url": "https://www.avinc.com/2026/12/15/p550-successfully-completes-mosa-verification-testing/",
+      "fechaOriginal": "2026-12-15",
+      "tituloOriginal": "P550™ Successfully Completes MOSA Verification Testing",
+      "imagen": "https://www.avinc.com/wp-content/uploads/2026/12/P550_Image.jpg?quality=100",
+      "titulo": "El P550 de AeroVironment supera la verificación independiente de su arquitectura abierta MOSA",
+      "entradilla": "Un evaluador externo contratado por el U.S. Army integró varios componentes de misión en un P550 utilizando el modelo MBSE y el SDK entregados en el marco del programa Long Range Reconnaissance (LRR).",
+      "cuerpo": [
+        "AeroVironment (AV) ha anunciado que su sistema aéreo no tripulado eVTOL P550 ha completado con éxito la verificación por parte de un tercero de su enfoque de sistemas abiertos modulares (MOSA), dentro del programa Long Range Reconnaissance (LRR) del Ejército de Estados Unidos.",
+        "Las pruebas las realizó una entidad independiente contratada por el U.S. Army, que integró diversos componentes de sistemas de misión en un P550 del propio Ejército. Para ello empleó las interfaces de hardware abiertas definidas en el modelo de ingeniería de sistemas basada en modelos (MBSE) y el kit de desarrollo de software (SDK) entregados por AV, con el que cargó el software de control en el ordenador de misión. Los componentes de terceros pudieron interoperar con el P550 tanto en mando y control como en el intercambio de datos de misión.",
+        "El P550 es un UAS eVTOL autónomo del Grupo 2 con cargas útiles y baterías intercambiables en caliente y sin herramientas, capacidad de carga multisensor de hasta 15 libras y hasta cinco horas de autonomía eléctrica. Según AV, la compañía, sus socios y sus clientes ya han integrado más de 20 componentes de misión a través de sus interfaces abiertas, entre ellos cargas útiles, enlaces de datos, equipos de navegación y software, para misiones de ISR, ataque de precisión, guerra electrónica y retransmisión de comunicaciones.",
+        "Trace Stevenson, presidente de sistemas autónomos de AV, señaló que el resultado demuestra que el P550 puede adaptarse a las necesidades de cada misión en horas y no en días, y que, junto con su facilidad de uso y su bajo coste de sostenimiento, su arquitectura MOSA garantiza su vigencia en el campo de batalla a largo plazo."
+      ],
+      "relevancia": 4,
+      "motivo": "Hito técnico de un sistema de AeroVironment, fabricante representado por CETA, que destaca la arquitectura abierta e interoperabilidad, aspectos de interés para las Fuerzas Armadas españolas.",
+      "en": {
+        "titulo": "AeroVironment's P550 passes independent verification of its MOSA open architecture",
+        "entradilla": "An external evaluator contracted by the U.S. Army integrated several mission components into a P550 using the MBSE model and SDK delivered under the Long Range Reconnaissance (LRR) programme.",
+        "cuerpo": [
+          "AeroVironment (AV) has announced that its P550 eVTOL unmanned aerial system has successfully completed third-party verification of its Modular Open Systems Approach (MOSA), as part of the U.S. Army's Long Range Reconnaissance (LRR) programme.",
+          "The tests were carried out by an independent entity contracted by the U.S. Army, which integrated various mission system components into one of the Army's own P550 systems. To do so, it used the open hardware interfaces defined in the Model Based Systems Engineering (MBSE) model and the Software Development Kit (SDK) supplied by AV, with which it loaded the control software onto the mission computer. The third-party components were able to interoperate with the P550 for both command and control and the exchange of mission data.",
+          "The P550 is an autonomous Group 2 eVTOL UAS featuring tool-free, hot-swappable payloads and batteries, multi-sensor payload capacity of up to 15 pounds and up to five hours of all-battery endurance. According to AV, the company, its partners and its customers have already integrated more than 20 mission components through its open interfaces, including payloads, datalinks, navigation equipment and software, for ISR, precision strike, electronic warfare and communications relay missions.",
+          "Trace Stevenson, president of autonomous systems at AV, said the result shows that the P550 can adapt to the needs of each mission in hours rather than days and that, together with its ease of use and low sustainment burden, its MOSA architecture ensures its battlefield relevance in the long term."
+        ],
+        "de": "979f64c65d58"
+      },
+      "creada": "2026-12-15T14:25:09.547Z"
     }
   ],
   "fuentes": [
