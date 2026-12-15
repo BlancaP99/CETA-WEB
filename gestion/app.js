@@ -234,8 +234,22 @@ function printInvoice(f) {
 /* ---------------- vistas ---------------- */
 let view = 'ofertas';
 const PARENT = { editor: 'facturas', oferta: 'ofertas', pedido: 'pedidos', empresas: 'ajustes' };
+/* Al recargar la página se vuelve a la misma pantalla (y a la misma oferta, pedido o pestaña de noticias). */
+function guardarVista() {
+  try {
+    sessionStorage.setItem('ceta-vista', JSON.stringify({ v: view, of: typeof curOferta !== 'undefined' ? curOferta : '', pd: typeof curPedido !== 'undefined' ? curPedido : '', nt: newsTab }));
+  } catch {}
+}
+function vistaGuardada() {
+  let s = {}; try { s = JSON.parse(sessionStorage.getItem('ceta-vista') || '{}'); } catch {}
+  if (s.nt) newsTab = s.nt;
+  if (s.v === 'oferta') { if ((db.ofertas || []).some(o => o.id === s.of)) curOferta = s.of; else return 'ofertas'; }
+  if (s.v === 'pedido') { if ((db.pedidos || []).some(p => p.id === s.pd)) curPedido = s.pd; else return 'pedidos'; }
+  return s.v && (VIEWS[s.v] || PARENT[s.v]) ? s.v : 'ofertas';
+}
 function go(v) {
   view = v;
+  guardarVista();
   document.querySelectorAll('.topbar nav button').forEach(b => b.classList.toggle('active', b.dataset.view === (PARENT[v] || v)));
   window.scrollTo(0, 0);
   render();
@@ -659,7 +673,7 @@ function enterApp() {
   lockBody().innerHTML = ''; lockMsg('');
   setSaveState('Guardado ✓');
   checkWrite();
-  go('ofertas');
+  go(vistaGuardada());
   resetIdle();
 }
 
@@ -848,7 +862,7 @@ function drawNoticias() {
   const v = $('#view');
   v.onclick = async ev => {
     const t = ev.target;
-    if (t.dataset.tab) { newsTab = t.dataset.tab; drawNoticias(); return; }
+    if (t.dataset.tab) { newsTab = t.dataset.tab; guardarVista(); drawNoticias(); return; }
     if (t.id === 'nw-reload') { renderNoticias(); return; }
     if (t.id === 'fu-add' || t.dataset.fudel || t.dataset.fure) return fuentesClick(t);
     const act = t.dataset.act; if (!act) return;
