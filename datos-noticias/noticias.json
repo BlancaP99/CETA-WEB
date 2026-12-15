@@ -287,6 +287,37 @@
         ],
         "de": "95215f2007ed"
       }
+    },
+    {
+      "id": "2026-12-15-tekever-signs-up-to-400-million-corvus-contract-to-deliver-next-genera",
+      "estado": "borrador",
+      "fuente": "tekever.com",
+      "url": "https://www.tekever.com/news/tekever-signs-up-to-400-million-corvus-contract-to-deliver-next-generation-battlefield-intelligence-capability-to-the-british-army/",
+      "fechaOriginal": "",
+      "tituloOriginal": "TEKEVER signs up to £400 million CORVUS contract to deliver next-generation battlefield intelligence capability to the British Army – Tekever",
+      "imagen": "",
+      "titulo": "TEKEVER firma un contrato de hasta 400 millones de libras para dotar al Ejército británico del AR5 en el marco de CORVUS",
+      "entradilla": "El Ministerio de Defensa del Reino Unido ha formalizado con TEKEVER un contrato de hasta 400 millones de libras dentro del Project CORVUS para incorporar al British Army el sistema aéreo no tripulado de larga autonomía AR5, destinado a misiones de inteligencia, vigilancia y reconocimiento.",
+      "cuerpo": [
+        "TEKEVER ha firmado en Bristol, el 16 de septiembre de 2026, un contrato valorado en hasta 400 millones de libras con el Ministerio de Defensa británico. El acuerdo, enmarcado en el Project CORVUS, prevé la entrada en servicio en el British Army del AR5, un sistema aéreo no tripulado de larga autonomía concebido para ofrecer capacidades persistentes de inteligencia, vigilancia y reconocimiento (ISR) a largo alcance.",
+        "La firma llega tras la selección del AR5 por parte del Ministerio de Defensa, una decisión respaldada por la experiencia operativa del sistema, que acumula más de 50.000 horas de vuelo en Ucrania desde 2022. Según la compañía, CORVUS permitirá a los mandos disponer de una mejor visión y comprensión del campo de batalla en distintos entornos operativos. Está previsto que el sistema comience a entrar en servicio a finales de este año.",
+        "El contrato refuerza además el programa de inversión estratégica OVERMATCH, de 400 millones de libras, con el que TEKEVER desarrolla su capacidad industrial en el Reino Unido. La fabricación del AR5 se concentrará en sus instalaciones de Swindon, con apoyo de sus actividades de ingeniería, formación y soporte operativo en el país y de un consorcio de pymes británicas.",
+        "Karl Brew, director general de TEKEVER UK, señaló que el acuerdo abre una nueva etapa en la relación con el British Army y el Ministerio de Defensa, y subrayó que CORVUS supone un enfoque distinto, basado en una capacidad que evoluciona de forma continua a lo largo de su vida útil. Por su parte, Luke Pollard, ministro de Preparación e Industria de Defensa, destacó que la adquisición mejora la capacidad del Ejército para ver, comprender y actuar antes, al tiempo que apoya a la industria británica y genera empleo cualificado."
+      ],
+      "relevancia": 5,
+      "motivo": "Gran contrato militar europeo para el AR5 de TEKEVER, fabricante representado por CETA, que avala el sistema ante las Fuerzas Armadas españolas.",
+      "en": {
+        "titulo": "TEKEVER signs contract worth up to £400 million to equip the British Army with the AR5 under CORVUS",
+        "entradilla": "The UK Ministry of Defence has signed a contract worth up to £400 million with TEKEVER under Project CORVUS to bring the AR5 long-endurance uncrewed aerial system into service with the British Army for intelligence, surveillance and reconnaissance missions.",
+        "cuerpo": [
+          "TEKEVER signed a contract worth up to £400 million with the UK Ministry of Defence in Bristol on 16 September 2026. The agreement, under Project CORVUS, will bring into service with the British Army the AR5, a long-endurance uncrewed aerial system designed to provide persistent, long-range intelligence, surveillance and reconnaissance (ISR) capabilities.",
+          "The signing follows the Ministry of Defence's selection of the AR5, a decision underpinned by the system's operational experience, including more than 50,000 flight hours in Ukraine since 2022. According to the company, CORVUS will give commanders greater visibility and understanding of the battlefield across a range of operational environments. The system is expected to begin entering service later this year.",
+          "The contract also strengthens OVERMATCH, TEKEVER's £400 million strategic investment programme to build its industrial capability in the United Kingdom. AR5 manufacturing will be centred at its Swindon facility, supported by its engineering, training and operational support activities in the country and by a consortium of British SMEs.",
+          "Karl Brew, managing director of TEKEVER UK, said the agreement opens a new chapter in the relationship with the British Army and the Ministry of Defence, stressing that CORVUS represents a different approach, based on a capability that evolves continuously throughout its service life. Luke Pollard, Minister for Defence Readiness and Industry, highlighted that the procurement improves the Army's ability to see, understand and act first, while backing British industry and creating skilled jobs."
+        ],
+        "de": "e3c684e081a2"
+      },
+      "creada": "2026-12-15T14:11:05.315Z"
     }
   ],
   "fuentes": [
@@ -295,8 +326,11 @@
       "url": "https://www.tekever.com/news/tekever-signs-up-to-400-million-corvus-contract-to-deliver-next-generation-battlefield-intelligence-capability-to-the-british-army/",
       "nombre": "",
       "tipo": "puntual",
-      "estado": "pendiente",
-      "creada": "2026-12-15T14:10:31.827Z"
+      "estado": "hecha",
+      "creada": "2026-12-15T14:10:31.827Z",
+      "itemId": "2026-12-15-tekever-signs-up-to-400-million-corvus-contract-to-deliver-next-genera",
+      "revisada": "2026-12-15T14:11:05.316Z",
+      "error": ""
     }
   ]
 }
