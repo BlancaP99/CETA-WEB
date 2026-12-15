@@ -1,0 +1,1084 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+  <script src="i18n.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy Policy | CETA</title>
+
+<script id="Cookiebot"
+  src="https://consent.cookiebot.com/uc.js"
+  data-cbid="32ae8fb9-0700-4415-92fd-a329c0ab975e"
+  data-blockingmode="auto"
+  type="text/javascript"></script>
+
+<style>
+/* ================= VARIABLES ================= */
+
+:root {
+  --brand:#002856;
+  --accent:#D52522;
+  --ink:#ffffff;
+  --ink-soft:rgba(255,255,255,.92);
+  --link:#aee1ff;
+  --max:1200px;
+  --fs-body:18px;
+  --fs-h1:clamp(28px,4.4vw,50px);
+  --fs-h2:clamp(16px,2.4vw,20px);
+}
+
+@font-face {
+  font-family:"Eurostile";
+  src:url("FONTS/EUROSTILE.TTF") format("truetype");
+  font-display:swap;
+}
+
+*,*::before,*::after {
+  box-sizing:border-box;
+}
+
+html,body {
+  min-height:100%;
+}
+
+body {
+  margin:0;
+  font-family:"Eurostile",Arial,sans-serif;
+  font-size:var(--fs-body);
+  line-height:1.55;
+  background:var(--brand);
+  color:var(--ink);
+  overflow-x:hidden;
+  position:relative;
+}
+
+/* ================= ANIMATED BACKGROUND ================= */
+
+.background {
+  position:fixed;
+  inset:0;
+  width:100%;
+  height:100%;
+  height:100dvh;
+  z-index:0;
+  overflow:hidden;
+  background:var(--brand);
+  pointer-events:none;
+  isolation:isolate;
+}
+
+.background__fallback {
+  position:absolute;
+  inset:0;
+  z-index:0;
+  background:var(--brand);
+  opacity:.42;
+}
+
+.background__slide {
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  z-index:1;
+  background-position:center center;
+  background-repeat:no-repeat;
+  background-size:cover;
+  opacity:0;
+  transform:scale(1.04);
+  transition:opacity 1.5s ease-in-out,transform 7s linear;
+}
+
+.background__slide.is-active {
+  opacity:1;
+  transform:scale(1);
+}
+
+.background__wash {
+  position:absolute;
+  inset:0;
+  z-index:5;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(0,20,45,.60) 0%,
+      rgba(0,30,65,.60) 50%,
+      rgba(0,20,45,.60) 100%
+    ),
+    linear-gradient(
+      0deg,
+      rgba(0,17,41,.45),
+      transparent 35%,
+      rgba(0,15,40,.15)
+    );
+}
+
+.wrap {
+  position:relative;
+  z-index:2;
+}
+
+.container {
+  width:min(var(--max),92vw);
+  margin:0 auto;
+}
+
+/* ================= HEADER ================= */
+
+.site-header {
+  position:relative;
+  z-index:2;
+  padding:18px 30px 8px;
+}
+
+.header-inner {
+  display:flex;
+  align-items:center;
+  gap:20px;
+}
+
+.logo {
+  height:50px;
+  display:block;
+}
+
+.header-separator {
+  width:1px;
+  height:36px;
+  background:rgba(255,255,255,.9);
+}
+
+.menu-toggle {
+  display:none;
+  margin-left:auto;
+  width:44px;
+  height:44px;
+  border:1px solid rgba(255,255,255,.25);
+  background:rgba(0,0,0,.28);
+  border-radius:10px;
+  cursor:pointer;
+  padding:10px;
+}
+
+.menu-toggle .bar {
+  display:block;
+  height:2px;
+  background:rgba(255,255,255,.9);
+  margin:6px 0;
+}
+
+.main-nav .menu {
+  list-style:none;
+  display:flex;
+  gap:28px;
+  margin:0;
+  padding:0;
+}
+
+.main-nav .menu a {
+  color:#fff;
+  text-decoration:none;
+  font-size:14px;
+  letter-spacing:.5px;
+  transition:color .25s;
+}
+
+.main-nav .menu a[aria-current="page"] {
+  color:#fff;
+}
+
+.main-nav .menu a:hover,
+.main-nav .menu a[aria-current="page"]:hover {
+  color:var(--accent);
+}
+
+/* ================= HERO ================= */
+
+.hero {
+  min-height:28vh;
+  display:grid;
+  place-items:center;
+  text-align:center;
+  padding:36px 0 14px;
+}
+
+.hero h1 {
+  margin:0;
+  text-transform:uppercase;
+  letter-spacing:3px;
+  font-size:var(--fs-h1);
+  font-weight:800;
+  text-shadow:0 2px 0 rgba(0,0,0,.12);
+  filter:drop-shadow(0 6px 18px rgba(0,0,0,.25));
+}
+
+.separator {
+  width:min(var(--max),92vw);
+  margin:18px auto;
+  border:0;
+  border-top:2px dashed rgba(255,255,255,.35);
+}
+
+/* ================= CONTENT ================= */
+
+.policy-section {
+  padding:6px 0 64px;
+}
+
+.policy-card {
+  width:min(1100px,92vw);
+  margin:0 auto;
+  background:rgba(0,0,0,.28);
+  border:1px solid rgba(255,255,255,.18);
+  border-radius:12px;
+  padding:22px 18px;
+  backdrop-filter:blur(2px);
+}
+
+.policy-card h2 {
+  margin:0 0 14px;
+  text-transform:uppercase;
+  letter-spacing:1.6px;
+  font-weight:900;
+  color:#eaf3ff;
+  font-size:clamp(18px,2.2vw,26px);
+  text-align:left;
+}
+
+.policy-card p {
+  margin:0 0 12px;
+  color:rgba(255,255,255,.92);
+  font-size:16px;
+  line-height:1.7;
+  text-align:left;
+}
+
+/* ================= COOKIES TABLE ================= */
+
+.table-wrap {
+  margin-top:14px;
+  border:1px solid rgba(255,255,255,.18);
+  background:rgba(255,255,255,.06);
+  border-radius:12px;
+  overflow:hidden;
+}
+
+.table-scroll {
+  overflow:auto;
+  -webkit-overflow-scrolling:touch;
+}
+
+table {
+  width:100%;
+  border-collapse:collapse;
+  min-width:820px;
+}
+
+thead th {
+  text-align:left;
+  font-size:13px;
+  letter-spacing:.9px;
+  text-transform:uppercase;
+  color:#eaf3ff;
+  padding:14px;
+  background:rgba(0,0,0,.28);
+  border-bottom:1px solid rgba(255,255,255,.16);
+}
+
+tbody td {
+  vertical-align:top;
+  padding:14px;
+  border-bottom:1px solid rgba(255,255,255,.12);
+  color:rgba(255,255,255,.92);
+  font-size:15px;
+  line-height:1.6;
+}
+
+tbody tr:last-child td {
+  border-bottom:0;
+}
+
+.cookie-cat {
+  font-weight:900;
+  letter-spacing:.4px;
+  text-transform:uppercase;
+  font-size:13px;
+  color:#fff;
+}
+
+.cookie-meta {
+  margin-top:6px;
+  font-size:12px;
+  color:rgba(255,255,255,.78);
+  letter-spacing:.2px;
+}
+
+.examples {
+  display:grid;
+  gap:6px;
+  margin:0;
+  padding-left:18px;
+}
+
+.examples li {
+  margin:0;
+  color:rgba(255,255,255,.92);
+}
+
+.note {
+  margin-top:14px;
+  padding-top:14px;
+  border-top:1px solid rgba(255,255,255,.12);
+  color:rgba(255,255,255,.90);
+  font-size:15px;
+}
+
+/* ================= FOOTER ================= */
+
+.site-footer {
+  position:relative;
+  z-index:2;
+  background:linear-gradient(
+    180deg,
+    rgba(0,20,50,.35),
+    rgba(0,20,40,.6)
+  );
+  border-top:1px solid rgba(255,255,255,.18);
+  margin-top:40px;
+}
+
+.footer-grid {
+  display:grid;
+  grid-template-columns:2fr 2fr 1.5fr;
+  gap:28px;
+  padding:28px 0;
+  width:min(var(--max),92vw);
+  margin:0 auto;
+}
+
+.footer-col h4 {
+  margin:0 0 10px;
+  font-size:16px;
+  letter-spacing:1px;
+  text-transform:uppercase;
+  color:#eaf3ff;
+}
+
+.footer-col p {
+  margin:6px 0;
+  color:var(--ink-soft);
+}
+
+.footer-col a {
+  color:var(--link);
+  text-decoration:none;
+}
+
+.footer-col a:hover {
+  text-decoration:underline;
+}
+
+.footer-col--center {
+  text-align:center;
+}
+
+.newsletter-form {
+  display:inline-flex;
+  gap:10px;
+  align-items:stretch;
+  justify-content:center;
+  margin-top:8px;
+  flex-wrap:wrap;
+}
+
+.newsletter-form input {
+  min-width:280px;
+  height:44px;
+  padding:0 12px;
+  border-radius:8px;
+  border:1px solid rgba(255,255,255,.35);
+  background:rgba(255,255,255,.1);
+  color:#fff;
+  outline:none;
+}
+
+.newsletter-form input::placeholder {
+  color:rgba(255,255,255,.75);
+}
+
+.newsletter-form button {
+  height:44px;
+  padding:0 16px;
+  border:0;
+  border-radius:8px;
+  background:#0b76c7;
+  color:#fff;
+  font-weight:700;
+  letter-spacing:.5px;
+  cursor:pointer;
+}
+
+.newsletter-form button:hover {
+  background:#0a68b0;
+}
+
+.footer-col--right {
+  text-align:right;
+}
+
+.social-row {
+  display:flex;
+  gap:12px;
+  justify-content:flex-end;
+  margin:6px 0 10px;
+}
+
+.legal-links {
+  list-style:none;
+  padding:0;
+  margin:8px 0 0;
+  display:grid;
+  gap:6px;
+}
+
+.legal-links a {
+  color:var(--link);
+  text-decoration:none;
+  font-size:14px;
+}
+
+.legal-links a:hover {
+  text-decoration:underline;
+}
+
+.footer-bottom {
+  text-align:center;
+  padding:14px 0;
+  border-top:1px solid rgba(255,255,255,.15);
+  color:rgba(255,255,255,.85);
+  font-size:13px;
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media(max-width:1100px) {
+  .footer-grid {
+    grid-template-columns:1fr;
+  }
+
+  .footer-col--right {
+    text-align:center;
+  }
+
+  .social-row {
+    justify-content:center;
+  }
+}
+
+@media(max-width:720px) {
+  /* Comfortable horizontal spacing on narrow screens */
+  .container, .policy-card, .separator, .footer-grid {
+    width:calc(100% - 40px);
+    max-width:100%;
+  }
+
+  .background__wash {
+    background:linear-gradient(
+      90deg,
+      rgba(0,20,45,.65),
+      rgba(0,25,55,.62)
+    );
+  }
+
+  .site-header {
+    padding-inline:16px;
+  }
+
+  .header-inner {
+    display:grid;
+    grid-template-columns:1fr auto 1fr;
+    align-items:center;
+    gap:10px;
+  }
+
+  .logo-link {
+    grid-column:2;
+    justify-self:center;
+  }
+
+  .header-separator {
+    display:none;
+  }
+
+  .menu-toggle {
+    display:inline-block;
+    grid-column:3;
+    justify-self:end;
+    margin-left:0;
+  }
+
+  .main-nav {
+    grid-column:1/-1;
+    width:100%;
+  }
+
+  .main-nav .menu {
+    display:none;
+    margin-top:12px;
+    padding:12px;
+    gap:10px;
+    flex-direction:column;
+    border:1px solid rgba(255,255,255,.18);
+    border-radius:10px;
+    background:rgba(0,0,0,.30);
+    backdrop-filter:blur(2px);
+  }
+
+  .main-nav .menu.is-open {
+    display:flex;
+  }
+
+  .main-nav .menu a {
+    display:block;
+    width:100%;
+    text-align:center;
+    padding:10px;
+    border-radius:8px;
+  }
+
+  .main-nav .menu a:hover,
+  .main-nav .menu a[aria-current="page"]:hover {
+    background:rgba(213,37,34,.12);
+    color:var(--accent);
+  }
+
+  .policy-card {
+    padding:18px 14px;
+  }
+
+  .policy-card p {
+    font-size:15px;
+  }
+
+  table {
+    min-width:760px;
+  }
+
+  .newsletter-form input {
+    min-width:0;
+    width:100%;
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  .background__slide {
+    transition:none;
+    transform:none;
+  }
+}
+  .policy-card h3{margin:26px 0 8px;font-size:1.05rem;letter-spacing:.02em}
+  .policy-card ul{margin:8px 0 12px 1.2em}
+  .policy-card li{margin:6px 0}
+  .policy-date{opacity:.7;margin-top:24px}
+  .policy-card a{color:#9fd0ff;text-decoration:underline}
+</style>
+</head>
+
+<body>
+
+<!-- ================= ANIMATED BACKGROUND ================= -->
+
+<div class="background" aria-hidden="true">
+  <div class="background__slide" id="bgSlideA"></div>
+  <div class="background__slide" id="bgSlideB"></div>
+  <div class="background__wash"></div>
+</div>
+
+<!-- ================= HEADER ================= -->
+
+<header class="site-header">
+  <div class="header-inner">
+
+    <a class="logo-link" href="index.html" aria-label="CETA home">
+      <img src="IMAGENES/LOGO_BLANCO.png"
+           class="logo"
+           alt="CETA">
+    </a>
+
+    <div class="header-separator" aria-hidden="true"></div>
+
+    <button class="menu-toggle"
+            type="button"
+            aria-label="Open menu"
+            aria-expanded="false"
+            aria-controls="mainMenu">
+      <span class="bar"></span>
+      <span class="bar"></span>
+      <span class="bar"></span>
+    </button>
+
+    <nav class="main-nav" aria-label="Primary menu">
+      <ul class="menu" id="mainMenu">
+
+        <li>
+          <a href="index.html">
+            UNMANNED AIRCRAFT SYSTEMS
+          </a>
+        </li>
+
+        <li>
+          <a href="empresa.html">
+            WHO WE ARE
+          </a>
+        </li>
+
+        <li>
+          <a href="calidad.html">
+            QUALITY ASSURANCE
+          </a>
+        </li>
+
+        <li><a href="noticias.html">NEWS</a></li>
+
+        <li>
+          <a href="contacto.html">
+            CONTACT
+          </a>
+        </li>
+
+      </ul>
+    </nav>
+
+  </div>
+</header>
+
+<!-- ================= HERO ================= -->
+
+<section class="hero wrap">
+  <div class="container">
+    <h1>PRIVACY POLICY</h1>
+  </div>
+</section>
+
+<hr class="separator">
+
+<!-- ================= CONTENT ================= -->
+
+<section class="policy-section wrap">
+  <div class="policy-card">
+    <div class="i18n-es">
+    <h2>Política de privacidad</h2>
+    <p>En Compañía Española de Técnica Aeronáutica, S.A. (CETA) respetamos su privacidad. Esta política explica qué datos personales tratamos a través de esta web (ceta.aero), para qué los usamos y qué derechos tiene, de acuerdo con el Reglamento (UE) 2016/679 General de Protección de Datos (RGPD) y la Ley Orgánica 3/2018 de Protección de Datos Personales y garantía de los derechos digitales (LOPDGDD).</p>
+
+    <h3>1. Responsable del tratamiento</h3>
+    <p>Compañía Española de Técnica Aeronáutica, S.A. · CIF A28102341<br>C/ Cañas, 7 · Nave Entresuelo · 28043 Madrid (España)<br>Email: <a href="mailto:ceta@ceta.aero">ceta@ceta.aero</a></p>
+
+    <h3>2. Qué datos tratamos</h3>
+    <ul>
+      <li><b>Formulario de contacto:</b> nombre, email, teléfono, empresa, asunto y el mensaje que nos envíe.</li>
+      <li><b>Boletín:</b> su dirección de email.</li>
+      <li><b>Comunicaciones por email o teléfono:</b> los datos que nos facilite al escribirnos o llamarnos.</li>
+      <li><b>Datos de navegación:</b> los que se recogen mediante cookies, según se explica en la <a href="politica-de-cookies.html">política de cookies</a>.</li>
+    </ul>
+    <p>No tratamos categorías especiales de datos ni datos de menores de 14 años. Por favor, no nos envíe este tipo de información a través de la web.</p>
+
+    <h3>3. Para qué los usamos y con qué base legal</h3>
+    <ul>
+      <li><b>Atender sus consultas y solicitudes de información o de oferta</b>, sobre la base de su consentimiento al enviarnos el formulario o escribirnos y, en su caso, de la aplicación de medidas precontractuales a petición suya.</li>
+      <li><b>Enviarle nuestro boletín y novedades</b>, sobre la base de su consentimiento. Puede darse de baja en cualquier momento.</li>
+      <li><b>Gestionar la relación comercial con clientes y proveedores</b>, sobre la base de la ejecución del contrato y el cumplimiento de obligaciones legales (fiscales y contables).</li>
+      <li><b>Mantener la seguridad y el buen funcionamiento de la web</b>, sobre la base de nuestro interés legítimo.</li>
+    </ul>
+
+    <h3>4. Cuánto tiempo los conservamos</h3>
+    <p>Los datos de consultas se conservan el tiempo necesario para responderlas y, después, durante un máximo de dos años, salvo que se inicie una relación comercial. Los datos del boletín, hasta que se dé de baja. Los datos de clientes y proveedores, mientras dure la relación y, después, durante los plazos que exija la ley (por ejemplo, seis años para la documentación mercantil y contable).</p>
+
+    <h3>5. A quién se comunican</h3>
+    <p>No vendemos ni cedemos sus datos a terceros, salvo obligación legal. Para que la web funcione utilizamos proveedores que tratan datos por cuenta de CETA (encargados del tratamiento), con los que tenemos los compromisos de confidencialidad y seguridad que exige el RGPD:</p>
+    <ul>
+      <li><b>Formspree</b> (Estados Unidos), que recibe y nos reenvía los formularios de contacto y del boletín.</li>
+      <li><b>GitHub</b> (Estados Unidos), que aloja la web.</li>
+      <li>Nuestro proveedor de correo electrónico.</li>
+    </ul>
+    <p>Algunos de estos proveedores están en Estados Unidos. Las transferencias internacionales se amparan en el Marco de Privacidad de Datos UE-EE. UU. o en las cláusulas contractuales tipo aprobadas por la Comisión Europea.</p>
+
+    <h3>6. Sus derechos</h3>
+    <p>Puede ejercer en cualquier momento sus derechos de acceso, rectificación, supresión, oposición, limitación del tratamiento y portabilidad, así como retirar el consentimiento que haya dado, escribiendo a <a href="mailto:ceta@ceta.aero">ceta@ceta.aero</a> o por correo postal a la dirección indicada, indicando el derecho que desea ejercer. Si considera que no hemos tratado sus datos correctamente, puede presentar una reclamación ante la Agencia Española de Protección de Datos (<a href="https://www.aepd.es" target="_blank" rel="noopener">www.aepd.es</a>).</p>
+
+    <h3>7. Seguridad</h3>
+    <p>Aplicamos medidas técnicas y organizativas adecuadas para proteger sus datos frente a la pérdida, el uso indebido o el acceso no autorizado.</p>
+
+    <h3>8. Cambios en esta política</h3>
+    <p>Podemos actualizar esta política para adaptarla a cambios legales o de la web. La versión vigente es siempre la publicada en esta página.</p>
+    <p class="policy-date">Última actualización: diciembre de 2026.</p>
+    </div>
+
+    <div class="i18n-en">
+    <h2>Privacy Policy</h2>
+    <p>At Compañía Española de Técnica Aeronáutica, S.A. (CETA) we respect your privacy. This policy explains which personal data we process through this website (ceta.aero), what we use it for and what rights you have, in accordance with Regulation (EU) 2016/679, the General Data Protection Regulation (GDPR), and Spanish Organic Law 3/2018 on the Protection of Personal Data and Guarantee of Digital Rights (LOPDGDD).</p>
+
+    <h3>1. Data controller</h3>
+    <p>Compañía Española de Técnica Aeronáutica, S.A. · Tax ID A28102341<br>C/ Cañas, 7 · Nave Entresuelo · 28043 Madrid (Spain)<br>Email: <a href="mailto:ceta@ceta.aero">ceta@ceta.aero</a></p>
+
+    <h3>2. What data we process</h3>
+    <ul>
+      <li><b>Contact form:</b> name, email, phone, company, subject and the message you send us.</li>
+      <li><b>Newsletter:</b> your email address.</li>
+      <li><b>Email or phone communications:</b> the data you provide when you write to us or call us.</li>
+      <li><b>Browsing data:</b> data collected through cookies, as explained in our <a href="politica-de-cookies.html">cookie policy</a>.</li>
+    </ul>
+    <p>We do not process special categories of data or data of children under 14. Please do not send us this type of information through the website.</p>
+
+    <h3>3. Why we use it and on what legal basis</h3>
+    <ul>
+      <li><b>To answer your enquiries and requests for information or quotations</b>, based on your consent when you send us the form or write to us and, where applicable, on taking pre-contractual steps at your request.</li>
+      <li><b>To send you our newsletter and news</b>, based on your consent. You can unsubscribe at any time.</li>
+      <li><b>To manage our business relationship with customers and suppliers</b>, based on the performance of the contract and compliance with legal (tax and accounting) obligations.</li>
+      <li><b>To keep the website secure and working properly</b>, based on our legitimate interest.</li>
+    </ul>
+
+    <h3>4. How long we keep it</h3>
+    <p>Enquiry data is kept for as long as needed to answer it and then for a maximum of two years, unless a business relationship begins. Newsletter data is kept until you unsubscribe. Customer and supplier data is kept for the duration of the relationship and then for the periods required by law (for example, six years for commercial and accounting records).</p>
+
+    <h3>5. Who we share it with</h3>
+    <p>We do not sell or share your data with third parties, except where required by law. To run the website we use providers that process data on CETA's behalf (data processors), bound by the confidentiality and security commitments required by the GDPR:</p>
+    <ul>
+      <li><b>Formspree</b> (United States), which receives the contact and newsletter forms and forwards them to us.</li>
+      <li><b>GitHub</b> (United States), which hosts the website.</li>
+      <li>Our email provider.</li>
+    </ul>
+    <p>Some of these providers are located in the United States. International transfers are covered by the EU-US Data Privacy Framework or by the standard contractual clauses approved by the European Commission.</p>
+
+    <h3>6. Your rights</h3>
+    <p>You may at any time exercise your rights of access, rectification, erasure, objection, restriction of processing and portability, and withdraw any consent you have given, by writing to <a href="mailto:ceta@ceta.aero">ceta@ceta.aero</a> or by post to the address above, stating the right you wish to exercise. If you believe we have not processed your data correctly, you may lodge a complaint with the Spanish Data Protection Agency (<a href="https://www.aepd.es" target="_blank" rel="noopener">www.aepd.es</a>).</p>
+
+    <h3>7. Security</h3>
+    <p>We apply appropriate technical and organisational measures to protect your data against loss, misuse or unauthorised access.</p>
+
+    <h3>8. Changes to this policy</h3>
+    <p>We may update this policy to reflect legal changes or changes to the website. The current version is always the one published on this page.</p>
+    <p class="policy-date">Last updated: December 2026.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+
+<footer class="site-footer">
+  <div class="footer-grid">
+
+    <div class="footer-col">
+      <h4>CETA S.A.</h4>
+
+      <p>Compañía Española de Técnica Aeronáutica S.A.</p>
+
+      <p>
+        C/ Cañas, 7 · Nave Entresuelo<br>
+        28043 Madrid · Spain
+      </p>
+
+      <p>
+        <a href="mailto:ingenieria@ceta.aero">
+          ingenieria@ceta.aero
+        </a>
+      </p>
+
+      <p>
+        Tel: +34 911 400 181 · Fax: +34 911 400 182
+      </p>
+    </div>
+
+    <div class="footer-col footer-col--center">
+      <h4>NEWSLETTER</h4>
+
+      <form class="newsletter-form"
+            action="https://formspree.io/f/xpqqwqqd"
+            method="POST"
+            id="newsletterForm">
+
+        <input id="newsletter-email"
+               name="email"
+               type="email"
+               placeholder="Your email"
+               required>
+
+        <button type="submit">SEND</button>
+      </form>
+
+      <p id="newsletterSuccess"
+         style="display:none;margin:10px 0 0;color:rgba(255,255,255,.92);font-size:14px;">
+        Thank you. You have been registered.
+      </p>
+    </div>
+
+    <div class="footer-col footer-col--right">
+      <h4>Connect</h4>
+
+      <div class="social-row">
+        <a class="social-link"
+           href="https://www.linkedin.com/company/cetasa/posts/?feedView=all"
+           aria-label="LinkedIn"
+           title="LinkedIn">
+
+          <svg width="28" height="28"
+               viewBox="0 0 24 24"
+               fill="none"
+               aria-hidden="true">
+
+            <rect width="24"
+                  height="24"
+                  rx="4"
+                  fill="rgba(255,255,255,0.15)"/>
+
+            <path
+              d="M7.2 8.8a1.6 1.6 0 1 0 0-3.2 1.6 1.6 0 0 0 0 3.2Zm1 2H6.2v7.4h2V10.8Zm3.2 0H9.6v7.4h2v-4.2c0-1.1.8-1.8 1.7-1.8 1 0 1.5.6 1.5 1.8v4.2h2V13c0-2.2-1.3-3.2-3.2-3.2-1.1 0-1.9.5-2.2 1.1h-.1v-0.1Z"
+              fill="rgba(200,230,255,0.95)"/>
+
+          </svg>
+        </a>
+      </div>
+
+      <ul class="legal-links">
+        <li>
+          <a href="politica-de-calidad.html">
+            QUALITY POLICY
+          </a>
+        </li>
+
+        <li>
+          <a href="condiciones-generales-de-compra.html">
+            GENERAL PURCHASING AND SALES CONDITIONS
+          </a>
+        </li>
+
+        <li>
+          <a href="politica-de-cookies.html">
+            COOKIE POLICY
+          </a>
+        </li>
+        <li><a href="politica-de-privacidad.html">PRIVACY POLICY</a></li>
+      </ul>
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    © <span id="year"></span> CETA · All rights reserved
+  </div>
+</footer>
+
+<!-- ================= JAVASCRIPT ================= -->
+
+<script>
+
+/* ================= FOOTER YEAR ================= */
+
+document.getElementById('year').textContent =
+  new Date().getFullYear();
+
+/* ================= MOBILE MENU ================= */
+
+const toggle=document.querySelector('.menu-toggle');
+const menu=document.getElementById('mainMenu');
+
+function setMenu(open) {
+  menu.classList.toggle('is-open',open);
+  toggle.setAttribute('aria-expanded',String(open));
+  toggle.setAttribute(
+    'aria-label',
+    open ? 'Close menu' : 'Open menu'
+  );
+}
+
+toggle?.addEventListener('click',() => {
+  setMenu(!menu.classList.contains('is-open'));
+});
+
+menu?.addEventListener('click',event => {
+  if(event.target.closest('a')) setMenu(false);
+});
+
+window.addEventListener('resize',() => {
+  if(window.innerWidth>720) setMenu(false);
+});
+
+document.addEventListener('keydown',event => {
+  if(event.key==='Escape') setMenu(false);
+});
+
+/* ================= BACKGROUND SLIDESHOW ================= */
+
+const backgroundImages = [
+      'IMAGENES/dronfondo-1.png',
+      'IMAGENES/dronfondo-2.png',
+      'IMAGENES/dronfondo-3.png',
+      'IMAGENES/dronfondo-4.png',
+      'IMAGENES/dronfondo-5.png',
+      'IMAGENES/dronfondo-6.png',
+      'IMAGENES/dronfondo-7.png',
+      'IMAGENES/dronfondo-8.png',
+      'IMAGENES/dronfondo-9.jpg',
+      'IMAGENES/dronfondo-10.jpg',
+      'IMAGENES/dronfondo-11.jpg'
+    ];
+
+    const slideDuration = 5500;
+    const fadeDuration = 1500;
+
+    const slideElements = [
+
+      document.getElementById('bgSlideA'),
+      document.getElementById('bgSlideB')
+
+    ];
+
+    const reducedMotion = window.matchMedia(
+      '(prefers-reduced-motion: reduce)'
+    ).matches;
+
+    function loadImage(src) {
+
+      return new Promise(resolve => {
+
+        const img = new Image();
+
+        img.onload = () => resolve(src);
+
+        img.onerror = () => resolve(null);
+
+        img.src = src;
+
+      });
+
+    }
+
+    /*
+      Store the beginning of the sequence for the current browser tab.
+      Every HTML page must use this same code, image list and duration.
+      This preserves the slideshow position across page navigations.
+    */
+    const slideshowStorageKey = 'ceta-background-start-v1';
+
+    function getSlideshowStart() {
+      let start = null;
+      try {
+        start = Number(sessionStorage.getItem(slideshowStorageKey));
+      } catch (_) {
+        // The slideshow will still run if browser storage is unavailable.
+      }
+      if (!Number.isFinite(start) || start <= 0 || start > Date.now()) {
+        start = Date.now();
+        try {
+          sessionStorage.setItem(slideshowStorageKey, String(start));
+        } catch (_) {}
+      }
+      return start;
+    }
+
+    async function startBackgroundSlideshow() {
+      const validImages = (
+        await Promise.all(backgroundImages.map(loadImage))
+      ).filter(Boolean);
+
+      if (!validImages.length) return;
+
+      const startTime = getSlideshowStart();
+      let lastPair = '';
+
+      // We calculate each frame from the original start time, rather
+      // than restarting a timer whenever a new HTML page is loaded.
+      function renderBackground() {
+        const elapsed = Math.max(0, Date.now() - startTime);
+        const index = reducedMotion || validImages.length === 1
+          ? 0
+          : Math.floor(elapsed / slideDuration) % validImages.length;
+        const phase = elapsed % slideDuration;
+        const isFading = !reducedMotion && elapsed >= slideDuration && phase < fadeDuration;
+        const prevIndex = (index - 1 + validImages.length) % validImages.length;
+        const pairKey = `${index}:${isFading ? prevIndex : 'static'}`;
+
+        if (pairKey !== lastPair) {
+          slideElements.forEach(el => {
+            el.style.transition = 'none';
+            el.style.transform = 'scale(1)';
+            el.style.opacity = '0';
+            el.classList.remove('is-active');
+          });
+          if (isFading) {
+            slideElements[0].style.backgroundImage = `url("${validImages[prevIndex]}")`;
+            slideElements[1].style.backgroundImage = `url("${validImages[index]}")`;
+          } else {
+            slideElements[1].style.backgroundImage = `url("${validImages[index]}")`;
+          }
+          slideElements[0].style.zIndex = '1';
+          slideElements[1].style.zIndex = '2';
+          lastPair = pairKey;
+        }
+
+        if (isFading) {
+          slideElements[0].style.opacity = '1';
+          slideElements[1].style.opacity = String(Math.min(1, phase / fadeDuration));
+        } else {
+          slideElements[0].style.opacity = '0';
+          slideElements[1].style.opacity = '1';
+        }
+
+        if (!reducedMotion && validImages.length > 1) {
+          // Preserve the original subtle slow zoom on each photograph.
+          const progress = phase / slideDuration;
+          slideElements[1].style.transform = `scale(${(1.04 - 0.04 * progress).toFixed(5)})`;
+        }
+
+        if (!reducedMotion && validImages.length > 1) {
+          window.requestAnimationFrame(renderBackground);
+        }
+      }
+
+      renderBackground();
+    }
+
+    startBackgroundSlideshow();
+
+/* ================= NEWSLETTER ================= */
+
+const newsletterForm=document.getElementById('newsletterForm');
+const newsletterSuccess=document.getElementById('newsletterSuccess');
+
+newsletterForm.addEventListener('submit',async event => {
+  event.preventDefault();
+
+  newsletterSuccess.style.display='none';
+
+  const button=newsletterForm.querySelector(
+    'button[type="submit"]'
+  );
+
+  button.disabled=true;
+
+  try {
+    const response=await fetch(newsletterForm.action,{
+      method:'POST',
+      body:new FormData(newsletterForm),
+      headers:{'Accept':'application/json'}
+    });
+
+    if(!response.ok) {
+      throw new Error('Submission failed');
+    }
+
+    newsletterForm.reset();
+    newsletterSuccess.style.display='block';
+
+  } catch(error) {
+    alert('Error. Please try again.');
+  } finally {
+    button.disabled=false;
+  }
+});
+
+</script>
+
+</body>
+</html>

@@ -112,3 +112,8 @@ EN_ES.update({
 "Error. Please try again.": "Error. Inténtelo de nuevo.",
 "Sorry, there was a problem. Please try again.": "Lo sentimos, ha habido un problema. Inténtelo de nuevo.",
 })
+
+EN_ES.update({
+"PRIVACY POLICY": "POLÍTICA DE PRIVACIDAD",
+"Privacy Policy | CETA": "Política de privacidad | CETA",
+})
