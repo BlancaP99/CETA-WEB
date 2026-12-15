@@ -672,6 +672,24 @@ async function lockApp(msg) {
 }
 $('#lock-btn').onclick = () => lockApp();
 
+/* Aviso de versión nueva del panel: si se ha publicado una versión nueva mientras está abierto
+   (o el navegador ha usado una copia guardada), se avisa con un botón para recargar. */
+const MI_VERSION = (document.querySelector('script[src*="app.js?v="]')?.src.match(/v=(\d+)/) || [])[1] || '';
+async function comprobarVersion() {
+  try {
+    const html = await (await fetch(location.pathname + '?nv=' + Date.now(), { cache: 'no-store' })).text();
+    const v = (html.match(/app\.js\?v=(\d+)/) || [])[1];
+    if (v && MI_VERSION && v !== MI_VERSION && !$('#nueva-version')) {
+      const b = document.createElement('div');
+      b.id = 'nueva-version';
+      b.innerHTML = 'Hay una versión nueva del panel. <button class="btn small primary">Recargar</button>';
+      b.querySelector('button').onclick = async () => { if (db) await writeNow(); location.replace(location.pathname + '?v=' + v); };
+      document.body.appendChild(b);
+    }
+  } catch {}
+}
+comprobarVersion(); setInterval(comprobarVersion, 5 * 60 * 1000);
+
 /* Botón "Guardar" (los cambios también se guardan solos medio segundo después de escribir). */
 document.addEventListener('click', async ev => {
   if (!ev.target.closest('[data-guardar]') || !db) return;

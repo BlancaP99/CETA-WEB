@@ -263,3 +263,4 @@ label.btn.primary { color: #fff; }
 .prog-box { margin-top: 14px; padding: 14px; background: #f6f8fc; border-radius: 10px; }
 .prog-box label.check { display: flex; gap: 8px; align-items: center; margin: 10px 0; text-transform: none; letter-spacing: 0; font-size: 14px; }
 .prog-box input[type=datetime-local] { max-width: 260px; }
+#nueva-version { position: fixed; top: 74px; left: 50%; transform: translateX(-50%); z-index: 99; background: #0b1f4d; color: #fff; padding: 10px 16px; border-radius: 10px; display: flex; gap: 12px; align-items: center; box-shadow: 0 6px 24px rgba(0,0,0,.2); font-size: 14px; }
