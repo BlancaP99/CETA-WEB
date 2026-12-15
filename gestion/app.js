@@ -1,7 +1,7 @@
 /* CETA · Gestión — ceta.aero/gestion
-   Los datos se guardan cifrados en un archivo del PC del usuario (ver vault.js).
-   Ese archivo puede estar en una carpeta compartida (OneDrive…) y usarlo varias personas:
-   los cambios de cada una se juntan (ver "varias personas" más abajo).
+   Los datos se guardan en Supabase (ver vault.js y supabase/esquema.sql).
+   Cada persona entra con su correo; si dos guardan a la vez, los cambios
+   de cada una se juntan (ver "varias personas" más abajo).
    El ciclo comercial (tarifas, ofertas, pedidos) está en ciclo.js. */
 const $ = (s, el = document) => el.querySelector(s);
 const uid = () => Math.random().toString(36).slice(2, 10);
@@ -38,9 +38,9 @@ function seed() {
 }
 let db = null;
 
-/* ---- varias personas con el mismo archivo ----
-   "base" es la última versión del archivo que conocemos. Si al guardar resulta que otro ordenador
-   lo ha cambiado, se juntan las dos versiones registro a registro (factura, oferta, cliente…):
+/* ---- varias personas con los mismos datos ----
+   "base" es la última versión de los datos que conocemos. Si al guardar resulta que otra persona
+   los ha cambiado, se juntan las dos versiones registro a registro (factura, oferta, cliente…):
    gana lo que haya cambiado cada uno, y si los dos han tocado lo mismo, lo nuestro.
    El borrador de factura es de cada ordenador (drafts[DEV]), no se comparte. */
 const DEV = (() => { let d = localStorage.getItem('ceta-dev'); if (!d) { d = uid() + uid(); localStorage.setItem('ceta-dev', d); } return d; })();
@@ -91,11 +91,11 @@ setInterval(async () => {
     const merged = merge3(base, toFile(), theirs), diff = !same(merged, theirs);
     adopt(merged, theirs);
     if (diff) save();
-    toast('Datos actualizados desde otro ordenador');
+    toast('Datos actualizados con los cambios de otra persona');
   } catch (e) { if (e.code === 'PASS') lockApp(e.message); }
 }, 15000);
 
-/* ---- guardado: en cola, para no escribir el archivo dos veces a la vez ---- */
+/* ---- guardado: en cola, para no guardar dos veces a la vez ---- */
 let saveTimer = null, writing = null, dirty = false;
 function setSaveState(txt, err) { const s = $('#save-state'); s.textContent = txt; s.classList.toggle('err', !!err); }
 function writeNow() {
@@ -113,13 +113,13 @@ function writeNow() {
         toast('Otra persona también ha hecho cambios: se han juntado con los tuyos');
       }
     }
-    throw new Error('el archivo está cambiando continuamente, inténtalo en un momento');
+    throw new Error('los datos están cambiando continuamente, inténtalo en un momento');
   })()
     .catch(e => { setSaveState('No se ha podido guardar', true); toast('No se pudo guardar: ' + e.message); if (e.code === 'PASS') lockApp(e.message); })
     .finally(() => { writing = null; if (dirty) writeNow(); });
   return writing;
 }
-/* Si el navegador aún no deja escribir en el archivo, se muestra un botón para permitirlo. */
+/* (Con Supabase siempre se puede guardar; se mantiene por si en el futuro hiciera falta pedir permiso.) */
 async function checkWrite() {
   if (!(await Vault.needsWritePermission())) return true;
   const s = $('#save-state'); s.classList.remove('err');
@@ -501,13 +501,12 @@ function renderAjustes() {
     <div class="sectionbar"><h2>Ajustes</h2></div>
     <div class="grid2">
       <div class="card">
-        <h3>Archivo de datos</h3>
-        <p>Todo se guarda en este archivo de tu ordenador, cifrado con tu contraseña:</p>
-        <p><b>${esc(Vault.fileName())}</b></p>
-        <p class="hint">Para trabajar varias personas, el archivo tiene que estar en una carpeta compartida de OneDrive y cada una lo abre desde su ordenador con la misma contraseña. Los cambios de cada una se juntan solos.</p>
+        <h3>Datos</h3>
+        <p>Los datos están en la base de datos de CETA en Supabase (servidores en Europa). Has entrado como:</p>
+        <p><b>${esc(Vault.userEmail())}</b></p>
+        <p class="hint">Para que entre otra persona: créale un usuario en Supabase (Authentication → Users → Add user) y añade su correo a la tabla <b>miembros</b>. Supabase guarda además una copia por hora durante 90 días.</p>
         <div class="actions" style="margin-top:14px">
           <button class="btn" id="aj-copy">Descargar copia de seguridad</button>
-          <button class="btn" id="aj-other">Usar otro archivo</button>
         </div>
       </div>
       <div class="card">
@@ -517,13 +516,13 @@ function renderAjustes() {
       </div>
       <div class="card">
         <h3>Publicación en la web</h3>
-        <p class="hint">Se configura una sola vez. La clave se guarda cifrada dentro del archivo de datos.</p>
+        <p class="hint">Se configura una sola vez. La clave se guarda con los datos de CETA y solo la ven los usuarios con acceso.</p>
         <div class="row"><div><label>Repositorio</label><input id="gh-repo" value="${esc(ghCfg().repo || 'BlancaP99/CETA-WEB')}"></div><div><label>Rama</label><input id="gh-rama" value="${esc(ghCfg().rama || 'master')}"></div></div>
         <div class="field"><label>Clave de acceso de GitHub</label><input id="gh-token" type="password" autocomplete="off" placeholder="${ghCfg().token ? '•••••••• (guardada)' : 'github_pat_…'}"></div>
         <div class="actions"><button class="btn primary" id="gh-save">Guardar y probar</button>${ghCfg().token ? '<button class="btn ghost" id="gh-del">Quitar clave</button>' : ''}</div>
       </div>
       <div class="card">
-        <h3>Cambiar contraseña</h3>
+        <h3>Cambiar mi contraseña</h3>
         <div class="field"><label>Nueva contraseña</label><input type="password" id="aj-p1" autocomplete="new-password"></div>
         <div class="field"><label>Repítela</label><input type="password" id="aj-p2" autocomplete="new-password"></div>
         <p class="hint">Mínimo 10 caracteres. Mejor una frase fácil de recordar.</p>
@@ -541,95 +540,123 @@ function renderAjustes() {
       try { await loadNews(); writeNow(); toast('Conectado con la web ✓'); renderAjustes(); }
       catch (e) { toast('No funciona: ' + e.message); }
     }
-    if (t.id === 'gh-del' && confirm('¿Quitar la clave de GitHub de este archivo?')) { delete db.github; writeNow(); renderAjustes(); }
+    if (t.id === 'gh-del' && confirm('¿Quitar la clave de GitHub?')) { delete db.github; writeNow(); renderAjustes(); }
     if (t.id === 'aj-emp') go('empresas');
-    if (t.id === 'aj-copy') { await Vault.exportCopy(db); toast('Copia descargada (se abre con la misma contraseña)'); }
-    if (t.id === 'aj-other' && confirm('Se cerrará la sesión y podrás elegir otro archivo de datos. ¿Seguir?')) { await Vault.forgetFile(); lockApp(); }
+    if (t.id === 'aj-copy') { await writeNow(); Vault.exportCopy(toFile()); toast('Copia descargada'); }
     if (t.id === 'aj-pass') {
       const p1 = $('#aj-p1').value, p2 = $('#aj-p2').value;
       if (p1.length < 10) return toast('La contraseña debe tener al menos 10 caracteres');
       if (p1 !== p2) return toast('Las dos contraseñas no coinciden');
-      await writeNow();
-      try { await Vault.changePassword(db, p1); toast('Contraseña cambiada'); renderAjustes(); }
+      try { await Vault.changePassword(p1); toast('Contraseña cambiada'); renderAjustes(); }
       catch (e) { toast('No se pudo cambiar: ' + e.message); }
     }
   };
 }
 
-/* ---------------- entrada con contraseña ---------------- */
+/* ---------------- entrada con correo y contraseña ---------------- */
 const lockBody = () => $('#lock-body');
 const lockMsg = (m = '') => { $('#lock-msg').textContent = m; };
-const cancelled = e => e && e.name === 'AbortError';
+let recovering = /type=recovery/.test(location.hash);
 
 async function showLock(msg = '') {
   document.body.classList.add('locked');
   lockMsg(msg);
   if (!Vault.supported()) {
-    lockBody().innerHTML = '<p>Esta página necesita <b>Microsoft Edge</b> o <b>Google Chrome</b>.</p>';
+    lockBody().innerHTML = '<p>No se ha podido cargar la conexión con la base de datos. Recarga la página.</p>';
     return;
   }
-  const h = await Vault.rememberedFile();
-  h ? lockLogin(h) : lockWelcome();
+  if (recovering) return lockNewPassword();
+  let mail = '';
+  try { mail = await Vault.currentUser(); } catch {}
+  mail && !msg ? afterLogin() : lockLogin();
 }
 
-function lockLogin(h) {
+function lockLogin() {
+  const last = localStorage.getItem('ceta-email') || '';
   lockBody().innerHTML = `
     <form id="lf">
-      <div class="field"><label>Contraseña</label><input type="password" id="lp" autocomplete="current-password" autofocus></div>
-      <p class="file">Archivo: ${esc(h.name)}</p>
+      <div class="field"><label>Correo</label><input type="email" id="le" autocomplete="username" value="${esc(last)}"></div>
+      <div class="field"><label>Contraseña</label><input type="password" id="lp" autocomplete="current-password"></div>
       <button class="btn primary" type="submit">Entrar</button>
     </form>
-    <button class="link" id="l-other">Usar otro archivo de datos</button>`;
-  $('#lp').focus();
+    <button class="link" id="l-forgot">He olvidado mi contraseña</button>`;
+  (last ? $('#lp') : $('#le')).focus();
   $('#lf').onsubmit = async ev => {
     ev.preventDefault(); lockMsg('');
-    const pass = $('#lp').value; if (!pass) return lockMsg('Escribe la contraseña');
+    const mail = $('#le').value.trim(), pass = $('#lp').value;
+    if (!mail || !pass) return lockMsg('Escribe tu correo y tu contraseña');
     busy(true);
-    try { db = await Vault.unlock(pass, h); enterApp(); }
-    catch (e) { lockMsg(e.message); }
-    finally { busy(false); $('#lp') && $('#lp').select(); }
-  };
-  $('#l-other').onclick = () => { lockMsg(''); lockWelcome(); };
-}
-
-function lockWelcome() {
-  lockBody().innerHTML = `
-    <button class="btn primary" id="l-open">Abrir mi archivo de datos</button>
-    <button class="btn" id="l-new">Empezar por primera vez</button>`;
-  $('#l-open').onclick = () => lockOpen();
-  $('#l-new').onclick = () => lockCreate();
-}
-
-function lockOpen() {
-  lockBody().innerHTML = `
-    <form id="lf">
-      <div class="field"><label>Contraseña</label><input type="password" id="lp" autocomplete="current-password"></div>
-      <p class="hint">Después elige el archivo <b>.ceta</b> (por ejemplo en Documentos u OneDrive).</p>
-      <button class="btn primary" type="submit">Elegir archivo y entrar</button>
-    </form>
-    <button class="link" id="l-back">Volver</button>`;
-  $('#lp').focus();
-  $('#lf').onsubmit = async ev => {
-    ev.preventDefault(); lockMsg('');
-    const pass = $('#lp').value; if (!pass) return lockMsg('Escribe la contraseña');
-    busy(true);
-    try { db = await Vault.openExisting(pass); enterApp(); }
-    catch (e) { if (!cancelled(e)) lockMsg(e.message); }
+    try { await Vault.signIn(mail, pass); localStorage.setItem('ceta-email', mail); await afterLogin(); }
+    catch (e) { lockMsg(e.message); $('#lp') && $('#lp').select(); }
     finally { busy(false); }
   };
-  $('#l-back').onclick = () => { lockMsg(''); lockWelcome(); };
+  $('#l-forgot').onclick = async () => {
+    const mail = $('#le').value.trim();
+    if (!mail) return lockMsg('Escribe primero tu correo');
+    busy(true);
+    try { await Vault.resetPassword(mail); lockMsg('Te hemos enviado un correo con un enlace para poner una contraseña nueva.'); }
+    catch (e) { lockMsg(e.message); }
+    finally { busy(false); }
+  };
 }
 
-function lockCreate() {
+/* Después de entrar: comprobar acceso y cargar los datos. */
+async function afterLogin() {
+  busy(true);
+  try {
+    if (!(await Vault.isMember())) {
+      await Vault.lock();
+      lockLogin();
+      return lockMsg('Tu usuario no tiene acceso a los datos de CETA. Pide que te añadan.');
+    }
+    const data = await Vault.load();
+    if (data) { db = data; enterApp(); } else lockFirstTime();
+  } catch (e) {
+    if (e.code === 'PASS') { await Vault.lock(); lockLogin(); }
+    lockMsg(e.message);
+  } finally { busy(false); }
+}
+
+/* Primera vez que se entra: traer los datos del antiguo archivo .ceta o empezar de cero. */
+function lockFirstTime() {
+  lockBody().innerHTML = `
+    <p class="hint">Todavía no hay datos guardados en la nube.</p>
+    <form id="lf">
+      <p><b>Traer los datos del archivo .ceta</b></p>
+      <div class="field"><label>Archivo .ceta</label><input type="file" id="lfile" accept=".ceta"></div>
+      <div class="field"><label>Contraseña de ese archivo</label><input type="password" id="lp" autocomplete="off"></div>
+      <button class="btn primary" type="submit">Traer los datos</button>
+    </form>
+    <button class="link" id="l-new">Empezar sin datos (solo si nunca se ha usado el panel)</button>`;
+  $('#lf').onsubmit = async ev => {
+    ev.preventDefault(); lockMsg('');
+    const file = $('#lfile').files[0], pass = $('#lp').value;
+    if (!file) return lockMsg('Elige el archivo .ceta');
+    if (!pass) return lockMsg('Escribe la contraseña del archivo');
+    busy(true);
+    try { db = await Vault.start(await Vault.readCetaFile(file, pass)); enterApp(); toast('Datos traídos a la nube ✓'); }
+    catch (e) { lockMsg(e.message); }
+    finally { busy(false); }
+  };
+  $('#l-new').onclick = async () => {
+    if (!confirm('Se empezará con los datos vacíos. ¿Seguro que no hay un archivo .ceta con datos?')) return;
+    busy(true);
+    try { db = await Vault.start(seed()); enterApp(); }
+    catch (e) { lockMsg(e.message); }
+    finally { busy(false); }
+  };
+}
+
+/* Se llega aquí desde el enlace del correo de "he olvidado mi contraseña". */
+function lockNewPassword() {
+  document.body.classList.add('locked');
   lockBody().innerHTML = `
     <form id="lf">
-      <p class="hint">Elige una contraseña. Protege todos los datos: guárdala bien, <b>sin ella no se pueden recuperar</b>.</p>
+      <p class="hint">Escribe tu contraseña nueva.</p>
       <div class="field"><label>Contraseña nueva</label><input type="password" id="lp" autocomplete="new-password"></div>
       <div class="field"><label>Repítela</label><input type="password" id="lp2" autocomplete="new-password"></div>
-      <p class="hint">Después elige dónde guardar el archivo de datos (mejor en Documentos u OneDrive).</p>
-      <button class="btn primary" type="submit">Crear archivo de datos</button>
-    </form>
-    <button class="link" id="l-back">Volver</button>`;
+      <button class="btn primary" type="submit">Guardar y entrar</button>
+    </form>`;
   $('#lp').focus();
   $('#lf').onsubmit = async ev => {
     ev.preventDefault(); lockMsg('');
@@ -637,14 +664,17 @@ function lockCreate() {
     if (p1.length < 10) return lockMsg('Mínimo 10 caracteres. Mejor una frase fácil de recordar.');
     if (p1 !== p2) return lockMsg('Las dos contraseñas no coinciden');
     busy(true);
-    try { db = await Vault.create(p1, seed()); enterApp(); }
-    catch (e) { if (!cancelled(e)) lockMsg(e.message); }
+    try {
+      await Vault.changePassword(p1);
+      recovering = false; history.replaceState(null, '', location.pathname);
+      await Vault.currentUser(); await afterLogin();
+    } catch (e) { lockMsg(e.message); }
     finally { busy(false); }
   };
-  $('#l-back').onclick = () => { lockMsg(''); lockWelcome(); };
 }
+Vault.supported() && Vault.onRecovery(() => { recovering = true; db = null; lockNewPassword(); });
 
-function busy(on) { lockBody().querySelectorAll('button, input').forEach(el => el.disabled = on); if (on) lockMsg('Abriendo…'); else if ($('#lock-msg').textContent === 'Abriendo…') lockMsg(''); }
+function busy(on) { lockBody().querySelectorAll('button, input').forEach(el => el.disabled = on); if (on) lockMsg('Un momento…'); else if ($('#lock-msg').textContent === 'Un momento…') lockMsg(''); }
 
 function enterApp() {
   base = structuredClone(db);
@@ -661,7 +691,7 @@ function enterApp() {
 
 async function lockApp(msg) {
   if (db && (saveTimer || writing)) await writeNow();
-  Vault.lock(); db = null; base = null;
+  await Vault.lock(); db = null; base = null;
   $('#view').innerHTML = ''; $('#print-area').innerHTML = '';
   clearTimeout(idleTimer);
   showLock(msg);
@@ -677,7 +707,7 @@ showLock();
 
 /* ======================================================================
    NOTICIAS — borradores preparados cada mañana en GitHub; aquí se aprueban.
-   La clave de GitHub se guarda dentro del archivo de datos cifrado.
+   La clave de GitHub se guarda con los datos de CETA (solo la ven los usuarios con acceso).
    ====================================================================== */
 const NEWS_PATH = 'datos-noticias/noticias.json';
 let news = null;            // { data, sha }
