@@ -138,7 +138,18 @@
       "motivo": "Muestra la consolidación de las capacidades de energía dirigida y defensa antidrones de AeroVironment, de interés para clientes de defensa en España, aunque se trata de un contrato estadounidense ajeno al catálogo de RPAS que CETA suministra habitualmente.",
       "creada": "2026-12-10T15:34:25.301Z",
       "publicada": "2026-12-15T11:38:54.753Z",
-      "slug": "la-us-air-force-adjudica-a-aerovironment-casi-13-millones-de-dolares"
+      "slug": "la-us-air-force-adjudica-a-aerovironment-casi-13-millones-de-dolares",
+      "en": {
+        "titulo": "US Air Force awards AeroVironment almost $13 million for a LOCUST X3 laser system",
+        "entradilla": "AeroVironment will supply the US Air Force's 704th Test Group with a LOCUST X3 high-energy laser weapon system, worth $12.93 million, for directed energy testing and operator training.",
+        "cuerpo": [
+          "AeroVironment (AV) has announced that it has been awarded a $12.93 million contract by the U.S. Air Force to deliver a LOCUST X3 high-energy laser weapon system to the 704th Test Group. The system will be used for test and evaluation, operator training and the development of tactics, techniques and procedures in the field of directed energy.",
+          "The 704th Test Group is part of the Arnold Engineering Development Complex, which reports to the Air Force Test Center, and takes part in the Directed Energy Combined Test Force, which is dedicated to evaluating high-energy laser systems and other directed energy technologies. According to Mary Clum, President of AV's Space, Cyber and Directed Energy segment, the system provides testers with a third-generation platform built on years of testing and operational lessons learned. John Garrity, Vice President of Directed Energy Systems, noted that the unit had already worked with the company on the first LOCUST system from 2020 onwards.",
+          "The LOCUST X3, unveiled in March 2026, features a modular architecture, AI-assisted detection and tracking, and the ability to be integrated into both fixed and mobile configurations. The contract adds to other programme milestones in 2026: a demonstration aboard USS George H.W. Bush, counter-drone trials at White Sands Missile Range with JIATF-401 and the Federal Aviation Administration, selection by the U.S. Army for the Enduring-High Energy Laser programme, valued at $464.8 million, and a first international order worth more than $50 million.",
+          "The LOCUST system is manufactured in Albuquerque, New Mexico, where in March 2026 AV announced an expansion of its production capacity worth more than $30 million. The proximity of White Sands Missile Range and Kirtland Air Force Base means that the development, production and testing of these systems are concentrated in the region."
+        ],
+        "de": "8bbd5786355d"
+      }
     },
     {
       "id": "2026-11-30-tekever-technology-supports-esa-s-hera-mission-as-it-reveals-stadium-s",
@@ -180,7 +191,18 @@
       "motivo": "Muestra el empleo embarcado y en operaciones anfibias del AR3 EVO, sistema representado por CETA, en un ejercicio naval de la OTAN, lo que resulta de interés para la Armada y la Infantería de Marina españolas.",
       "creada": "2026-12-10T15:34:52.275Z",
       "publicada": "2026-12-15T11:35:34.519Z",
-      "slug": "tekever-y-arkeus-demuestran-en-repmus-2026-una-capacidad-isr-embarcada"
+      "slug": "tekever-y-arkeus-demuestran-en-repmus-2026-una-capacidad-isr-embarcada",
+      "en": {
+        "titulo": "TEKEVER and Arkeus demonstrate ship-based ISR capability for amphibious operations with the AR3 EVO at REPMUS 2026",
+        "entradilla": "Arkeus's Warden hyperspectral perception system, integrated into TEKEVER's AR3 EVO UAS and operated from a Portuguese Navy (Marinha) vessel, detected, identified and tracked points of interest during an amphibious operation at the REPMUS 2026 exercise.",
+        "cuerpo": [
+          "TEKEVER and defence technology company Arkeus have presented the results of a joint demonstration carried out during the REPMUS 2026 exercise in Portugal. During the demonstration, Arkeus's Warden autonomous perception system was integrated into TEKEVER's AR3 EVO unmanned aerial system, which operated on board a Portuguese Navy vessel. Following a series of land-based training flights, the combined system supported an amphibious operation in which it detected, identified and tracked points of interest, including marines landing on the coast.",
+          "The data gathered during the mission was fed into ATLAS, TEKEVER's mission management platform, where it was turned into actionable information for decision-making and made available to the exercise's wider operational environment. According to the companies, the trial shows how on-board processing on the air vehicle itself can contribute to a shared operational picture across the maritime, littoral and land domains, extending ISR capabilities from ship-based platforms.",
+          "Warden combines hyperspectral optical sensors with on-board artificial intelligence to autonomously detect, recognise and track objects of interest over wide areas, including at night and in degraded visibility, reducing the volume of raw data that operators need to review. The AR3 EVO, for its part, stands out for its endurance, its modular architecture for a range of ISR payloads and its vertical take-off and landing (VTOL) capability in spaces of just 5×5 metres, including the decks of moving ships. The demonstration builds on previous integration and flight trials of Warden on the AR3 EVO.",
+          "Arkeus CEO Simon Olsen noted that autonomous platforms need perception capabilities in order to understand their surroundings, rather than simply collecting more imagery, and that Warden had demonstrated its ability to deliver decision-ready intelligence across all three domains. Pedro Petiz, TEKEVER's Director for Portugal, stressed that naval operations require visibility to be maintained from the seabed to the shore, and that this collaboration strengthens the AR3 EVO's role in such missions by enhancing the situational awareness of naval forces."
+        ],
+        "de": "a48b39c9d9b3"
+      }
     },
     {
       "id": "2026-11-16-red-cat-reports-q3-2026-revenue-growth-of-22-y-y-ytd-q3-2026-revenue-g",
@@ -222,7 +244,18 @@
       "motivo": "Afecta a la hoja de ruta tecnológica de Red Cat, representada por CETA, en un aspecto crítico para las Fuerzas Armadas como la operación de drones en entornos con guerra electrónica y sin GPS, con experiencia contrastada en Ucrania.",
       "creada": "2026-12-10T15:35:12.292Z",
       "publicada": "2026-12-10T16:06:48.486Z",
-      "slug": "red-cat-se-alia-con-sine-engineering-para-reforzar-comunicaciones-y-na"
+      "slug": "red-cat-se-alia-con-sine-engineering-para-reforzar-comunicaciones-y-na",
+      "en": {
+        "titulo": "Red Cat partners with Sine Engineering to strengthen resilient communications and navigation in aerial and maritime systems",
+        "entradilla": "Red Cat has signed a memorandum of understanding with Sine Advanced Engineering, the US subsidiary of Ukrainian-born technology company Sine Engineering, to integrate its communications, navigation and networking technologies into its uncrewed aerial and surface platforms.",
+        "cuerpo": [
+          "Red Cat Holdings has announced a strategic partnership with Sine Engineering, a company founded in Ukraine that specialises in resilient communications, navigation and networking solutions developed and proven in that country. The agreement, formalised through a memorandum of understanding with its US subsidiary Sine Advanced Engineering, lays the foundations for a long-term, non-exclusive commercial and technological relationship.",
+          "The collaboration focuses on integrating Sine's technologies into Red Cat's autonomous platforms, including Blue Ops' unmanned surface vessels (USVs) and Red Cat Aerial's UAVs. The aim is to enable these systems to maintain command and control (C2), video and data links, and positioning capability in GPS-denied and communications-contested environments. The companies plan to evaluate these capabilities across interconnected networks of aerial and maritime platforms, including buoys, beacons and other distributed infrastructure, with an initial focus on the maritime domain.",
+          "According to the press release, integration and field work are already under way, and initial integration with Sine technology has been key to the performance of Red Cat's Hellcat system in Ukraine. The partnership seeks to pursue opportunities with defence customers in the United States, Ukraine and other allied nations, particularly in distributed maritime operations across geographically dispersed areas.",
+          "Red Cat's Chief Executive Officer, Jeff Thompson, highlighted that Ukraine has become one of the world's foremost testing grounds for drone communications and electronic warfare, and that this technology is fundamental to the next generation of the company's platforms. For his part, Mark Edgar, Co-Chief Executive Officer of Sine Advanced Engineering, stressed that resilient communications and navigation are no longer optional for uncrewed systems operating in contested environments."
+        ],
+        "de": "ce759faaf2d3"
+      }
     },
     {
       "id": "2026-12-10-red-cat-s-quaze-leads-autonomous-sustainment-solution-to-win-u-s-army",
@@ -242,7 +275,18 @@
       ],
       "relevancia": 4,
       "motivo": "Muestra una capacidad operativa novedosa de recarga autónoma y enjambres de drones validada por el U.S. Army, de interés directo para las Fuerzas Armadas españolas y para la cartera de Red Cat que representa CETA.",
-      "creada": "2026-12-11T22:59:30.672Z"
+      "creada": "2026-12-11T22:59:30.672Z",
+      "en": {
+        "titulo": "Red Cat's Quaze-led autonomous recharging solution wins U.S. Army xTech Kinetic Reach competition",
+        "entradilla": "The FOX system, which combines wireless charging, drone swarming and long-range communications, was one of five winners of the U.S. Army competition and received a $150,000 prize.",
+        "cuerpo": [
+          "Red Cat Holdings has announced that a proposal led by its subsidiary Quaze Technologies is among the five winners of the U.S. Army's xTech | Kinetic Reach competition. The winning solution, called FOX: Autonomous Forward Recharge System for Contested Environments, has been awarded a $150,000 prize. The system integrates technologies from Quaze, Red Cat Aerial and Apium Swarm Robotics, two companies that Red Cat acquired over the course of this year.",
+          "The proposal is based on Quaze's FOX wireless charging technology and addresses three aspects of persistent autonomy: access to power, robotics and communications. Its aim is to enable drones to recharge autonomously in contested environments, so that soldiers can carry out ISR missions and employ strike-capable FPV systems without having to remain at the forward launch and recharge point. According to the company, this extends operational endurance, reduces the logistical burden and limits personnel exposure. The system is designed for small teams, can be carried in rucksacks and can be rapidly deployed and recovered.",
+          "In previous military trials, the solution demonstrated more than 12 hours of standby readiness before activating the ISR mission, reliable contactless recharging in demanding environmental conditions and continuous satellite connectivity. It also showed multi-drone swarm flight capability and the management of the various technologies from a single ground control interface based on ATAK (Android Team Awareness Kit). The competition included a ten-day field exercise in Germany, during which soldiers evaluated the technologies and provided their feedback directly.",
+          "Francis Roy, President of Quaze Technologies, noted that autonomous wireless charging, integrated with Red Cat Aerial's platforms and Apium's swarming capabilities, opens up new operational possibilities and reduces the exposure of frontline soldiers. For his part, Jeff Thompson, Chief Executive Officer of Red Cat, said that the award demonstrates the value of combining the technologies of the group's companies. Red Cat will continue to refine the system ahead of a further U.S. Army evaluation scheduled for February 2027, which could lead to future contracts."
+        ],
+        "de": "95215f2007ed"
+      }
     }
   ]
 }
