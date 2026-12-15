@@ -160,7 +160,7 @@
     },
     {
       "id": "2026-11-24-arkeus-and-tekever-demonstrate-integrated-shipborne-isr-capability-for",
-      "estado": "borrador",
+      "estado": "publicada",
       "fuente": "TEKEVER",
       "url": "https://www.tekever.com/news/arkeus-and-tekever-demonstrate-integrated-shipborne-isr-capability-for-amphibious-operations-at-repmus-2026/",
       "fechaOriginal": "2026-11-24",
@@ -176,7 +176,9 @@
       ],
       "relevancia": 4,
       "motivo": "Muestra el empleo embarcado y en operaciones anfibias del AR3 EVO, sistema representado por CETA, en un ejercicio naval de la OTAN, lo que resulta de interés para la Armada y la Infantería de Marina españolas.",
-      "creada": "2026-12-10T15:34:52.275Z"
+      "creada": "2026-12-10T15:34:52.275Z",
+      "publicada": "2026-12-15T11:35:34.519Z",
+      "slug": "tekever-y-arkeus-demuestran-en-repmus-2026-una-capacidad-isr-embarcada"
     },
     {
       "id": "2026-11-16-red-cat-reports-q3-2026-revenue-growth-of-22-y-y-ytd-q3-2026-revenue-g",
