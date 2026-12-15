@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <script src="i18n.js?v=e184e6fd"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Una solución de recarga autónoma liderada por Quaze, de Red Cat, gana el concurso xTech Kinetic Reach del U.S. Army | CETA</title>
+  <meta name="description" content="El sistema FOX, que combina carga inalámbrica, enjambres de drones y comunicaciones de largo alcance, ha sido uno de los cinco ganadores del concurso del U.S. Army y ha recibido un premio de 150.000 dólares.">
+
+  <script id="Cookiebot" src="https://consent.cookiebot.com/uc.js" data-cbid="32ae8fb9-0700-4415-92fd-a329c0ab975e" data-blockingmode="auto" type="text/javascript"></script>
+  
+  <style>
+    :root{
+      --brand:#002856;
+      --accent:#D52522;
+      --ink:#ffffff;
+      --ink-soft:rgba(255,255,255,.92);
+      --link:#aee1ff;
+      --max:1200px;
+      --fs-body:18px;
+      --fs-h1:clamp(28px,4.4vw,50px);
+      --fs-h2:clamp(16px,2.4vw,20px);
+    }
+
+    @font-face{
+      font-family:"Eurostile";
+      src:url("FONTS/EUROSTILE.TTF") format("truetype");
+      font-display:swap;
+    }
+
+    *,*::before,*::after{ box-sizing:border-box; }
+    html,body{ height:100%; }
+
+    body{
+      margin:0;
+      font-family:"Eurostile",Arial,sans-serif;
+      font-size:var(--fs-body);
+      line-height:1.55;
+      background:var(--brand);
+      color:var(--ink);
+      overflow-x:hidden;
+      position:relative;
+    }
+
+
+    .wrap{ position:relative; z-index:2; }
+    .container{ width:min(var(--max),92vw); margin:0 auto; }
+
+    /* =================== HEADER (MATCH COMPANY) =================== */
+    .site-header{ padding:18px 30px 8px; }
+    .header-inner{ display:flex; align-items:center; gap:20px; }
+    .logo{ height:50px; display:block; }
+    .header-separator{ width:1px; height:36px; background:rgba(255,255,255,.9); }
+
+    .menu-toggle{
+      display:none;
+      margin-left:auto;
+      width:44px; height:44px;
+      border:1px solid rgba(255,255,255,.25);
+      background:rgba(0,0,0,.28);
+      border-radius:10px;
+      cursor:pointer;
+      padding:10px;
+    }
+    .menu-toggle .bar{
+      display:block;
+      height:2px;
+      background:rgba(255,255,255,.9);
+      margin:6px 0;
+    }
+
+    .main-nav .menu{
+      list-style:none;
+      display:flex;
+      gap:28px;
+      margin:0;
+      padding:0;
+    }
+    .main-nav .menu a{
+      color:#fff;
+      text-decoration:none;
+      font-size:14px;
+      letter-spacing:.5px;
+      transition:color .25s;
+    }
+    .main-nav .menu a:hover{ color:var(--accent); }
+
+    /* =================== HERO =================== */
+    .hero{
+      min-height:32vh;
+      display:grid;
+      place-items:center;
+      text-align:center;
+      padding:36px 0 8px;
+    }
+
+    .hero h1{
+      margin:0 0 10px;
+      text-transform:uppercase;
+      letter-spacing:3px;
+      font-size:var(--fs-h1);
+      font-weight:800;
+      filter:drop-shadow(0 6px 18px rgba(0,0,0,.25));
+    }
+
+    .hero-panel{
+      width:min(1000px,92vw);
+      margin:0 auto;
+      padding:16px 18px;
+      border:1px solid rgba(255,255,255,.18);
+      border-radius:10px;
+      background:rgba(0,0,0,.28);
+      backdrop-filter:blur(2px);
+      color:rgba(255,255,255,.95);
+      text-align:center;
+      font-size:var(--fs-h2);
+      letter-spacing:.6px;
+    }
+
+    .separator{
+      width:min(var(--max),92vw);
+      margin:22px auto 18px;
+      border:0;
+      border-top:2px dashed rgba(255,255,255,.35);
+    }
+
+    /* =================== LINKEDIN FEED PANEL =================== */
+    .news-section{ padding:10px 0 70px; }
+
+    .news-panel{
+      width:min(var(--max),92vw);
+      margin:0 auto;
+      padding:18px;
+      border:1px solid rgba(255,255,255,.18);
+      background:rgba(0,0,0,.28);
+      backdrop-filter:blur(2px);
+    }
+
+    .linkedin-note{
+      text-align:center;
+      font-size:14px;
+      color:rgba(255,255,255,.85);
+      margin:6px 0 14px;
+    }
+
+    /* =================== FOOTER (MATCH COMPANY) =================== */
+    .site-footer{
+      background:linear-gradient(180deg, rgba(0,20,50,.35), rgba(0,20,40,.6));
+      border-top:1px solid rgba(255,255,255,.18);
+      margin-top:44px;
+      position:relative;
+      z-index:2;
+    }
+
+    .footer-grid{
+      display:grid;
+      grid-template-columns:2fr 2fr 1.5fr;
+      gap:28px;
+      padding:28px 0;
+      width:min(var(--max),92vw);
+      margin:0 auto;
+    }
+
+    .footer-col h4{
+      margin:0 0 10px;
+      font-size:16px;
+      letter-spacing:1px;
+      text-transform:uppercase;
+      color:#eaf3ff;
+    }
+    .footer-col p{ margin:6px 0; color:var(--ink-soft); }
+    .footer-col a{ color:var(--link); text-decoration:none; }
+    .footer-col a:hover{ text-decoration:underline; }
+    .footer-col--center{ text-align:center; }
+    .footer-col--right{ text-align:right; }
+
+    .newsletter-form{
+      display:inline-flex;
+      gap:10px;
+      align-items:stretch;
+      justify-content:center;
+      margin-top:8px;
+      flex-wrap:wrap;
+    }
+    .newsletter-form input{
+      min-width:260px;
+      height:42px;
+      padding:0 12px;
+      border-radius:8px;
+      border:1px solid rgba(255,255,255,.35);
+      background:rgba(255,255,255,.1);
+      color:#fff;
+      outline:none;
+    }
+    .newsletter-form input::placeholder{ color:rgba(255,255,255,.75); }
+    .newsletter-form button{
+      height:42px;
+      padding:0 16px;
+      border:0;
+      border-radius:8px;
+      background:#0b76c7;
+      color:#fff;
+      font-weight:700;
+      letter-spacing:.5px;
+      cursor:pointer;
+    }
+    .newsletter-form button:hover{ background:#0a68b0; }
+
+    .social-row{
+      display:flex;
+      gap:12px;
+      justify-content:flex-end;
+      margin:6px 0 10px;
+    }
+
+    .legal-links{
+      list-style:none;
+      padding:0;
+      margin:8px 0 0;
+      display:grid;
+      gap:6px;
+    }
+    .legal-links a{ color:var(--link); text-decoration:none; font-size:14px; }
+    .legal-links a:hover{ text-decoration:underline; }
+
+    .footer-bottom{
+      text-align:center;
+      padding:14px 0;
+      border-top:1px solid rgba(255,255,255,.15);
+      color:rgba(255,255,255,.85);
+      font-size:13px;
+    }
+
+    /* ============ RESPONSIVE (MATCH COMPANY) ============ */
+    @media (max-width:1100px){
+      .footer-grid{ grid-template-columns:1fr; }
+      .footer-col--right{ text-align:center; }
+      .social-row{ justify-content:center; }
+    }
+
+    @media (max-width:720px){
+      .site-header{ padding-inline:16px; }
+
+      .header-inner{
+        display:grid;
+        grid-template-columns:1fr auto 1fr;
+        align-items:center;
+        gap:10px;
+      }
+      .logo-link{ grid-column:2; justify-self:center; }
+      .header-separator{ display:none; }
+      .menu-toggle{
+        display:inline-block;
+        grid-column:3;
+        justify-self:end;
+        margin-left:0;
+      }
+      .main-nav{ grid-column:1 / -1; width:100%; }
+      .main-nav .menu{
+        display:none;
+        margin-top:12px;
+        padding:12px 12px;
+        gap:10px;
+        flex-direction:column;
+        border:1px solid rgba(255,255,255,.18);
+        border-radius:10px;
+        background:rgba(0,0,0,.30);
+        backdrop-filter:blur(2px);
+      }
+      .main-nav .menu.is-open{ display:flex; }
+      .main-nav .menu a{
+        display:block;
+        width:100%;
+        text-align:center;
+        padding:10px 10px;
+        border-radius:8px;
+      }
+      .main-nav .menu a:hover{
+        background:rgba(213,37,34,.18);
+        color:#fff;
+      }
+    }
+  </style>
+
+  <!-- ===== ELFSIGHT PLATFORM (LinkedIn Feed) ===== -->
+  <!-- Oculto (no borrado). Para volver a mostrar el feed de LinkedIn, quitar este comentario y el style="display:none" de la seccion LINKEDIN FEED.
+  <script src="https://elfsightcdn.com/platform.js" async></script> -->
+  <script src="fondo.js?v=2" defer></script>
+</head>
+
+<body>
+
+  <!-- HEADER (MATCH COMPANY) -->
+  <header class="site-header wrap">
+    <div class="header-inner">
+      <a href="index.html" class="logo-link" aria-label="Home">
+        <img src="IMAGENES/LOGO_BLANCO.png" alt="CETA" class="logo" />
+      </a>
+
+      <div class="header-separator" aria-hidden="true"></div>
+
+      <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mainMenu">
+        <span class="bar" aria-hidden="true"></span>
+        <span class="bar" aria-hidden="true"></span>
+        <span class="bar" aria-hidden="true"></span>
+      </button>
+
+        <nav class="main-nav" aria-label="Primary menu">
+        <ul class="menu" id="mainMenu">
+          <li><a href="index.html">UNMANNED AIRCRAFT SYSTEMS</a></li>
+          <li><a href="empresa.html">WHO WE ARE</a></li>
+          <li><a href="calidad.html">QUALITY ASSURANCE</a></li>
+          <li><a href="noticias.html" aria-current="page">NEWS</a></li>
+          <li><a href="contacto.html">CONTACT</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <style>
+  .ceta-news{width:min(1200px,92vw);margin:0 auto 40px;position:relative;z-index:2}
+  .ceta-news-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:22px}
+  .ceta-card{display:flex;flex-direction:column;background:rgba(0,20,50,.55);border:1px solid rgba(255,255,255,.14);border-radius:14px;overflow:hidden;color:#fff;text-decoration:none;transition:transform .2s,border-color .2s}
+  .ceta-card:hover{transform:translateY(-3px);border-color:rgba(255,255,255,.4)}
+  .ceta-card img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;background:#0a1f44}
+  .ceta-card .ph{aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#0a1f5c,#002856)}
+  .ceta-card .ph img{width:45%;aspect-ratio:auto;background:none;opacity:.9}
+  .ceta-card .b{padding:18px 20px 22px}
+  .ceta-card .meta{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#aee1ff;margin-bottom:8px}
+  .ceta-card h3{margin:0 0 10px;font-size:19px;line-height:1.3}
+  .ceta-card p{margin:0;font-size:15px;color:rgba(255,255,255,.85)}
+  .ceta-article{width:min(820px,92vw);margin:0 auto 60px;position:relative;z-index:2;color:#fff}
+  .ceta-article .meta{font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:#aee1ff}
+  .ceta-article h1{font-size:clamp(26px,3.6vw,40px);line-height:1.2;margin:10px 0 18px}
+  .ceta-article .lead{font-size:20px;color:rgba(255,255,255,.95);margin:0 0 24px}
+  .ceta-article img{width:100%;border-radius:12px;margin:0 0 24px}
+  .ceta-article p{font-size:18px;line-height:1.65;color:rgba(255,255,255,.9)}
+  .ceta-article .src{margin-top:30px;padding-top:16px;border-top:1px solid rgba(255,255,255,.2);font-size:15px;color:rgba(255,255,255,.75)}
+  .ceta-article .src a{color:#aee1ff}
+  .ceta-back{display:inline-block;margin-bottom:22px;color:#aee1ff;text-decoration:none;font-size:15px}
+</style>
+  <article class="ceta-article">
+    <a class="ceta-back" href="noticias.html">← Noticias</a>
+    <div class="meta">Red Cat · <span class="i18n-es">15 de diciembre de 2026</span><span class="i18n-en">15 December 2026</span></div>
+    <h1><span class="i18n-es">Una solución de recarga autónoma liderada por Quaze, de Red Cat, gana el concurso xTech Kinetic Reach del U.S. Army</span><span class="i18n-en">Red Cat's Quaze-led autonomous recharging solution wins U.S. Army xTech Kinetic Reach competition</span></h1>
+    <p class="lead"><span class="i18n-es">El sistema FOX, que combina carga inalámbrica, enjambres de drones y comunicaciones de largo alcance, ha sido uno de los cinco ganadores del concurso del U.S. Army y ha recibido un premio de 150.000 dólares.</span><span class="i18n-en">The FOX system, which combines wireless charging, drone swarming and long-range communications, was one of five winners of the U.S. Army competition and received a $150,000 prize.</span></p>
+    <img src="https://ir.redcatholdings.com/_assets/_9ce1928aa6671ba1a4b29d1483912be5/redcatholdings/db/1176/10132/social_image_resized.jpg" alt="">
+      <div class="i18n-es"><p>Red Cat Holdings ha anunciado que una propuesta liderada por su filial Quaze Technologies figura entre los cinco ganadores del concurso xTech | Kinetic Reach del U.S. Army. La solución premiada, denominada FOX: Autonomous Forward Recharge System for Contested Environments, ha obtenido un premio de 150.000 dólares. El sistema integra tecnologías de Quaze, Red Cat Aerial y Apium Swarm Robotics, dos empresas que Red Cat adquirió a lo largo de este año.</p>
+      <p>La propuesta se basa en la tecnología de carga inalámbrica FOX de Quaze y aborda tres aspectos de la autonomía persistente: acceso a la energía, robótica y comunicaciones. Su objetivo es que los drones puedan recargarse de forma autónoma en entornos disputados, de modo que los soldados puedan realizar misiones ISR y emplear sistemas FPV con capacidad de ataque sin tener que permanecer en el punto avanzado de lanzamiento y recarga. Según la compañía, esto permite ampliar la autonomía operativa, reducir la carga logística y limitar la exposición del personal. El sistema está pensado para equipos pequeños, puede transportarse en mochilas y se despliega y recupera con rapidez.</p>
+      <p>En pruebas militares anteriores, la solución demostró más de 12 horas de disponibilidad en espera antes de activar la misión ISR, recarga sin contacto fiable en condiciones ambientales exigentes y conectividad constante por satélite. También mostró capacidad de vuelo en enjambre con varios drones y la gestión de las distintas tecnologías desde una única interfaz de control terrestre basada en ATAK (Android Team Awareness Kit). El concurso incluyó un ejercicio de campo de diez días en Alemania, en el que los soldados evaluaron las tecnologías y aportaron sus valoraciones directamente.</p>
+      <p>Francis Roy, presidente de Quaze Technologies, señaló que la carga inalámbrica autónoma, integrada con las plataformas de Red Cat Aerial y las capacidades de enjambre de Apium, abre nuevas posibilidades operativas y reduce la exposición de los soldados en primera línea. Por su parte, Jeff Thompson, consejero delegado de Red Cat, consideró que el reconocimiento demuestra el valor de combinar las tecnologías de las empresas del grupo. Red Cat seguirá perfeccionando el sistema de cara a una nueva evaluación del U.S. Army prevista para febrero de 2027, que podría dar lugar a futuros contratos.</p></div><div class="i18n-en"><p>Red Cat Holdings has announced that a proposal led by its subsidiary Quaze Technologies is among the five winners of the U.S. Army's xTech | Kinetic Reach competition. The winning solution, called FOX: Autonomous Forward Recharge System for Contested Environments, has been awarded a $150,000 prize. The system integrates technologies from Quaze, Red Cat Aerial and Apium Swarm Robotics, two companies that Red Cat acquired over the course of this year.</p>
+      <p>The proposal is based on Quaze's FOX wireless charging technology and addresses three aspects of persistent autonomy: access to power, robotics and communications. Its aim is to enable drones to recharge autonomously in contested environments, so that soldiers can carry out ISR missions and employ strike-capable FPV systems without having to remain at the forward launch and recharge point. According to the company, this extends operational endurance, reduces the logistical burden and limits personnel exposure. The system is designed for small teams, can be carried in rucksacks and can be rapidly deployed and recovered.</p>
+      <p>In previous military trials, the solution demonstrated more than 12 hours of standby readiness before activating the ISR mission, reliable contactless recharging in demanding environmental conditions and continuous satellite connectivity. It also showed multi-drone swarm flight capability and the management of the various technologies from a single ground control interface based on ATAK (Android Team Awareness Kit). The competition included a ten-day field exercise in Germany, during which soldiers evaluated the technologies and provided their feedback directly.</p>
+      <p>Francis Roy, President of Quaze Technologies, noted that autonomous wireless charging, integrated with Red Cat Aerial's platforms and Apium's swarming capabilities, opens up new operational possibilities and reduces the exposure of frontline soldiers. For his part, Jeff Thompson, Chief Executive Officer of Red Cat, said that the award demonstrates the value of combining the technologies of the group's companies. Red Cat will continue to refine the system ahead of a further U.S. Army evaluation scheduled for February 2027, which could lead to future contracts.</p></div>
+    <div class="src"><span class="i18n-es">Fuente</span><span class="i18n-en">Source</span>: <a href="https://ir.redcatholdings.com/news-events/press-releases/detail/250/red-cats-quaze-leads-autonomous-sustainment-solution-to-win-u-s-army-xtech-kinetic-reach-competition" target="_blank" rel="noopener">Red Cat — Red Cat’s Quaze Leads Autonomous Sustainment Solution to Win U.S. Army xTech Kinetic Reach Competition</a> · <span class="i18n-es">Imagen</span><span class="i18n-en">Image</span>: Red Cat</div>
+  </article>
+
+  <!-- FOOTER (MATCH COMPANY) -->
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h4>CETA S.A.</h4>
+        <p>Compañía Española de Técnica Aeronáutica S.A.</p>
+        <p>C/ Cañas, 7 · Nave Entresuelo<br>28043 Madrid · Spain</p>
+        <p><a href="mailto:ingenieria@ceta.aero">ingenieria@ceta.aero</a></p>
+        <p>Tel: +34 911 400 181 · Fax: +34 911 400 182</p>
+      </div>
+
+      <div class="footer-col footer-col--center">
+        <h4>NEWSLETTER</h4>
+
+        <form class="newsletter-form" action="https://formspree.io/f/xpqqwqqd" method="POST" id="newsletterForm">
+          <input id="newsletter-email" name="email" type="email" placeholder="Your email" required />
+          <button type="submit">SEND</button>
+        </form>
+
+        <p id="newsletterSuccess" style="display:none; margin:10px 0 0; color: rgba(255,255,255,.92); font-size: 14px;">
+          Thank you. You have been registered.
+        </p>
+      </div>
+
+      <div class="footer-col footer-col--right">
+        <h4>Connect</h4>
+        <div class="social-row">
+          <a class="social-link" href="https://www.linkedin.com/company/cetasa/posts/?feedView=all" aria-label="LinkedIn" title="LinkedIn">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <rect width="24" height="24" rx="4" fill="rgba(255,255,255,0.15)" />
+              <path d="M7.2 8.8a1.6 1.6 0 1 0 0-3.2 1.6 1.6 0 0 0 0 3.2Zm1 2H6.2v7.4h2V10.8Zm3.2 0H9.6v7.4h2v-4.2c0-1.1.8-1.8 1.7-1.8 1 0 1.5.6 1.5 1.8v4.2h2V13c0-2.2-1.3-3.2-3.2-3.2-1.1 0-1.9.5-2.2 1.1h-.1v-0.1Z"
+                    fill="rgba(200,230,255,0.95)" />
+            </svg>
+          </a>
+        </div>
+
+        <ul class="legal-links">
+          <a href="politica-de-calidad.html">QUALITY POLICY</a>
+          <a href="condiciones-generales-de-compra.html">GENERAL PURCHASING AND SALES CONDITIONS</a>
+          <a href="politica-de-cookies.html">COOKIE POLICY</a>
+          <a href="politica-de-privacidad.html">PRIVACY POLICY</a>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      © <span id="year"></span> CETA · All rights reserved
+    </div>
+  </footer>
+
+  <script>
+    // Footer year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Mobile menu (MATCH COMPANY)
+    const toggle = document.querySelector('.menu-toggle');
+    const menu = document.getElementById('mainMenu');
+
+    function setMenu(open){
+      if (!menu || !toggle) return;
+      menu.classList.toggle('is-open', open);
+      toggle.setAttribute('aria-expanded', String(open));
+    }
+
+    toggle?.addEventListener('click', () => {
+      setMenu(!menu.classList.contains('is-open'));
+    });
+
+    menu?.addEventListener('click', (e) => {
+      const a = e.target.closest('a');
+      if (!a) return;
+      setMenu(false);
+    });
+
+    window.addEventListener('resize', () => {
+      if (window.innerWidth > 720) setMenu(false);
+    });
+
+    // Formspree footer form (no redirect + success message)
+    const newsletterForm = document.getElementById('newsletterForm');
+    const newsletterSuccess = document.getElementById('newsletterSuccess');
+
+    newsletterForm?.addEventListener('submit', async function (e) {
+      e.preventDefault();
+
+      const form = e.target;
+      const data = new FormData(form);
+
+      const response = await fetch(form.action, {
+        method: form.method,
+        body: data,
+        headers: { 'Accept': 'application/json' }
+      });
+
+      if (response.ok) {
+        form.reset();
+        if (newsletterSuccess) newsletterSuccess.style.display = 'block';
+      }
+    });
+  </script>
+
+</body>
+</html>
