@@ -360,7 +360,7 @@
     },
     {
       "id": "2025-05-06-av-launches-titan-4-and-expands-titan-family-ushering-in-the-next-era",
-      "estado": "borrador",
+      "estado": "publicada",
       "fuente": "avinc.com",
       "url": "https://www.avinc.com/2025/05/06/av-launches-titan-4-and-expands-titan-family-ushering-in-the-next-era-of-rf-counter-uas-dominance/",
       "fechaOriginal": "2025-05-06",
@@ -387,7 +387,9 @@
         ],
         "de": "7de11afffefa"
       },
-      "creada": "2026-12-15T14:39:30.680Z"
+      "creada": "2026-12-15T14:39:30.680Z",
+      "publicada": "2026-12-15T14:44:15.361Z",
+      "slug": "aerovironment-presenta-titan-4-y-amplia-su-familia-de-sistemas"
     }
   ],
   "fuentes": [
