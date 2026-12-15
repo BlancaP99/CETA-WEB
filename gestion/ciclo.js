@@ -169,7 +169,7 @@ function compararTarifas(nueva, vieja) {
 
 let tf = { tarifaId: '', q: '', seccion: '', soloDisp: false, imp: null };
 
-async function leerExcelTarifa(file) {
+async function leerExcelTarifa(file, provId) {
   if (!/\.xls[xm]$/i.test(file.name)) throw new Error('Tiene que ser un Excel moderno (.xlsx). Si es .xls, ábrelo en Excel y guárdalo como .xlsx.');
   const X = await loadExcel();
   const wb = new X.Workbook();
@@ -177,7 +177,7 @@ async function leerExcelTarifa(file) {
   const hojas = wb.worksheets.map(w => w.name);
   const yearOf = n => +(String(n).match(/(20\d\d)/) || [])[1] || 0;
   const hoja = [...hojas].sort((a, b) => yearOf(b) - yearOf(a))[0] || hojas[0];
-  tf.imp = { file: file.name, wb, hojas, hoja };
+  tf.imp = { file: file.name, wb, hojas, hoja, proveedorId: provId || '', fijo: !!provId };
   analizarHoja();
 }
 function analizarHoja() {
@@ -193,7 +193,7 @@ function analizarHoja() {
     nuevoNombre: imp.nuevoNombre || guess,
     nombre: imp.nombre || imp.file.replace(/\.xls[xm]$/i, '')
   });
-  if (!conocido && guess && !db.proveedores.some(p => norm(p.nombre) === norm(guess))) imp.proveedorId = 'new';
+  if (!imp.fijo && !conocido && guess && !db.proveedores.some(p => norm(p.nombre) === norm(guess))) imp.proveedorId = 'new';
 }
 function importCard() {
   const imp = tf.imp, P = imp.parsed.productos;
@@ -204,7 +204,7 @@ function importCard() {
   const repetida = imp.proveedorId !== 'new' && tarifasDe(imp.proveedorId).find(t => t.anio === imp.anio);
   return `
   <div class="card imp">
-    <h3>Importar «${esc(imp.file)}»</h3>
+    <h3>Importar «${esc(imp.file)}»${imp.fijo ? ` · tarifa de ${esc(proveedor(imp.proveedorId)?.nombre || '')}` : ''}</h3>
     <div class="row three">
       <div><label>Hoja del Excel</label><select id="im-hoja">${imp.hojas.map(h => `<option ${h === imp.hoja ? 'selected' : ''}>${esc(h)}</option>`).join('')}</select></div>
       <div><label>Proveedor</label><select id="im-prov">${db.proveedores.map(p => `<option value="${p.id}" ${p.id === imp.proveedorId ? 'selected' : ''}>${esc(p.nombre)}</option>`).join('')}<option value="new" ${imp.proveedorId === 'new' ? 'selected' : ''}>+ Proveedor nuevo…</option></select></div>
@@ -301,7 +301,7 @@ function renderTarifas() {
       const x = tarifa(ds.del);
       if (confirm(`¿Borrar la tarifa «${x.nombre}»? Las ofertas ya hechas no cambian.`)) { db.tarifas = db.tarifas.filter(y => y !== x); save(); renderTarifas(); }
     }
-    if (t.id === 'im-cancel') { tf.imp = null; renderTarifas(); }
+    if (t.id === 'im-cancel') { const d = tf.imp?.fijo; tf.imp = null; d ? go('proveedores') : renderTarifas(); }
     if (t.id === 'im-save') {
       const imp = tf.imp;
       let provId = imp.proveedorId;
@@ -314,7 +314,9 @@ function renderTarifas() {
       const nueva = { id: uid(), proveedorId: provId, nombre: imp.nombre.trim() || imp.file, anio: imp.anio, moneda: imp.moneda, importada: today(), archivo: imp.file, hoja: imp.hoja, notas: imp.parsed.notas, productos: imp.parsed.productos };
       db.tarifas.push(nueva);
       tf.imp = null; tf.tarifaId = nueva.id; tf.q = ''; tf.seccion = '';
-      writeNow(); toast(`Tarifa guardada: ${nueva.productos.length} productos`); renderTarifas();
+      const desdeProv = imp.fijo;
+      writeNow(); toast(`Tarifa guardada en ${proveedor(provId)?.nombre || 'el proveedor'}: ${nueva.productos.length} productos`);
+      desdeProv ? go('proveedores') : renderTarifas();
     }
   };
 }
@@ -349,13 +351,28 @@ function renderProveedores() {
         <div class="field"><label>Texto del plazo de entrega</label><textarea data-f="plazoTexto" rows="2">${esc(p.plazoTexto)}</textarea></div>
         <div class="row"><div><label>Incoterm (Terms of Delivery)</label><input data-f="incoterm" value="${esc(p.incoterm)}" placeholder="FCA, Simi Valley, CA"></div><div><label>Cuenta de envío (FedEx/DHL)</label><input data-f="envio" value="${esc(p.envio)}" placeholder="FEDEX # …"></div></div>
         <div class="field"><label>Observaciones fijas del pedido</label><textarea data-f="observaciones" rows="3">${esc(p.observaciones)}</textarea></div>
-        <button class="btn ghost small" data-delpv>Eliminar proveedor</button>
+        <div class="pv-tar">
+          <label>Tarifas / lista de productos</label>
+          ${tarifasDe(p.id).map(t => `<div class="pv-t"><span><b>${t.anio}</b> · ${esc(t.nombre)} <span class="hint">· ${t.productos.length} productos · subida el ${fdate(t.importada)}</span></span><button class="btn small" data-vertar="${t.id}">Ver productos</button></div>`).join('') || '<p class="hint">Todavía no tiene tarifa. Sube el Excel de precios y sus productos aparecerán al hacer ofertas.</p>'}
+          <label class="btn small">⬆ Subir tarifa (Excel)<input type="file" data-tfprov="${p.id}" accept=".xlsx,.xlsm" hidden></label>
+        </div>
+        <div class="actions" style="margin-top:12px"><button class="btn primary small" data-guardar>Guardar</button><button class="btn ghost small" data-delpv>Eliminar proveedor</button></div>
       </div>`).join('') || '<div class="card empty">Sin proveedores. Se crean solos al importar una tarifa, o añádelos aquí.</div>'}</div>`;
   const v = $('#view');
   const pv = el => proveedor(el.closest('[data-pv]')?.dataset.pv);
-  v.oninput = v.onchange = ev => { const p = pv(ev.target), k = ev.target.dataset.f; if (p && k) { p[k] = k === 'plazoDias' ? +ev.target.value || 0 : ev.target.value; save(); } };
+  v.oninput = v.onchange = async ev => {
+    const prov = ev.target.dataset.tfprov;
+    if (prov && ev.type === 'change') {
+      const f = ev.target.files[0]; if (!f) return;
+      try { toast('Leyendo el Excel…'); await leerExcelTarifa(f, prov); go('tarifas'); }
+      catch (e) { toast(e.message); }
+      return;
+    }
+    const p = pv(ev.target), k = ev.target.dataset.f; if (p && k) { p[k] = k === 'plazoDias' ? +ev.target.value || 0 : ev.target.value; save(); }
+  };
   v.onclick = ev => {
     const t = ev.target;
+    if (t.dataset.vertar) { tf.tarifaId = t.dataset.vertar; tf.q = ''; tf.seccion = ''; go('tarifas'); }
     if (t.id === 'add-pv') { db.proveedores.unshift(nuevoProveedor()); save(); renderProveedores(); $('[data-pv] input').focus(); }
     if (t.dataset.delpv !== undefined) {
       const p = pv(t);
@@ -506,6 +523,7 @@ function renderOferta() {
   $('#view').innerHTML = `
     <div class="sectionbar"><h2><button class="btn ghost small back" data-go="ofertas">← Ofertas</button> Oferta ${esc(o.numero)}</h2>
       <div class="actions">
+        <button class="btn primary" data-guardar>Guardar</button>
         <div class="seg">${[['borrador', 'Borrador'], ['enviada', 'Enviada'], ['aceptada', 'Aceptada'], ['rechazada', 'Rechazada']].map(([k, n]) => `<button class="${o.estado === k ? 'on' : ''}" data-estado="${k}">${n}</button>`).join('')}</div>
       </div></div>
     ${o.estado === 'aceptada' ? `<div class="banner">${ped.length ? `Pedido al proveedor: ${ped.map(p => `<button class="btn small" data-verped="${p.id}">${esc(p.numero)}</button>`).join(' ')} · <span class="chip ${etapa(o)[1]}">${esc(etapa(o)[0])}</span>`
@@ -533,7 +551,7 @@ function renderOferta() {
     <div class="card">
       <h3>Productos</h3>
       <div class="picker">
-        <input id="pk-q" placeholder="${o.tarifaId ? 'Buscar en la tarifa por P/N, nombre o descripción…' : 'Elige arriba un proveedor y su tarifa para buscar productos'}" ${o.tarifaId ? '' : 'disabled'} autocomplete="off">
+        <input id="pk-q" placeholder="${o.tarifaId ? `Productos de ${esc(prov?.nombre || '')}: pulsa aquí para verlos o escribe P/N, nombre o descripción…` : !o.proveedorId ? 'Elige arriba el proveedor para ver sus productos' : `${esc(prov?.nombre || 'Este proveedor')} no tiene tarifa: súbela en Proveedores`}" ${o.tarifaId ? '' : 'disabled'} autocomplete="off">
         <div id="pk-res" class="pk-res"></div>
         <button class="btn small" id="add-free">+ Línea libre</button>
       </div>
@@ -610,6 +628,8 @@ function renderOferta() {
   };
   v.onclick = ev => {
     const t = ev.target, ds = t.dataset;
+    if (t.id === 'pk-q') return buscarProducto(o, t.value);
+    if (!t.closest('.picker') && $('#pk-res')) $('#pk-res').innerHTML = '';
     if (ds.go) return go(ds.go);
     if (ds.estado) { o.estado = ds.estado; save(); renderOferta(); return; }
     const pk = t.closest('[data-pk]'); if (pk) return elegirProducto(o, +pk.dataset.pk);
@@ -648,12 +668,14 @@ function pintarCuentas(o) {
 function buscarProducto(o, q) {
   const t = tarifa(o.tarifaId), box = $('#pk-res');
   const words = norm(q).split(/\s+/).filter(Boolean);
-  if (!t || !words.length) { box.innerHTML = ''; return; }
-  const res = t.productos.map((p, i) => [p, i]).filter(([p]) => words.every(w => norm(p.pn + ' ' + p.den + ' ' + p.desc + ' ' + p.nsn).includes(w))).slice(0, 30);
-  box.innerHTML = res.length ? res.map(([p, i]) => `<button class="pk-item ${p.estado === 'ok' ? '' : 'off'}" data-pk="${i}">
+  if (!t) { box.innerHTML = ''; return; }
+  const all = t.productos.map((p, i) => [p, i]).filter(([p]) => words.length ? words.every(w => norm(p.pn + ' ' + p.den + ' ' + p.desc + ' ' + p.nsn).includes(w)) : p.estado === 'ok');
+  const res = all.slice(0, words.length ? 40 : 60);
+  const head = `<div class="pk-head">${esc(proveedor(t.proveedorId)?.nombre || '')} · tarifa ${t.anio} · ${words.length ? `${all.length} encontrados` : `${all.length} productos con precio`}${all.length > res.length ? ` (se ven ${res.length}, escribe para afinar)` : ''}</div>`;
+  box.innerHTML = head + (res.length ? res.map(([p, i]) => `<button class="pk-item ${p.estado === 'ok' ? '' : 'off'}" data-pk="${i}">
       <b>${esc(p.pn)}</b> ${esc(p.den || p.desc)} <span class="hint">${p.tipo === 'reparacion' ? '· REPARACIÓN ' : ''}${p.den ? '· ' + esc(p.desc) : ''}</span>
       <span class="pk-p">${p.estado === 'ok' ? money(p.tramos[0].p, t.moneda) + (p.tramos.length > 1 ? ' <span class="hint">(1 ud)</span>' : '') : esc(ESTADOS[p.estado]) + (p.sust ? ' → ' + esc(p.sust) : '')}</span></button>`).join('')
-    : '<div class="hint" style="padding:10px">Nada encontrado en esta tarifa.</div>';
+    : '<div class="hint" style="padding:10px">Nada encontrado en esta tarifa.</div>');
 }
 function elegirProducto(o, i) {
   const t = tarifa(o.tarifaId); let p = t.productos[i];
@@ -819,7 +841,7 @@ function renderPedido() {
   const TXT = [['notas', 'Notas (Repair & Return, nº de serie…)', 4], ['usuarioFinal', 'End user & address', 3], ['condicionesPago', 'Payment terms', 1], ['plazoTexto', 'Delivery time', 2], ['envio', 'Ship to', 2], ['incoterm', 'Terms of delivery', 1], ['observaciones', 'Observations', 3], ['quotationRef', 'Quotation ref.', 1]];
   $('#view').innerHTML = `
     <div class="sectionbar"><h2><button class="btn ghost small back" data-go="pedidos">← Pedidos</button> Pedido ${esc(p.numero)}</h2>
-      <div class="seg">${[['borrador', 'Sin enviar'], ['enviado', 'Enviado al proveedor']].map(([k, n]) => `<button class="${p.estado === k ? 'on' : ''}" data-estado="${k}">${n}</button>`).join('')}</div></div>
+      <div class="actions"><button class="btn primary" data-guardar>Guardar</button><div class="seg">${[['borrador', 'Sin enviar'], ['enviado', 'Enviado al proveedor']].map(([k, n]) => `<button class="${p.estado === k ? 'on' : ''}" data-estado="${k}">${n}</button>`).join('')}</div></div></div>
     ${o ? `<div class="banner">De la oferta <button class="btn small" data-of="${o.id}">${esc(o.numero)}</button> a ${esc(cliente(o.clienteId)?.nombre || '—')} ·
       Recibido ${r.rec} de ${r.tot} uds
       ${pf.length ? ` · <button class="btn primary small" id="pd-fact">Facturar lo recibido (${pf.reduce((a, x) => a + x.q, 0)} uds)</button>` : ''}</div>` : ''}

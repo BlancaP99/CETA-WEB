@@ -405,7 +405,7 @@ function renderFacturas() {
 function renderEmpresas() {
   $('#view').innerHTML = `
     <div class="sectionbar"><h2>Empresas que facturan</h2>
-      <button class="btn primary" id="add-em">+ Añadir empresa</button></div>
+      <div class="actions"><button class="btn primary" data-guardar>Guardar</button><button class="btn" id="add-em">+ Añadir empresa</button></div></div>
     <div class="grid2">${db.emisores.map(e => `
       <div class="card" data-em="${e.id}">
         <h3>${esc(e.serie || e.nombre || 'Empresa')}</h3>
@@ -465,7 +465,8 @@ function renderEmpresas() {
 /* ----- clientes ----- */
 function renderClientes() {
   $('#view').innerHTML = `
-    <div class="sectionbar"><h2>Clientes</h2><button class="btn primary" id="add-cl">+ Añadir cliente</button></div>
+    <div class="sectionbar"><h2>Clientes</h2><div class="actions"><button class="btn" id="ex-open">📄 Sacar datos de facturas u ofertas antiguas</button><button class="btn primary" id="add-cl">+ Añadir cliente</button></div></div>
+    <div id="ex-box"></div>
     <div class="grid2">${db.clientes.map(c => `
       <div class="card" data-cl="${c.id}">
         <div class="field"><label>Razón social</label><input data-f="nombre" value="${esc(c.nombre)}"></div>
@@ -474,14 +475,16 @@ function renderClientes() {
         <div class="row three"><div><label>C.P.</label><input data-f="cp" value="${esc(c.cp)}"></div><div><label>Ciudad</label><input data-f="ciudad" value="${esc(c.ciudad)}"></div><div><label>País</label><input data-f="pais" value="${esc(c.pais)}"></div></div>
         <div class="row"><div><label>Referencia habitual (contrato, pedido…)</label><input data-f="referencia" value="${esc(c.referencia)}"></div><div><label>IVA habitual %</label><input data-f="iva" type="number" step="any" value="${esc(c.iva ?? 21)}"></div></div>
         <div class="field"><label>Usuario final habitual (para los pedidos a proveedores)</label><textarea data-f="usuarioFinal" rows="2">${esc(c.usuarioFinal || '')}</textarea></div>
-        <button class="btn ghost small" data-delcl>Eliminar cliente</button>
+        <div class="actions"><button class="btn primary small" data-guardar>Guardar</button><button class="btn ghost small" data-delcl>Eliminar cliente</button></div>
       </div>`).join('') || '<div class="empty">Sin clientes todavía.</div>'}</div>`;
+  if (typeof exRender === 'function') exRender();
   const v = $('#view');
   const cl = el => cliente(el.closest('[data-cl]')?.dataset.cl);
   v.oninput = ev => { const c = cl(ev.target), k = ev.target.dataset.f; if (c && k) { c[k] = k === 'iva' ? +ev.target.value || 0 : ev.target.value; save(); } };
   v.onchange = null;
   v.onclick = ev => {
     const t = ev.target;
+    if (t.id === 'ex-open') { ex.open = true; exRender(); return; }
     if (t.id === 'add-cl') { db.clientes.unshift({ id: uid(), nombre: '', cif: '', direccion: '', cp: '', ciudad: '', pais: 'España', email: '', referencia: '', iva: 21, usuarioFinal: '' }); save(); renderClientes(); $('[data-cl] input').focus(); }
     if (t.dataset.delcl !== undefined) {
       const c = cl(t);
@@ -668,6 +671,13 @@ async function lockApp(msg) {
   showLock(msg);
 }
 $('#lock-btn').onclick = () => lockApp();
+
+/* Botón "Guardar" (los cambios también se guardan solos medio segundo después de escribir). */
+document.addEventListener('click', async ev => {
+  if (!ev.target.closest('[data-guardar]') || !db) return;
+  await writeNow();
+  if (!$('#save-state').classList.contains('err')) toast('Guardado ✓');
+});
 
 /* Se cierra sola tras 30 minutos sin usarla. */
 let idleTimer = null;
