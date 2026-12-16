@@ -358,9 +358,11 @@
       "publicada": "2026-12-15T14:26:27.348Z",
       "slug": "el-p550-de-aerovironment-supera-la-verificacion-independiente-de-su",
       "linkedin": {
-        "estado": "pendiente",
+        "estado": "error",
         "texto": "El P550 de AeroVironment supera la verificación independiente de su arquitectura abierta MOSA\n\nUn evaluador externo contratado por el U.S. Army integró varios componentes de misión en un P550 utilizando el modelo MBSE y el SDK entregados en el marco del programa Long Range Reconnaissance (LRR).",
-        "pedida": "2026-12-16T13:55:17.706Z"
+        "pedida": "2026-12-16T13:55:17.706Z",
+        "error": "LinkedIn todavía no está conectado (faltan LINKEDIN_TOKEN y LINKEDIN_ORG_ID en GitHub).",
+        "fecha": "2026-12-16T13:55:30.763Z"
       }
     },
     {
