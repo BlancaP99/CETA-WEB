@@ -356,7 +356,12 @@
       },
       "creada": "2026-12-15T14:25:09.547Z",
       "publicada": "2026-12-15T14:26:27.348Z",
-      "slug": "el-p550-de-aerovironment-supera-la-verificacion-independiente-de-su"
+      "slug": "el-p550-de-aerovironment-supera-la-verificacion-independiente-de-su",
+      "linkedin": {
+        "estado": "pendiente",
+        "texto": "El P550 de AeroVironment supera la verificación independiente de su arquitectura abierta MOSA\n\nUn evaluador externo contratado por el U.S. Army integró varios componentes de misión en un P550 utilizando el modelo MBSE y el SDK entregados en el marco del programa Long Range Reconnaissance (LRR).",
+        "pedida": "2026-12-16T13:55:17.706Z"
+      }
     },
     {
       "id": "2025-05-06-av-launches-titan-4-and-expands-titan-family-ushering-in-the-next-era",
