@@ -97,7 +97,8 @@
     "https://ir.redcatholdings.com/news-events/press-releases/detail/248/red-cat-announces-strategic-partnership-with-sine-engineering-to-strengthen-resilient-communications-and-navigation-across-air-and-maritime-systems",
     "https://ir.redcatholdings.com/news-events/press-releases/detail/250/red-cats-quaze-leads-autonomous-sustainment-solution-to-win-u-s-army-xtech-kinetic-reach-competition",
     "https://www.avinc.com/2026/12/15/p550-successfully-completes-mosa-verification-testing/",
-    "https://www.avinc.com/2025/05/06/av-launches-titan-4-and-expands-titan-family-ushering-in-the-next-era-of-rf-counter-uas-dominance/"
+    "https://www.avinc.com/2025/05/06/av-launches-titan-4-and-expands-titan-family-ushering-in-the-next-era-of-rf-counter-uas-dominance/",
+    "https://www.linkedin.com/posts/warden-autonomousperception-isr-ugcPost-7538702360336945152-9Ed1/"
   ],
   "items": [
     {
@@ -397,6 +398,35 @@
       "creada": "2026-12-15T14:39:30.680Z",
       "publicada": "2026-12-15T14:44:15.361Z",
       "slug": "aerovironment-presenta-titan-4-y-amplia-su-familia-de-sistemas"
+    },
+    {
+      "id": "2026-12-18-warden-autonomousperception-isr-detection-classification-arkeus",
+      "estado": "borrador",
+      "fuente": "linkedin.com",
+      "url": "https://www.linkedin.com/posts/warden-autonomousperception-isr-ugcPost-7538702360336945152-9Ed1/",
+      "fechaOriginal": "",
+      "tituloOriginal": "#warden #autonomousperception #isr #detection #classification | Arkeus",
+      "imagen": "https://dms.licdn.com/playlist/vid/v2/D5605AQGudHoiRIAyBA/thumbnail-with-play-button-overlay-high/B56aJ7Z4XMHsC0-/0/1797366713915?e=2147483647&v=beta&t=G0ZAigCYL-lSe0TyPcMvdPwhZeusGnGggmlzvmTOmWU",
+      "titulo": "Arkeus destaca la percepción autónoma hiperespectral de Warden para acelerar la detección en misiones ISR",
+      "entradilla": "La empresa Arkeus subraya el valor del tiempo en operaciones dinámicas y presenta Warden como una solución orientada a detectar con mayor rapidez objetos de interés en áreas extensas.",
+      "cuerpo": [
+        "Arkeus ha difundido en LinkedIn un mensaje sobre Warden, su sistema de percepción autónoma basado en tecnología hiperespectral, enfocado a tareas de inteligencia, vigilancia y reconocimiento (ISR), así como a la detección y clasificación de objetos.",
+        "Según la compañía, en entornos operativos cambiantes el tiempo es uno de los recursos más valiosos, y cuanto antes se detecta un objeto de interés, antes puede empezar a comprenderse. Warden está concebido para acelerar esa detección en zonas amplias y convertir el tiempo ganado en una ventaja operativa.",
+        "La publicación no aporta datos técnicos adicionales sobre el sistema ni sobre plataformas o clientes concretos, y remite a la web de Arkeus para ampliar información."
+      ],
+      "relevancia": 2,
+      "motivo": "Publicación promocional breve de una empresa no representada por CETA, con escaso contenido informativo aunque relacionada con sensores ISR aplicables a sistemas no tripulados.",
+      "en": {
+        "titulo": "Arkeus highlights Warden's hyperspectral autonomous perception to speed up detection in ISR missions",
+        "entradilla": "Arkeus emphasises the value of time in dynamic operations and presents Warden as a solution designed to detect objects of interest more quickly across wide areas.",
+        "cuerpo": [
+          "Arkeus has published a LinkedIn post about Warden, its autonomous perception system based on hyperspectral technology, focused on intelligence, surveillance and reconnaissance (ISR) tasks, as well as object detection and classification.",
+          "According to the company, time is one of the most valuable resources in changing operational environments, and the sooner an object of interest is detected, the sooner it can begin to be understood. Warden is designed to accelerate that detection across wide areas and turn the time gained into an operational advantage.",
+          "The post provides no further technical details about the system or about specific platforms or customers, and refers readers to the Arkeus website for more information."
+        ],
+        "de": "eab04fad152a"
+      },
+      "creada": "2026-12-18T14:15:59.564Z"
     }
   ],
   "fuentes": [
@@ -416,8 +446,11 @@
       "url": "https://www.linkedin.com/posts/warden-autonomousperception-isr-ugcPost-7538702360336945152-9Ed1/",
       "nombre": "",
       "tipo": "puntual",
-      "estado": "pendiente",
-      "creada": "2026-12-18T14:15:30.432Z"
+      "estado": "hecha",
+      "creada": "2026-12-18T14:15:30.432Z",
+      "itemId": "2026-12-18-warden-autonomousperception-isr-detection-classification-arkeus",
+      "revisada": "2026-12-18T14:15:59.564Z",
+      "error": ""
     }
   ]
 }
