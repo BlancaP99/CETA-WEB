@@ -477,8 +477,10 @@
       "url": "https://www.youtube.com/shorts/8lDQrU2-MA4",
       "nombre": "",
       "tipo": "puntual",
-      "estado": "pendiente",
-      "creada": "2026-12-18T14:23:27.238Z"
+      "estado": "error",
+      "creada": "2026-12-18T14:23:27.238Z",
+      "error": "no se ha podido leer el texto del artículo (puede que la web lo bloquee o que sea de pago)",
+      "revisada": "2026-12-18T14:23:50.054Z"
     }
   ]
 }
