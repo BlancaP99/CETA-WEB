@@ -467,8 +467,10 @@
       "url": "https://www.garmin.com/en-US/autonomi/autoland/",
       "nombre": "Garmin.com",
       "tipo": "puntual",
-      "estado": "pendiente",
-      "creada": "2026-12-18T14:27:18.886Z"
+      "estado": "error",
+      "creada": "2026-12-18T14:27:18.886Z",
+      "error": "no se ha podido leer el texto del artículo (puede que la web lo bloquee o que sea de pago)",
+      "revisada": "2026-12-18T14:27:57.812Z"
     }
   ]
 }
