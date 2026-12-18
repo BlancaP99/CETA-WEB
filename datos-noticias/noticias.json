@@ -461,6 +461,14 @@
       "creada": "2026-12-18T14:17:11.865Z",
       "error": "no se ha podido leer el texto del artículo (puede que la web lo bloquee o que sea de pago)",
       "revisada": "2026-12-18T14:17:33.217Z"
+    },
+    {
+      "id": "hxdjicom",
+      "url": "https://www.garmin.com/en-US/autonomi/autoland/",
+      "nombre": "",
+      "tipo": "puntual",
+      "estado": "pendiente",
+      "creada": "2026-12-18T14:22:58.398Z"
     }
   ]
 }
