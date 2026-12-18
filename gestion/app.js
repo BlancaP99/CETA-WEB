@@ -798,7 +798,7 @@ let newsTimer = null;
 function vigilarNoticias() {
   clearTimeout(newsTimer);
   const d = news.data;
-  const enMarcha = (d.fuentes || []).some(f => f.estado === 'pendiente' || (f.tipo === 'semanal' && !f.revisada))
+  const enMarcha = (d.fuentes || []).some(f => f.estado === 'pendiente' || (f.tipo !== 'puntual' && !f.revisada))
     || d.items.some(n => n.linkedin?.estado === 'pendiente');
   if (!enMarcha) return;
   newsTimer = setTimeout(async () => {
@@ -978,15 +978,15 @@ function fuentesHTML() {
       <h3>Añadir una fuente</h3>
       <div class="field"><label>Dirección web (URL)</label><input id="fu-url" placeholder="https://… (un artículo, la página de noticias de una revista o su RSS)"></div>
       <div class="row"><div><label>Nombre (opcional)</label><input id="fu-nombre" placeholder="Ej. Infodefensa"></div>
-        <div><label>Tipo</label><div class="seg fu-tipo"><button class="on" data-futipo="puntual">Artículo concreto (una vez)</button><button data-futipo="semanal">Revista o web (cada semana)</button></div></div></div>
-      <p class="hint"><b>Artículo concreto:</b> se lee una sola vez y se prepara el borrador en unos minutos. <b>Revista o web:</b> cada semana se miran sus artículos nuevos y se preparan borradores de los que interesan a CETA (como mucho 3 por semana).</p>
+        <div><label>Tipo</label><div class="seg fu-tipo"><button class="on" data-futipo="puntual">Artículo concreto (una vez)</button><button data-futipo="diaria">Revista o web (cada día)</button><button data-futipo="semanal">Cada semana</button></div></div></div>
+      <p class="hint"><b>Artículo concreto:</b> se lee una sola vez y se prepara el borrador en unos minutos. <b>Revista o web:</b> se miran sus artículos nuevos y se preparan borradores solo de los que interesan a CETA (como mucho 2 al día, o 3 a la semana).</p>
       <button class="btn primary" id="fu-add">Añadir</button>
     </div>
     <div class="card"><h3>Fuentes</h3>
       <table class="list"><thead><tr><th>Fuente</th><th>Tipo</th><th>Estado</th><th></th></tr></thead><tbody>
         ${FIJAS.map(([n, u]) => `<tr><td><b>${n}</b><br><a class="hint" href="${u}" target="_blank" rel="noopener">${u}</a></td><td>Cada día</td><td class="hint">Fija</td><td></td></tr>`).join('')}
         ${fu.map(f => `<tr><td><b>${esc(f.nombre || f.url.replace(/^https?:\/\/(www\.)?/, '').split('/')[0])}</b><br><a class="hint" href="${esc(f.url)}" target="_blank" rel="noopener">${esc(f.url.length > 70 ? f.url.slice(0, 70) + '…' : f.url)}</a></td>
-          <td>${f.tipo === 'puntual' ? 'Artículo' : 'Cada semana'}</td><td class="hint">${estado(f)}</td>
+          <td>${f.tipo === 'puntual' ? 'Artículo' : f.tipo === 'diaria' ? 'Cada día' : 'Cada semana'}</td><td class="hint">${estado(f)}</td>
           <td class="actions" style="justify-content:flex-end">${f.estado === 'error' ? `<button class="btn small" data-fure="${f.id}">Reintentar</button>` : ''}<button class="btn ghost small" data-fudel="${f.id}" title="Quitar">✕</button></td></tr>`).join('')}
       </tbody></table></div>`;
 }
@@ -1006,7 +1006,7 @@ async function fuentesClick(t) {
         if (d.fuentes.some(f => f.url === url)) throw new Error('Esa fuente ya está añadida');
         d.fuentes.push({ id: uid(), url, nombre, tipo: fuTipo, estado: 'pendiente', creada: new Date().toISOString() });
       }, `Nueva fuente de noticias: ${nombre || url}`.slice(0, 90));
-      toast(fuTipo === 'puntual' ? 'Añadido: el borrador aparecerá en Pendientes en unos minutos' : 'Añadida: se revisa ahora y después cada semana');
+      toast(fuTipo === 'puntual' ? 'Añadido: el borrador aparecerá en Pendientes en unos minutos' : `Añadida: se revisa ahora y después cada ${fuTipo === 'diaria' ? 'día' : 'semana'}`);
     }
     if (t.dataset.fudel && confirm('¿Quitar esta fuente? Las noticias ya creadas no se borran.'))
       await changeNewsData(d => { d.fuentes = (d.fuentes || []).filter(f => f.id !== t.dataset.fudel); }, 'Quitar fuente de noticias');

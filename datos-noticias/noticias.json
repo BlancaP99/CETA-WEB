@@ -461,6 +461,70 @@
       "creada": "2026-12-18T14:27:18.886Z",
       "error": "no se ha podido leer el texto del artículo (puede que la web lo bloquee o que sea de pago)",
       "revisada": "2026-12-18T14:28:54.068Z"
+    },
+    {
+      "id": "14uqgfdw",
+      "url": "https://arkeus.com/news",
+      "nombre": "Arkeus",
+      "tipo": "diaria",
+      "estado": "pendiente",
+      "creada": "2026-12-18T21:42:24.891Z"
+    },
+    {
+      "id": "ppvr9p7v",
+      "url": "https://www.imsar.com/news-events",
+      "nombre": "IMSAR",
+      "tipo": "diaria",
+      "estado": "pendiente",
+      "creada": "2026-12-18T21:42:24.891Z"
+    },
+    {
+      "id": "jbgbl0da",
+      "url": "https://frankenburg.tech/news/",
+      "nombre": "Frankenburg Technologies",
+      "tipo": "diaria",
+      "estado": "pendiente",
+      "creada": "2026-12-18T21:42:24.891Z"
+    },
+    {
+      "id": "wjowbfks",
+      "url": "https://www.infodefensa.com/",
+      "nombre": "Infodefensa",
+      "tipo": "diaria",
+      "estado": "pendiente",
+      "creada": "2026-12-18T21:42:24.891Z"
+    },
+    {
+      "id": "us36mefd",
+      "url": "https://www.army-technology.com/",
+      "nombre": "Army Technology",
+      "tipo": "diaria",
+      "estado": "pendiente",
+      "creada": "2026-12-18T21:42:24.891Z"
+    },
+    {
+      "id": "jqc7n4mx",
+      "url": "https://www.defensenews.com/",
+      "nombre": "Defense News",
+      "tipo": "diaria",
+      "estado": "pendiente",
+      "creada": "2026-12-18T21:42:24.891Z"
+    },
+    {
+      "id": "v4nmtve9",
+      "url": "https://www.ejercitos.org/",
+      "nombre": "Revista Ejércitos",
+      "tipo": "diaria",
+      "estado": "pendiente",
+      "creada": "2026-12-18T21:42:24.891Z"
+    },
+    {
+      "id": "pn24fnho",
+      "url": "https://www.defensa.com/rss",
+      "nombre": "Revista Defensa",
+      "tipo": "diaria",
+      "estado": "pendiente",
+      "creada": "2026-12-18T21:42:24.891Z"
     }
   ]
 }

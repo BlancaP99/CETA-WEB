@@ -6,7 +6,11 @@ const UA = 'Mozilla/5.0 (compatible; CETA-noticias/1.0; +https://ceta.aero)';
 export async function get(url) {
   const r = await fetch(url, { headers: { 'User-Agent': UA, 'Accept-Language': 'en' }, redirect: 'follow' });
   if (!r.ok) throw new Error(`${url} → HTTP ${r.status}`);
-  return r.text();
+  // Algunas webs (p. ej. defensa.com) no usan UTF-8: se respeta la codificación que declaran.
+  const buf = Buffer.from(await r.arrayBuffer());
+  let cs = ((r.headers.get('content-type') || '').match(/charset=["']?([\w-]+)/i) || [])[1];
+  if (!cs) { const ini = buf.subarray(0, 4096).toString('latin1'); cs = (ini.match(/<meta[^>]+charset=["']?([\w-]+)/i) || ini.match(/<\?xml[^>]+encoding=["']([\w-]+)/i) || [])[1]; }
+  try { return new TextDecoder(cs || 'utf-8').decode(buf); } catch { return new TextDecoder('utf-8').decode(buf); }
 }
 
 const decode = s => String(s || '')
@@ -15,7 +19,12 @@ const decode = s => String(s || '')
   .replace(/&#x([0-9a-f]+);/gi, (_, n) => String.fromCodePoint(parseInt(n, 16)))
   .replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#039;|&apos;/g, "'")
   .replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&nbsp;/g, ' ')
+  .replace(/&([a-z]+);/gi, (m, n) => ENT[n] ?? (/^([aeiouyn])(acute|grave|uml|circ|tilde)$/i.test(n) ? acento(n) : m))
   .replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+
+const ENT = { iexcl: '¡', iquest: '¿', ordm: 'º', ordf: 'ª', laquo: '«', raquo: '»', lsquo: '‘', rsquo: '’', ldquo: '“', rdquo: '”', ndash: '–', mdash: '—', hellip: '…', euro: '€', deg: '°', middot: '·', bull: '•', ccedil: 'ç', Ccedil: 'Ç', szlig: 'ß' };
+const MARCA = { acute: '\u0301', grave: '\u0300', uml: '\u0308', circ: '\u0302', tilde: '\u0303' };
+function acento(n) { const m = n.match(/^(\w)(\w+)$/); return (m[1] + MARCA[m[2]]).normalize('NFC'); }
 
 const MESES = { january: 1, february: 2, march: 3, april: 4, may: 5, june: 6, july: 7, august: 8, september: 9, october: 10, november: 11, december: 12 };
 const iso = (y, m, d) => `${y}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
@@ -111,11 +120,19 @@ export function imagenDe(html, base) {
 }
 
 export async function textoArticuloDesde(html, base = '') {
-  const pick = re => { const m = html.match(re); return m ? m[1] : ''; };
-  let main = pick(/<article[^>]*>([\s\S]*?)<\/article>/) || pick(/<main[^>]*>([\s\S]*?)<\/main>/) || pick(/<body[^>]*>([\s\S]*?)<\/body>/) || html;
-  main = main.replace(/<(script|style|nav|header|footer|form|svg|noscript)[\s\S]*?<\/\1>/gi, ' ');
-  const parrafos = [...main.matchAll(/<(p|h2|h3|li)[^>]*>([\s\S]*?)<\/\1>/gi)].map(m => decode(m[2])).filter(t => t.length > 30);
-  const texto = (parrafos.length ? parrafos.join('\n\n') : decode(main));
+  const limpiar = h => h.replace(/<(script|style|nav|header|footer|form|svg|noscript|aside)\b[\s\S]*?<\/\1>/gi, ' ');
+  const parrafos = h => [...limpiar(h).matchAll(/<(p|h2|h3|li)\b[^>]*>([\s\S]*?)<\/\1>/gi)].map(m => decode(m[2])).filter(t => t.length > 30);
+  // El cuerpo de la noticia: primero el bloque marcado como tal (entry-content, article-body…);
+  // si no, el <article> con más texto (algunas webs usan <article> también para las noticias relacionadas),
+  // luego <main> y, en último caso, toda la página.
+  const candidatos = [];
+  const ci = html.search(/<div[^>]+class=["'][^"']*\b(entry-content|article-body|article__body|articleBody|post-content|story-body|field--name-body|cuerpo-noticia|texto-noticia)\b/i);
+  if (ci >= 0) { const resto = html.slice(ci); const fin = resto.slice(1).search(/<(article|footer|aside)\b|class=["'][^"']*\b(related|relacionad)/i); candidatos.push(resto.slice(0, fin > 0 ? fin + 1 : 60000)); }
+  candidatos.push(...[...html.matchAll(/<article\b[^>]*>([\s\S]*?)<\/article>/gi)].map(m => m[1]).sort((a, b) => parrafos(b).join('').length - parrafos(a).join('').length).slice(0, 1));
+  candidatos.push((html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/i) || [])[1] || '', (html.match(/<body\b[^>]*>([\s\S]*?)<\/body>/i) || [])[1] || html);
+  let lista = [];
+  for (const c of candidatos) { if (!c) continue; lista = parrafos(c); if (lista.join(' ').length >= 600) break; }
+  const texto = lista.length ? lista.join('\n\n') : decode(limpiar(html));
   return { texto, imagen: imagenDe(html, base) };
 }
 
@@ -131,6 +148,21 @@ const meta = (html, ...names) => {
   return '';
 };
 const fechaISO = s => { const d = new Date(s); return s && !isNaN(d) ? d.toISOString().slice(0, 10) : ''; };
+
+/* Fecha escrita dentro del texto de un enlace: "10.15.2026", "16 April 2026", "October 15, 2026", "18 dic 2026". */
+const MES3 = { jan: 1, feb: 2, mar: 3, apr: 4, may: 5, jun: 6, jul: 7, aug: 8, sep: 9, oct: 10, nov: 11, dec: 12, ene: 1, abr: 4, ago: 8, dic: 12 };
+const RE_FECHA = [
+  /\b(\d{1,2})\.(\d{1,2})\.(20\d\d)\b/,                                   // 10.15.2026 (EE. UU.)
+  /\b(\d{1,2})(?:\s+de)?\s+([a-záéíóú]{3,10})\.?(?:\s+de)?,?\s+(20\d\d)\b/i,  // 16 April 2026 · 18 de diciembre de 2026
+  /\b([a-z]{3,9})\.?\s+(\d{1,2}),?\s+(20\d\d)\b/i                           // October 15, 2026
+];
+function fechaEnTexto(s) {
+  let m = s.match(RE_FECHA[0]); if (m && +m[1] <= 12) return { f: iso(m[3], +m[1], +m[2]), txt: m[0] };
+  m = s.match(RE_FECHA[1]); if (m && MES3[norm3(m[2])]) return { f: iso(m[3], MES3[norm3(m[2])], +m[1]), txt: m[0] };
+  m = s.match(RE_FECHA[2]); if (m && MES3[norm3(m[1])]) return { f: iso(m[3], MES3[norm3(m[1])], +m[2]), txt: m[0] };
+  return null;
+}
+function norm3(w) { return w.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().slice(0, 3); }
 
 /* Un artículo concreto: titular, fecha, imagen y texto. */
 export async function infoArticulo(url) {
@@ -167,11 +199,20 @@ export async function listarRevista(url, fuente) {
   for (const m of html.matchAll(/<a\s[^>]*href=["']([^"'#]+)["'][^>]*>([\s\S]*?)<\/a>/gi)) {
     let u; try { u = new URL(decode(m[1]), url); } catch { continue; }
     if (u.host !== base.host || u.pathname === base.pathname || u.pathname.length < 12) continue;
-    const t = decode(m[2]);
+    const inner = m[2];
+    // Titular: el encabezado o el elemento "title" de la tarjeta; si no hay, todo el texto del enlace.
+    const cab = inner.match(/<(h[1-4])\b[^>]*>([\s\S]*?)<\/\1>/i) || inner.match(/<\w+[^>]+class=["'][^"']*(?:title|heading|headline)[^"']*["'][^>]*>([\s\S]*?)<\/\w+>/i);
+    const todo = decode(inner);
+    const fe = fechaEnTexto(todo);
+    let t = cab ? decode(cab[cab.length - 1]) : todo;
+    if (!cab && fe && t.startsWith(fe.txt)) t = t.slice(fe.txt.length).replace(/^[\s•·|–-]+/, '');
     const pareceArticulo = (u.pathname.match(/-/g) || []).length >= 3 || /\/20\d\d\//.test(u.pathname);
     if (!pareceArticulo || t.length < 25 || t.length > 220) continue;
     const href = u.origin + u.pathname;
-    if (!vistos.has(href)) vistos.set(href, { fuente, url: href, titulo: t, fecha: (u.pathname.match(/\/(20\d\d)\/(\d\d)\/(\d\d)\//) || []).slice(1).join('-'), imagen: '' });
+    const fecha = (u.pathname.match(/\/(20\d\d)\/(\d\d)\/(\d\d)\//) || []).slice(1).join('-') || fe?.f
+      || fechaISO((inner.match(/<time[^>]+datetime=["']([^"']+)["']/i) || [])[1]) || '';
+    const img = (inner.match(/<img\b[^>]*\bsrc=["']([^"']+)["']/i) || [])[1];
+    if (!vistos.has(href)) vistos.set(href, { fuente, url: href, titulo: t, fecha, imagen: img && !/^data:/.test(img) ? new URL(decode(img), url).href : '' });
   }
   return [...vistos.values()].slice(0, 40);
 }

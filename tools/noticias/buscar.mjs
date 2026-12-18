@@ -4,7 +4,8 @@
 // Fuentes:
 //  - las fijas de fuentes.mjs (AeroVironment, TEKEVER, Red Cat), cada día;
 //  - las añadidas desde el panel (datos.fuentes): "puntual" = un artículo concreto, se redacta una vez;
-//    "semanal" = una revista o web, se revisa cada 7 días y se eligen sus artículos interesantes.
+//    "semanal" = una revista o web, se revisa cada 7 días y se eligen sus artículos interesantes;
+//    "diaria" = igual, pero se revisa cada día (revistas que publican mucho y webs de fabricantes).
 // Además traduce al inglés las noticias que aún no tienen versión inglesa (o cuyo texto ha cambiado).
 //
 // Uso:  node buscar.mjs                         búsqueda diaria completa
@@ -31,6 +32,10 @@ const PRIMERA_VEZ_POR_FUENTE = 2; // la primera vez, solo las 2 últimas de cada
 const POR_REVISTA = 3;            // como mucho 3 artículos por revista y semana
 const MAX_TRADUCCIONES = 12;
 const SEMANA = 6.5 * 24 * 3600 * 1000;
+const DIA = 20 * 3600 * 1000;     // margen para que la búsqueda diaria de las 06:00 siempre la revise
+const POR_DIARIA = 2;             // como mucho 2 artículos por fuente diaria y día
+const MAX_REVISTAS = 6;           // y como mucho 6 en total entre todas las revistas y webs en cada ejecución (coste de la IA)
+let deRevistas = 0;
 
 const datos = fs.existsSync(DATA) ? JSON.parse(fs.readFileSync(DATA, 'utf8')) : { vistas: [], items: [] };
 const cambios = { nuevos: [], vistas: [], items: {}, fuentes: {} };
@@ -155,13 +160,17 @@ for (const f of datos.fuentes || []) {
       const item = await crearBorrador({ fuente: nombre, url: f.url, titulo: a.titulo, fecha: a.fecha, imagen: a.imagen }, a.texto, a.imagen);
       cambios.fuentes[f.id] = { estado: 'hecha', itemId: item.id, revisada: new Date().toISOString(), error: '' };
     } else {
-      const toca = !f.revisada || Date.now() - new Date(f.revisada) > SEMANA;
+      const diaria = f.tipo === 'diaria';
+      const toca = !f.revisada || Date.now() - new Date(f.revisada) > (diaria ? DIA : SEMANA);
       if (!toca || (SOLO_FUENTES && f.revisada)) continue;
       console.log(`Revista: ${nombre}`);
       const lista = await listarRevista(f.url, nombre);
       if (!lista.length) throw new Error('no se han encontrado artículos en esa página. Prueba con la página de noticias de la revista o con su RSS');
       const nuevas = lista.filter(n => !vistas.has(n.url));
-      const elegidas = await elegirInteresantes(nuevas, f.revisada ? POR_REVISTA : 2);
+      const cupo = Math.min(!f.revisada ? (diaria ? 1 : 2) : diaria ? POR_DIARIA : POR_REVISTA, MAX_REVISTAS - deRevistas);
+      if (cupo <= 0) { console.log('  (hoy ya se ha llegado al máximo de borradores de revistas: se revisa mañana)'); continue; }
+      const elegidas = await elegirInteresantes(nuevas, cupo);
+      deRevistas += elegidas.length;
       nuevas.forEach(n => ver(n.url));
       let hechas = 0;
       for (const n of elegidas) { try { await crearBorrador(n); hechas++; } catch (e) { console.error(`  ✗ ${n.url}: ${e.message}`); } }
