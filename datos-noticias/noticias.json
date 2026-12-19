@@ -567,7 +567,12 @@
       },
       "creada": "2026-12-15T14:39:30.680Z",
       "publicada": "2026-12-19T08:16:36.337Z",
-      "slug": "aerovironment-presenta-titan-4-y-amplia-su-familia-de-sistemas"
+      "slug": "aerovironment-presenta-titan-4-y-amplia-su-familia-de-sistemas",
+      "linkedin": {
+        "estado": "pendiente",
+        "texto": "AeroVironment presenta Titan 4 y amplía su familia de sistemas antidrón por radiofrecuencia\n\nAV ha lanzado Titan 4, nueva generación de su sistema C-UAS basado en radiofrecuencia para detectar y neutralizar drones de los Grupos 1 y 2, y ha ampliado la familia Titan con varias soluciones complementarias.",
+        "pedida": "2026-12-19T08:21:27.454Z"
+      }
     },
     {
       "id": "2026-12-18-warden-autonomousperception-isr-detection-classification-arkeus",
