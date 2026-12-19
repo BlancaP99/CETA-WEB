@@ -780,7 +780,7 @@
     },
     {
       "id": "2026-12-18-la-comision-europea-selecciona-al-consorcio-hydis-dp-liderado-por-mbda",
-      "estado": "borrador",
+      "estado": "publicada",
       "fuente": "Revista Ejércitos",
       "url": "https://www.ejercitos.org/la-comision-europea-selecciona-al-consorcio-hydis%c2%b2dp/",
       "fechaOriginal": "2026-12-18",
@@ -807,7 +807,9 @@
         ],
         "de": "2488019d6ed4"
       },
-      "creada": "2026-12-19T08:12:32.971Z"
+      "creada": "2026-12-19T08:12:32.971Z",
+      "publicada": "2026-12-19T08:19:30.018Z",
+      "slug": "la-comision-europea-elige-a-hydis-dp-liderado-por-mbda-para-el"
     },
     {
       "id": "2026-12-18-el-pod-israeli-litening-5-permite-al-eurofighter-controlar-drones-un-s",
