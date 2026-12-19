@@ -864,7 +864,7 @@ function drawNoticias() {
     const t = ev.target;
     if (t.dataset.tab) { newsTab = t.dataset.tab; guardarVista(); drawNoticias(); return; }
     if (t.id === 'nw-reload') { renderNoticias(); return; }
-    if (t.id === 'fu-add' || t.dataset.fudel || t.dataset.fure) return fuentesClick(t);
+    if (t.id === 'fu-add' || t.dataset.fudel || t.dataset.fure || t.dataset.fupeg !== undefined || t.dataset.fupegok) return fuentesClick(t);
     const act = t.dataset.act; if (!act) return;
     const card = t.closest('[data-id]'), id = card.dataset.id;
     if (act === 'programar' || act === 'li-programar') {
@@ -977,6 +977,7 @@ function fuentesHTML() {
     <div class="card">
       <h3>Añadir una fuente</h3>
       <div class="field"><label>Dirección web (URL)</label><input id="fu-url" placeholder="https://… (un artículo, la página de noticias de una revista o su RSS)"></div>
+      <div class="field"><label>Texto de la noticia (opcional)</label><textarea id="fu-texto" rows="3" placeholder="Solo para artículos de webs que no dejan leerlos: copia aquí el texto de la noticia"></textarea></div>
       <div class="row"><div><label>Nombre (opcional)</label><input id="fu-nombre" placeholder="Ej. Infodefensa"></div>
         <div><label>Tipo</label><div class="seg fu-tipo"><button class="on" data-futipo="puntual">Artículo concreto (una vez)</button><button data-futipo="diaria">Revista o web (cada día)</button><button data-futipo="semanal">Cada semana</button></div></div></div>
       <p class="hint"><b>Artículo concreto:</b> se lee una sola vez y se prepara el borrador en unos minutos. <b>Revista o web:</b> se miran sus artículos nuevos y se preparan borradores solo de los que interesan a CETA (como mucho 2 al día, o 3 a la semana).</p>
@@ -987,10 +988,12 @@ function fuentesHTML() {
         ${FIJAS.map(([n, u]) => `<tr><td><b>${n}</b><br><a class="hint" href="${u}" target="_blank" rel="noopener">${u}</a></td><td>Cada día</td><td class="hint">Fija</td><td></td></tr>`).join('')}
         ${fu.map(f => `<tr><td><b>${esc(f.nombre || f.url.replace(/^https?:\/\/(www\.)?/, '').split('/')[0])}</b><br><a class="hint" href="${esc(f.url)}" target="_blank" rel="noopener">${esc(f.url.length > 70 ? f.url.slice(0, 70) + '…' : f.url)}</a></td>
           <td>${f.tipo === 'puntual' ? 'Artículo' : f.tipo === 'diaria' ? 'Cada día' : 'Cada semana'}</td><td class="hint">${estado(f)}</td>
-          <td class="actions" style="justify-content:flex-end">${f.estado === 'error' ? `<button class="btn small" data-fure="${f.id}">Reintentar</button>` : ''}<button class="btn ghost small" data-fudel="${f.id}" title="Quitar">✕</button></td></tr>`).join('')}
+          <td class="actions" style="justify-content:flex-end">${f.estado === 'error' && f.tipo === 'puntual' ? `<button class="btn small" data-fupeg="${f.id}">Pegar texto</button>` : ''}${f.estado === 'error' ? `<button class="btn small" data-fure="${f.id}">Reintentar</button>` : ''}<button class="btn ghost small" data-fudel="${f.id}" title="Quitar">✕</button></td></tr>
+          ${fuPegar === f.id ? `<tr><td colspan="4"><div class="field"><label>Abre el enlace, copia el texto de la noticia y pégalo aquí</label><textarea id="fu-peg-txt" rows="6"></textarea></div>
+            <div class="actions"><button class="btn primary small" data-fupegok="${f.id}">Preparar el borrador</button><button class="btn ghost small" data-fupeg="">Cancelar</button></div></td></tr>` : ''}`).join('')}
       </tbody></table></div>`;
 }
-let fuTipo = 'puntual';
+let fuTipo = 'puntual', fuPegar = '';
 document.addEventListener('click', ev => {
   const b = ev.target.closest('[data-futipo]'); if (!b) return;
   fuTipo = b.dataset.futipo; document.querySelectorAll('[data-futipo]').forEach(x => x.classList.toggle('on', x === b));
@@ -998,18 +1001,26 @@ document.addEventListener('click', ev => {
 async function fuentesClick(t) {
   try {
     if (t.id === 'fu-add') {
-      const url = $('#fu-url').value.trim(), nombre = $('#fu-nombre').value.trim();
+      const url = $('#fu-url').value.trim(), nombre = $('#fu-nombre').value.trim(), texto = fuTipo === 'puntual' ? $('#fu-texto').value.trim() : '';
       if (!/^https?:\/\/\S+\.\S+/.test(url)) return toast('Escribe una dirección web completa (https://…)');
       t.disabled = true;
       await changeNewsData(d => {
         d.fuentes ||= [];
         if (d.fuentes.some(f => f.url === url)) throw new Error('Esa fuente ya está añadida');
-        d.fuentes.push({ id: uid(), url, nombre, tipo: fuTipo, estado: 'pendiente', creada: new Date().toISOString() });
+        d.fuentes.push({ id: uid(), url, nombre, tipo: fuTipo, estado: 'pendiente', creada: new Date().toISOString(), ...(texto ? { texto } : {}) });
       }, `Nueva fuente de noticias: ${nombre || url}`.slice(0, 90));
       toast(fuTipo === 'puntual' ? 'Añadido: el borrador aparecerá en Pendientes en unos minutos' : `Añadida: se revisa ahora y después cada ${fuTipo === 'diaria' ? 'día' : 'semana'}`);
     }
     if (t.dataset.fudel && confirm('¿Quitar esta fuente? Las noticias ya creadas no se borran.'))
       await changeNewsData(d => { d.fuentes = (d.fuentes || []).filter(f => f.id !== t.dataset.fudel); }, 'Quitar fuente de noticias');
+    if (t.dataset.fupeg !== undefined) { fuPegar = t.dataset.fupeg; drawNoticias(); if (fuPegar) $('#fu-peg-txt').focus(); return; }
+    if (t.dataset.fupegok) {
+      const texto = $('#fu-peg-txt').value.trim();
+      if (texto.length < 200) return toast('Pega el texto completo de la noticia');
+      t.disabled = true;
+      await changeNewsData(d => { const f = (d.fuentes || []).find(x => x.id === t.dataset.fupegok); if (f) Object.assign(f, { texto, estado: 'pendiente', error: '', revisada: '' }); }, 'Texto pegado para una fuente de noticias');
+      fuPegar = ''; toast('Recibido: el borrador aparecerá en Pendientes en unos minutos');
+    }
     if (t.dataset.fure)
       await changeNewsData(d => { const f = (d.fuentes || []).find(x => x.id === t.dataset.fure); if (f) { f.estado = 'pendiente'; f.error = ''; f.revisada = ''; } }, 'Reintentar fuente de noticias');
     drawNoticias();

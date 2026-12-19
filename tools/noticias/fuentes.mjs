@@ -3,9 +3,22 @@
 
 const UA = 'Mozilla/5.0 (compatible; CETA-noticias/1.0; +https://ceta.aero)';
 
+function errorClaro(e) {
+  const c = e.cause?.code || e.code || '';
+  if (e.name === 'TimeoutError' || /TIMEOUT/.test(c)) return new Error('la web tarda demasiado en responder; se puede reintentar más tarde');
+  if (/ENOTFOUND|EAI_AGAIN/.test(c)) return new Error('no existe esa dirección (revisa el enlace)');
+  if (/CERT|TLS|SSL/.test(c)) return new Error('la web tiene un problema con su certificado de seguridad');
+  return new Error('la web no deja que se lea automáticamente (corta la conexión). Pega el texto de la noticia a mano');
+}
 export async function get(url) {
-  const r = await fetch(url, { headers: { 'User-Agent': UA, 'Accept-Language': 'en' }, redirect: 'follow' });
-  if (!r.ok) throw new Error(`${url} → HTTP ${r.status}`);
+  let r;
+  try { r = await fetch(url, { headers: { 'User-Agent': UA, 'Accept-Language': 'en,es;q=0.8' }, redirect: 'follow', signal: AbortSignal.timeout(30000) }); }
+  catch (e) { throw errorClaro(e); }
+  if (!r.ok) {
+    if (r.status === 404 || r.status === 410) throw new Error('esa página no existe (error 404): revisa el enlace');
+    if ([401, 402, 403, 429].includes(r.status)) throw new Error(`la web no deja leer la página (error ${r.status}). Pega el texto de la noticia a mano`);
+    throw new Error(`la web ha respondido con un error (${r.status}); se puede reintentar más tarde`);
+  }
   // Algunas webs (p. ej. defensa.com) no usan UTF-8: se respeta la codificación que declaran.
   const buf = Buffer.from(await r.arrayBuffer());
   let cs = ((r.headers.get('content-type') || '').match(/charset=["']?([\w-]+)/i) || [])[1];
@@ -132,6 +145,21 @@ export async function textoArticuloDesde(html, base = '') {
   candidatos.push((html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/i) || [])[1] || '', (html.match(/<body\b[^>]*>([\s\S]*?)<\/body>/i) || [])[1] || html);
   let lista = [];
   for (const c of candidatos) { if (!c) continue; lista = parrafos(c); if (lista.join(' ').length >= 600) break; }
+  // Páginas de producto o webs hechas con bloques <div> en lugar de párrafos: se toman los bloques de texto con frases.
+  if (lista.join(' ').length < 600) {
+    const cuerpo = limpiar((html.match(/<body\b[^>]*>([\s\S]*)<\/body>/i) || [])[1] || html);
+    const bloques = [...new Set(cuerpo.split(/<\/?(?:div|section|p|li|h[1-6]|br|td|span|figcaption)\b[^>]*>/i).map(decode).filter(t => t.length >= 60 && /[.!?]/.test(t)))];
+    if (bloques.join(' ').length > lista.join(' ').length) lista = bloques;
+  }
+  // Webs que pintan el texto con JavaScript: el texto viene dentro de datos JSON en la página.
+  if (lista.join(' ').length < 600) {
+    const letras = t => (t.match(/[a-záéíóúüñç ]/gi) || []).length / t.length;
+    const cadenas = [...html.matchAll(/"((?:[^"\\]|\\.){80,5000})"/g)]
+      .map(m => { try { return decode(JSON.parse('"' + m[1] + '"')); } catch { return ''; } })
+      .filter(t => t.length >= 80 && /[.!?]/.test(t) && letras(t) > 0.8 && !/[{};=]/.test(t) && (t.match(/ /g) || []).length >= 10 && !/https?:\/\/\S+$/.test(t));
+    const unicas = [...new Set(cadenas)];
+    if (unicas.join(' ').length > lista.join(' ').length) lista = unicas;
+  }
   const texto = lista.length ? lista.join('\n\n') : decode(limpiar(html));
   return { texto, imagen: imagenDe(html, base) };
 }

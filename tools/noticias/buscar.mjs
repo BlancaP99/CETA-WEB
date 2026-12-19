@@ -155,10 +155,15 @@ for (const f of datos.fuentes || []) {
     if (f.tipo === 'puntual') {
       if (f.estado !== 'pendiente') continue;
       console.log(`Artículo: ${f.url}`);
-      const a = await infoArticulo(f.url);
-      if (!a.texto || a.texto.length < 200) throw new Error('no se ha podido leer el texto del artículo (puede que la web lo bloquee o que sea de pago)');
-      const item = await crearBorrador({ fuente: nombre, url: f.url, titulo: a.titulo, fecha: a.fecha, imagen: a.imagen }, a.texto, a.imagen);
-      cambios.fuentes[f.id] = { estado: 'hecha', itemId: item.id, revisada: new Date().toISOString(), error: '' };
+      // Si la web no deja leerla, se usa el texto que se haya pegado a mano en el panel.
+      let a;
+      try { a = await infoArticulo(f.url); } catch (e) { if (!f.texto) throw e; a = { titulo: '', fecha: '', imagen: '', texto: '' }; }
+      const texto = f.texto && f.texto.length > (a.texto || '').length ? f.texto : a.texto;
+      if (!texto || texto.length < 200) throw new Error('no se ha podido leer el texto del artículo (puede que la web lo bloquee o que sea de pago). Pega el texto de la noticia a mano');
+      const titulo = a.titulo || ((f.texto || "").split('\n').find(l => l.trim().length > 20) || host(f.url)).trim().slice(0, 150);
+      const item = await crearBorrador({ fuente: nombre, url: f.url, titulo, fecha: a.fecha, imagen: a.imagen }, texto, a.imagen);
+      // El texto pegado ya no hace falta: se borra para no guardar copias de artículos ajenos.
+      cambios.fuentes[f.id] = { estado: 'hecha', itemId: item.id, revisada: new Date().toISOString(), error: '', texto: '' };
     } else {
       const diaria = f.tipo === 'diaria';
       const toca = !f.revisada || Date.now() - new Date(f.revisada) > (diaria ? DIA : SEMANA);
