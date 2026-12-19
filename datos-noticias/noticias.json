@@ -976,10 +976,10 @@
       "url": "https://defensehere.com/en/av-locust-laser-systems-production-front-lines/",
       "nombre": "",
       "tipo": "puntual",
-      "estado": "pendiente",
+      "estado": "error",
       "creada": "2026-12-19T08:20:32.348Z",
-      "error": "",
-      "revisada": ""
+      "error": "fetch failed",
+      "revisada": "2026-12-19T08:22:13.974Z"
     }
   ]
 }
