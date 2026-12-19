@@ -238,7 +238,37 @@
     "https://www.defensenews.com/video/2026/12/18/president-is-dead-wrong-for-supporting-putin-in-ukraine-negotiations-senator/",
     "https://www.defensenews.com/video/2026/12/17/senator-says-army-chiefs-nomination-held-due-to-lack-of-confidence-in-hegseth/",
     "https://www.defensenews.com/video/2026/12/17/congress-passes-sweeping-veterans-benefits-bill/",
-    "https://www.defensenews.com/video/2026/12/17/hegseth-announces-expansion-of-drone-dominance-program-to-8-categories/"
+    "https://www.defensenews.com/video/2026/12/17/hegseth-announces-expansion-of-drone-dominance-program-to-8-categories/",
+    "https://www.ejercitos.org/la-comision-europea-selecciona-al-consorcio-hydis%c2%b2dp/",
+    "https://www.ejercitos.org/alemania-adjudica-a-elbit-systems-contratos-por-4-490-millones-de-euros/",
+    "https://www.ejercitos.org/guerra-de-ucrania-dia-1758-cooperacion-industrial-en-materia-de-defensa-entre-ucrania-y-la-ue/",
+    "https://www.ejercitos.org/gmv-avanza-en-el-desarrollo-de-dos-sistemas-clave-para-el-futuro-avion-de-entrenamiento-saeta-ii/",
+    "https://www.ejercitos.org/guerra-de-ucrania-dia-1757-steve-witkoff-y-jared-kushner-se-desplazan-a-bielorrusia/",
+    "https://www.ejercitos.org/el-pentagono-mejora-el-contrato-con-hermeus-para-desarrollar-aeronaves-de-alta-velocidad/",
+    "https://www.ejercitos.org/reino-unido-destina-otros-600-millones-de-libras-a-ampliar-las-instalaciones-de-fabricacion-de-reactores-nucleares-para-submarinos-de-rolls-royce/",
+    "https://www.ejercitos.org/guerra-de-ucrania-dia-1756-gran-intercambio-de-prisioneros/",
+    "https://www.ejercitos.org/la-escalada-herman-kahn/",
+    "https://www.ejercitos.org/eeuu-abre-la-puerta-a-la-venta-de-f-35-a-turquia-mientras-arabia-saudi-avanza-en-la-adquisicion/",
+    "http://www.defensa.com/opinion/riesgos-contratar-in-extremis-cuando-gobierno-funciones-futuro",
+    "http://www.defensa.com/espana/espana-lidera-hydef2-interceptor-europeo-contra-misiles-reune-41",
+    "http://www.defensa.com/otan-y-europa/ejercito-ee-uu-inicia-primera-mision-logistica-buque-autonomo",
+    "http://www.defensa.com/opinion/rusia-su-nuevo-orden-eurasia",
+    "http://www.defensa.com/espana/armada-aborda-golfo-aden-otro-petrolero-sancionado-flota-rusa-md",
+    "http://www.defensa.com/defensa-naval/naval-group-entrega-grecia-tercera-fragata-fdi-formion-dos-meses",
+    "http://www.defensa.com/colombia/zeus-asi-avanzado-uav-seleccionado-ejercito-colombia-para",
+    "http://www.defensa.com/otan-y-europa/pod-israeli-litening-5-permite-eurofighter-controlar-drones",
+    "http://www.defensa.com/espana/indra-firma-rheinmetall-acuerdo-marco-para-incorporar-mas-200-hx",
+    "http://www.defensa.com/espana/siete-helicopteros-chinook-famet-despliegan-zaragoza-para-asalto",
+    "http://www.defensa.com/chile/espanola-xrf-despliega-chile-plataforma-mando-para-bomberos",
+    "http://www.defensa.com/espana/buque-escuela-juan-sebastian-elcano-completa-pruebas-mar-antes",
+    "http://www.defensa.com/chile/sistemas-tecnologicos-hechos-chile-para-buques-guerra-sostendran",
+    "http://www.defensa.com/chile/armada-chile-gobierno-regional-magallanes-formalizan-entrega-lsg",
+    "http://www.defensa.com/argentina/ee-uu-argentina-firman-acuerdo-defensa-espacio",
+    "http://www.defensa.com/brasil/nuevo-ministro-defensa-designado-brasil",
+    "http://www.defensa.com/chile/fuerza-aerea-chile-beneficia-nuevo-contrato-para-motores-f100-pw",
+    "http://www.defensa.com/chile/fuerza-aerea-chile-capacita-oficiales-cen-estados-unidos",
+    "http://www.defensa.com/paraguay/taiwan-dona-15-entrenadores-avanzados-capacidad-ataque-at-3",
+    "http://www.defensa.com/brasil/taurus-inaugura-centro-integrado-tecnologia-ingenieria-cite-tiro"
   ],
   "items": [
     {
@@ -747,6 +777,68 @@
         "de": "3ef354b1fd13"
       },
       "creada": "2026-12-18T21:46:09.173Z"
+    },
+    {
+      "id": "2026-12-18-la-comision-europea-selecciona-al-consorcio-hydis-dp-liderado-por-mbda",
+      "estado": "borrador",
+      "fuente": "Revista Ejércitos",
+      "url": "https://www.ejercitos.org/la-comision-europea-selecciona-al-consorcio-hydis%c2%b2dp/",
+      "fechaOriginal": "2026-12-18",
+      "tituloOriginal": "La Comisión Europea selecciona al consorcio HYDIS²dp, liderado por MBDA frente a la propuesta hispano-alemana HYDEF",
+      "imagen": "https://www.ejercitos.org/wp-content/uploads/2026/02/La-defensa-antimisil-en-la-Union-Europea.webp",
+      "titulo": "La Comisión Europea elige a HYDIS²dp, liderado por MBDA, para el interceptor hipersónico europeo frente a HYDEF",
+      "entradilla": "El consorcio liderado por MBDA recibirá 100 millones de euros del Fondo Europeo de Defensa para diseñar y demostrar el interceptor AQUILA, en detrimento de la propuesta HYDEF2 coordinada por la española SMS con Diehl Defence.",
+      "cuerpo": [
+        "La Comisión Europea ha seleccionado al consorcio HYDIS²dp, encabezado por MBDA, para acometer la siguiente fase del programa europeo de interceptación endoatmosférica de misiles balísticos e hipersónicos, conocido como EATMI 2. Según informó la propia compañía, el proyecto contará con una subvención de cien millones de euros procedente del Fondo Europeo de Defensa (EDF), destinada al diseño y la demostración del futuro interceptor AQUILA.",
+        "La decisión deja fuera la propuesta alternativa del consorcio HYDEF2, coordinado por Sistemas de Misiles de España (SMS) y en el que Diehl Defence asumía el grueso de las responsabilidades técnicas.",
+        "AQUILA será un misil de varias etapas pensado para hacer frente a vehículos de planeo y misiles de crucero hipersónicos, así como a misiles balísticos de hasta 3.500 kilómetros de alcance; esta cifra se refiere a las amenazas que pretende interceptar, no al alcance del propio interceptor. A diferencia de otros programas orientados a la interceptación exoatmosférica, el proyecto europeo se centra en neutralizar amenazas durante su vuelo dentro de la atmósfera, incluidas las capaces de maniobrar.",
+        "Según el calendario anunciado por MBDA, la primera demostración en vuelo del sistema está prevista para 2030, con una posible entrada en servicio en torno a 2035."
+      ],
+      "relevancia": 3,
+      "motivo": "Decisión relevante del Fondo Europeo de Defensa que afecta a la industria española (SMS), aunque trata de defensa antimisil y no de sistemas no tripulados, el núcleo de actividad de CETA.",
+      "en": {
+        "titulo": "European Commission selects MBDA-led HYDIS²dp over HYDEF for Europe's hypersonic interceptor",
+        "entradilla": "The MBDA-led consortium will receive €100 million from the European Defence Fund to design and demonstrate the AQUILA interceptor, at the expense of the HYDEF2 bid coordinated by Spain's SMS with Diehl Defence.",
+        "cuerpo": [
+          "The European Commission has selected the HYDIS²dp consortium, led by MBDA, to carry out the next phase of the European programme for endo-atmospheric interception of ballistic and hypersonic missiles, known as EATMI 2. According to the company, the project will receive a grant of one hundred million euros from the European Defence Fund (EDF), intended for the design and demonstration of the future AQUILA interceptor.",
+          "The decision leaves out the rival bid from the HYDEF2 consortium, coordinated by Sistemas de Misiles de España (SMS), in which Diehl Defence held most of the technical responsibilities.",
+          "AQUILA will be a multi-stage missile designed to counter hypersonic glide vehicles and cruise missiles, as well as ballistic missiles with ranges of up to 3,500 kilometres; this figure refers to the threats it is intended to intercept, not to the range of the interceptor itself. Unlike other programmes focused on exo-atmospheric interception, the European project aims to neutralise threats during their flight within the atmosphere, including those capable of manoeuvring.",
+          "Under the timetable announced by MBDA, the first flight demonstration of the system is planned for 2030, with possible entry into service around 2035."
+        ],
+        "de": "2488019d6ed4"
+      },
+      "creada": "2026-12-19T08:12:32.971Z"
+    },
+    {
+      "id": "2026-12-18-el-pod-israeli-litening-5-permite-al-eurofighter-controlar-drones-un-s",
+      "estado": "borrador",
+      "fuente": "Revista Defensa",
+      "url": "http://www.defensa.com/otan-y-europa/pod-israeli-litening-5-permite-eurofighter-controlar-drones",
+      "fechaOriginal": "2026-12-18",
+      "tituloOriginal": "El pod israelí Litening 5 permite al Eurofighter controlar drones, un sistema que España decidió desconectar",
+      "imagen": "https://www.defensa.com/adjuntos/fichero_48176_20261217.jpg",
+      "titulo": "Airbus demuestra el control de drones desde el Eurofighter con un pod Litening 5 modificado",
+      "entradilla": "Airbus ha probado en Alemania el empleo del pod de designación Litening 5, de Rafael, como medio para que el piloto de un caza dirija aviones de combate colaborativos no tripulados. En España, este sistema está afectado por el plan de desconexión de tecnología israelí.",
+      "cuerpo": [
+        "Según publica Revista Defensa, Airbus realizó una demostración ante representantes de las Fuerzas Armadas alemanas y del Ministerio de Defensa en la que un Learjet hizo las veces de Eurofighter como «caza de mando». Desde él, el piloto dirigió misiones conjuntas con cuatro aviones de combate colaborativos (CCA) no tripulados simulados, controlados mediante un Litening 5 modificado instalado en cabina. En una segunda prueba simulada, dos pilotos, uno en un simulador de cabina de Eurofighter y otro en una cabina virtual, controlaron con tabletas otros cuatro CCA virtuales en formación.",
+        "La ventaja de este planteamiento es que aprovecha el pod ya instalado en el caza, sin necesidad de modificar el avión, ya que la barquilla puede alojar una caja adicional con funciones de guerra electrónica, comunicaciones, SAR o ELINT. Tras ocho meses de trabajo, Airbus probó un simulador de Litening 5 con comunicaciones BNET y una aplicación de control propia. La siguiente fase prevé instalar un Litening 5 con BNET en un Learjet de la filial GFD y operar drones equipados con terminales BNET en misiones de ataque en profundidad, guerra electrónica o exploración electroóptica.",
+        "Airbus sitúa estas pruebas dentro de su trabajo en equipos de aeronaves tripuladas y no tripuladas. El U740 Valkyrie, desarrollado con Kratos, realizó su primer vuelo en Europa el 12 de octubre, y la compañía prevé disponer de un CCA listo para combate en 2029. En 2027 un Learjet volará como caza de mando junto al Valkyrie, ambos con el sistema de misión MARS, que Airbus presenta como garantía de soberanía alemana y europea. Alemania ya tiene contratado el Litening 5 para su flota de Eurofighter.",
+        "En España, el Litening 5 está en servicio en el Ejército del Aire y del Espacio, suministrado con Indra, y es el único pod de este tipo integrado en el Eurofighter Typhoon, pero está afectado por el plan de desconexión de tecnología israelí. En septiembre de 2025 el Ministerio de Defensa anuló el acuerdo marco de pods Litening, de 207,4 millones de euros, adjudicado a Rafael en 2024 para equipar los 45 Eurofighter de los programas Halcón I y II. Según informa ABC, el nuevo Ejecutivo, previsto para mediados de enero, contempla derogar el real decreto ley 10/2025 que estableció el embargo."
+      ],
+      "relevancia": 3,
+      "motivo": "Trata el control de sistemas no tripulados desde cazas y afecta a capacidades del Ejército del Aire y del Espacio, aunque no involucra a fabricantes representados por CETA y tiene un componente político sensible.",
+      "en": {
+        "titulo": "Airbus demonstrates drone control from the Eurofighter using a modified Litening 5 pod",
+        "entradilla": "Airbus has tested in Germany the use of Rafael's Litening 5 targeting pod as a means for a fighter pilot to direct uncrewed collaborative combat aircraft. In Spain, the system is affected by the plan to phase out Israeli technology.",
+        "cuerpo": [
+          "According to Revista Defensa, Airbus carried out a demonstration for representatives of the German Armed Forces and Ministry of Defence in which a Learjet stood in for a Eurofighter as a 'command fighter'. From it, the pilot directed joint missions with four simulated uncrewed collaborative combat aircraft (CCA), controlled via a modified Litening 5 installed in the cockpit. In a second simulated trial, two pilots, one in a Eurofighter cockpit simulator and the other in a virtual cockpit, used tablets to control a further four virtual CCA in formation.",
+          "The advantage of this approach is that it makes use of the pod already fitted to the fighter, with no need to modify the aircraft, as the pod can house an additional box with electronic warfare, communications, SAR or ELINT functions. After eight months of work, Airbus tested a Litening 5 simulator with BNET communications and its own control application. The next phase envisages installing a Litening 5 with BNET on a Learjet belonging to its subsidiary GFD and operating drones fitted with BNET terminals on deep strike, electronic warfare or electro-optical scanning missions.",
+          "Airbus places these trials within its work on crewed-uncrewed teaming. The U740 Valkyrie, developed with Kratos, made its first flight in Europe on 12 October, and the company expects to have a combat-ready CCA by 2029. In 2027 a Learjet will fly as a command fighter alongside the Valkyrie, both using the MARS mission system, which Airbus presents as a guarantee of German and European sovereignty. Germany has already contracted the Litening 5 for its Eurofighter fleet.",
+          "In Spain, the Litening 5 is in service with the Ejército del Aire y del Espacio, supplied with Indra, and is the only pod of its kind integrated on the Eurofighter Typhoon, but it is affected by the plan to phase out Israeli technology. In September 2025 the Ministry of Defence cancelled the €207.4 million framework agreement for Litening pods, awarded to Rafael in 2024 to equip the 45 Eurofighters of the Halcón I and II programmes. According to ABC, the new government, expected in mid-January, is considering repealing Royal Decree-Law 10/2025, which established the embargo."
+        ],
+        "de": "f6a1cd60d264"
+      },
+      "creada": "2026-12-19T08:13:00.428Z"
     }
   ],
   "fuentes": [
@@ -853,16 +945,22 @@
       "url": "https://www.ejercitos.org/",
       "nombre": "Revista Ejércitos",
       "tipo": "diaria",
-      "estado": "pendiente",
-      "creada": "2026-12-18T21:42:24.891Z"
+      "estado": "ok",
+      "creada": "2026-12-18T21:42:24.891Z",
+      "revisada": "2026-12-19T08:12:32.971Z",
+      "error": "",
+      "ultimas": "10 artículos nuevos, 1 interesantes"
     },
     {
       "id": "pn24fnho",
       "url": "https://www.defensa.com/rss",
       "nombre": "Revista Defensa",
       "tipo": "diaria",
-      "estado": "pendiente",
-      "creada": "2026-12-18T21:42:24.891Z"
+      "estado": "ok",
+      "creada": "2026-12-18T21:42:24.891Z",
+      "revisada": "2026-12-19T08:13:00.428Z",
+      "error": "",
+      "ultimas": "20 artículos nuevos, 1 interesantes"
     }
   ]
 }
