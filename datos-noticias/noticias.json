@@ -1024,7 +1024,7 @@
     },
     {
       "id": "2026-12-20-diehl-defence-propone-a-espana-convertir-el-sam-am-ap-en-la-base-de-un",
-      "estado": "borrador",
+      "estado": "publicada",
       "fuente": "Revista Defensa",
       "url": "http://www.defensa.com/espana/diehl-defence-propone-convertir-sam-am-ap-base-polo-hispano",
       "fechaOriginal": "2026-12-20",
@@ -1051,7 +1051,9 @@
         ],
         "de": "5d042330fe51"
       },
-      "creada": "2026-12-20T11:46:44.901Z"
+      "creada": "2026-12-20T11:46:44.901Z",
+      "publicada": "2026-12-21T18:39:27.485Z",
+      "slug": "diehl-defence-plantea-el-programa-sam-am-ap-como-base-de-una"
     },
     {
       "id": "2026-12-20-x-bat-el-avion-autonomo-de-combate-de-despegue-vertical-que-podra-arma",
