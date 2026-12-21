@@ -962,7 +962,7 @@
     },
     {
       "id": "2026-12-19-zelenza-apuesta-por-la-defensa-y-prepara-la-produccion-en-serie-de-su",
-      "estado": "borrador",
+      "estado": "publicada",
       "fuente": "Infodefensa",
       "url": "https://www.infodefensa.com/texto-diario/mostrar/6137719/zelenza-apuesta-defensa-prepara-produccion-serie-municion-merodeadora-permite-batir-objetivos-enorme-valor-40000-euros",
       "fechaOriginal": "2026-12-19",
@@ -989,7 +989,9 @@
         ],
         "de": "0e2ac54b9dae"
       },
-      "creada": "2026-12-20T11:46:00.358Z"
+      "creada": "2026-12-20T11:46:00.358Z",
+      "publicada": "2026-12-21T18:40:12.751Z",
+      "slug": "zelenza-prepara-la-produccion-en-serie-de-su-municion-merodeadora-y"
     },
     {
       "id": "2026-12-20-la-armada-encarga-a-la-catalana-iqua-robotics-actualizar-los-drones-su",
