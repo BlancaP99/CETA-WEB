@@ -480,6 +480,7 @@ function renderEmpresas() {
 function renderClientes() {
   $('#view').innerHTML = `
     <div class="sectionbar"><h2>Clientes</h2><div class="actions"><button class="btn" id="ex-open">📄 Sacar datos de facturas u ofertas antiguas</button><button class="btn primary" id="add-cl">+ Añadir cliente</button></div></div>
+    ${typeof clientesTabs === 'function' ? clientesTabs('fichas') : ''}
     <div id="ex-box"></div>
     <div class="grid2">${db.clientes.map(c => `
       <div class="card" data-cl="${c.id}">
@@ -674,12 +675,14 @@ function enterApp() {
   setSaveState('Guardado ✓');
   checkWrite();
   go(vistaGuardada());
+  if (typeof crmMirar === 'function') crmMirar();
   resetIdle();
 }
 
 async function lockApp(msg) {
   if (db && (saveTimer || writing)) await writeNow();
   await Vault.lock(); db = null; base = null;
+  if (typeof crmFin === 'function') crmFin();
   $('#view').innerHTML = ''; $('#print-area').innerHTML = '';
   clearTimeout(idleTimer);
   showLock(msg);

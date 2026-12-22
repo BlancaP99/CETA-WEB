@@ -4,6 +4,7 @@
 <head>
 <meta charset="UTF-8">
   <script src="i18n.js?v=e184e6fd"></script>
+  <script src="formularios.js?v=1"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Company | CETA</title>
 <script id="Cookiebot" src="https://consent.cookiebot.com/uc.js" data-cbid="32ae8fb9-0700-4415-92fd-a329c0ab975e" data-blockingmode="auto" type="text/javascript"></script>
@@ -278,6 +279,41 @@ body {
   margin:0 auto;
 }
 .t-photos.many {grid-template-columns:repeat(3,1fr)}
+/* Títulos de organización de diseño (DOA / MDOA) */
+.t-certs {
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:12px;
+  width:min(980px,100%);
+  margin:0 auto;
+}
+.t-certs-title {margin:22px 0 14px}
+.t-cert {
+  padding:20px 18px;
+  border:1px solid rgba(255,255,255,.14);
+  border-radius:10px;
+  background:rgba(0,0,0,.22);
+  text-align:center;
+}
+.t-cert .acr {
+  font-size:clamp(26px,3vw,38px);
+  font-weight:900;
+  letter-spacing:3px;
+  line-height:1;
+  color:#eaf3ff;
+}
+.t-cert .full {margin:10px 0 12px;font-size:16px;line-height:1.35;color:#fff}
+.t-cert .ref {margin:0 0 10px;font-size:14px;letter-spacing:.5px;color:#eaf3ff}
+.t-cert .note {margin:0;font-size:14px;line-height:1.55;color:rgba(255,255,255,.85)}
+/* 2026 */
+.t-future {padding:34px 22px 30px;gap:16px}
+.t-future .t-h {
+  font-size:clamp(22px,3.4vw,40px);
+  font-weight:900;
+  letter-spacing:2px;
+  line-height:1.15;
+}
+.t-future .t-p {width:min(720px,100%);margin:0 auto;font-size:17px;line-height:1.7}
 .t-photos img {
   width:100%;
   height:var(--tile-h);
@@ -506,6 +542,7 @@ body {
   .empresa-text p {font-size:16px}
   .gallery {grid-template-columns:1fr}
   .t-photos,.t-photos.many {grid-template-columns:repeat(2,1fr)}
+  .t-certs {grid-template-columns:1fr}
   .newsletter-form input {min-width:0;width:100%}
 }
 @media(prefers-reduced-motion:reduce) {
@@ -734,6 +771,39 @@ body {
             <img src="EMPRESA_IMG/39.png" alt="Company 39">
             <img src="EMPRESA_IMG/40.png" alt="Company 40">
             <img src="EMPRESA_IMG/42.png" alt="Company 42">
+          </div>
+
+          <h3 class="t-h t-certs-title"><span class="i18n-es" lang="es">Títulos de organización de diseño</span><span class="i18n-en" lang="en">Design organisation approvals</span></h3>
+          <div class="t-certs">
+            <div class="t-cert">
+              <div class="acr">DOA</div>
+              <p class="full" lang="en">Design Organisation Approval</p>
+              <p class="ref">EASA Part 21J · DOA 21J.635</p>
+              <p class="note"><span class="i18n-es" lang="es">Aprobación de organización de diseño civil, según la normativa de la Agencia de la Unión Europea para la Seguridad Aérea (EASA).</span><span class="i18n-en" lang="en">Civil design organisation approval, under the rules of the European Union Aviation Safety Agency (EASA).</span></p>
+            </div>
+            <div class="t-cert">
+              <div class="acr">MDOA</div>
+              <p class="full" lang="en">Military Design Organisation Approval</p>
+              <p class="ref">PERAM 21J · ES.PERAM21/1389/20</p>
+              <p class="note"><span class="i18n-es" lang="es">Aprobación de organización de diseño militar, según la Publicación Española de Requisitos de Aeronavegabilidad Militar (PERAM) y la Dirección General de Armamento y Material (DGAM).</span><span class="i18n-en" lang="en">Military design organisation approval, under the Spanish military airworthiness requirements (PERAM) and the Directorate General of Armament and Materiel (DGAM).</span></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="t-item">
+      <div class="t-inner">
+        <div class="t-year">
+          <div class="big">2026</div>
+        </div>
+        <div class="t-body t-future">
+          <h3 class="t-h"><span class="i18n-es" lang="es">El futuro es no tripulado</span><span class="i18n-en" lang="en">The future is unmanned</span></h3>
+          <p class="t-p"><span class="i18n-es" lang="es">Desde 1961 hemos visto cambiar las alas, los motores y los instrumentos. Lo que no cambia es el motivo por el que volamos: ver más lejos y que todos vuelvan a casa.</span><span class="i18n-en" lang="en">Since 1961 we have watched wings, engines and instruments change. What never changes is why we fly: to see further, and to bring everyone home.</span></p>
+          <p class="t-p"><span class="i18n-es" lang="es">Mañana la aeronave volará sola. La responsabilidad, nunca.</span><span class="i18n-en" lang="en">Tomorrow the aircraft will fly alone. Responsibility never will.</span></p>
+        </div>
+        <div class="t-media">
+          <div class="t-photos">
             <img src="EMPRESA_IMG/41.png" alt="Company 41">
             <img src="EMPRESA_IMG/43.png" alt="Company 43">
             <img src="EMPRESA_IMG/44.png" alt="Company 44">

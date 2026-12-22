@@ -82,6 +82,17 @@ const Vault = (() => {
       return row.datos;
     },
 
+    /* ---------- contactos de la web (formularios) ---------- */
+    async contactos() {
+      const r = await sb.from('contactos').select('*').order('creado', { ascending: false }).limit(1000);
+      if (r.error && /PGRST205|42P01/.test(r.error.code || '')) throw new Error('Falta un paso: crear la tabla de contactos en Supabase (archivo supabase/contactos.sql).');
+      return ok(r);
+    },
+    async cambiarContacto(id, cambios) {
+      if (!ok(await sb.from('contactos').update(cambios).eq('id', id).select('id')).length) throw new Error('Ese contacto ya no existe.');
+    },
+    async borrarContacto(id) { ok(await sb.from('contactos').delete().eq('id', id)); },
+
     exportCopy(obj) {
       const a = document.createElement('a');
       a.href = URL.createObjectURL(new Blob([JSON.stringify(obj, null, 1)], { type: 'application/json' }));

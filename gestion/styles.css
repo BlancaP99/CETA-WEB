@@ -264,3 +264,12 @@ label.btn.primary { color: #fff; }
 .prog-box label.check { display: flex; gap: 8px; align-items: center; margin: 10px 0; text-transform: none; letter-spacing: 0; font-size: 14px; }
 .prog-box input[type=datetime-local] { max-width: 260px; }
 #nueva-version { position: fixed; top: 74px; left: 50%; transform: translateX(-50%); z-index: 99; background: #0b1f4d; color: #fff; padding: 10px 16px; border-radius: 10px; display: flex; gap: 12px; align-items: center; box-shadow: 0 6px 24px rgba(0,0,0,.2); font-size: 14px; }
+
+/* ---------- Clientes: contactos de la web ---------- */
+.nav-n { display: inline-block; min-width: 18px; padding: 1px 5px; border-radius: 99px; background: var(--red); color: #fff; font-size: 11px; font-weight: 700; }
+.crm-f { flex-wrap: wrap; }
+.crm-row { cursor: pointer; }
+.crm-name { border: 0; background: none; padding: 0; font: inherit; font-weight: 700; color: var(--navy); cursor: pointer; text-align: left; }
+.crm-det > td { background: #fafbfd; }
+.crm-msg { white-space: pre-wrap; overflow-wrap: anywhere; background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 12px; line-height: 1.5; }
+a.btn { text-decoration: none; }
