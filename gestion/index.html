@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>CETA · Gestión</title>
-<link rel="stylesheet" href="styles.css?v=202612221200">
+<link rel="stylesheet" href="styles.css?v=202612241200">
 </head>
 <body class="locked">
 
@@ -18,30 +18,45 @@
   </div>
 </section>
 
-<header class="topbar">
-  <img src="../IMAGENES/LOGO_AZUL.png" alt="CETA" class="topbar-logo">
-  <nav>
-    <button data-view="ofertas" class="active">Ofertas</button>
-    <button data-view="pedidos">Pedidos</button>
-    <button data-view="facturas">Facturas</button>
-    <button data-view="tarifas">Tarifas</button>
-    <button data-view="proveedores">Proveedores</button>
-    <button data-view="clientes">Clientes</button>
-    <button data-view="noticias">Noticias</button>
-    <button data-view="ajustes">Ajustes</button>
+<aside class="side">
+  <img src="../IMAGENES/LOGO_BLANCO.png" alt="CETA" class="side-logo">
+  <nav aria-label="Menú">
+    <button data-view="inicio" data-t="Inicio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 4l9 7M5 10v10h14V10"/></svg>Inicio</button>
+    <h6>Ventas</h6>
+    <button data-view="clientes" data-t="Clientes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 21c0-4 3-6 7-6s7 2 7 6M16 4a4 4 0 0 1 0 7M18 15c3 .6 4 3 4 6"/></svg>Clientes<span class="nav-n"></span></button>
+    <button data-view="ofertas" data-t="Ofertas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h8l4 4v14H7zM10 12h6M10 16h6"/></svg>Ofertas</button>
+    <button data-view="facturas" data-t="Facturas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"/></svg>Facturas</button>
+    <h6>Compras</h6>
+    <button data-view="pedidos" data-t="Pedidos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7l9-4 9 4v10l-9 4-9-4zM3 7l9 4 9-4M12 11v10"/></svg>Pedidos</button>
+    <button data-view="proveedores" data-t="Proveedores"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h11v11H3zM14 10h4l3 3v4h-7M7 20a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM17 20a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"/></svg>Proveedores</button>
+    <button data-view="tarifas" data-t="Tarifas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12V3h9l9 9-9 9zM8 8h.01"/></svg>Tarifas</button>
+    <h6>Marketing</h6>
+    <button data-view="ferias" data-t="Ferias"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v15H4zM4 10h16M8 3v5M16 3v5"/></svg>Ferias</button>
+    <button data-view="emails" data-t="Email marketing"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3zM3 6l9 7 9-7"/></svg>Email marketing</button>
+    <button data-view="noticias" data-t="Noticias"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h13v16H6a2 2 0 0 1-2-2zM17 9h3v9a2 2 0 0 1-3 2M7 8h7M7 12h7M7 16h4"/></svg>Noticias</button>
+    <h6>Panel</h6>
+    <button data-view="ajustes" data-t="Ajustes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10M16 9a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM8 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"/></svg>Ajustes</button>
   </nav>
-  <span id="save-state" class="save-state"></span>
-  <button class="btn small" id="lock-btn">Cerrar sesión</button>
+  <button class="salir" id="lock-btn">Cerrar sesión</button>
+</aside>
+<div id="velo"></div>
+<header class="topbar">
+  <button id="menu-btn" aria-label="Menú" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <div class="bus"><input id="bus" type="search" placeholder="Buscar cliente, oferta, factura, feria…  (Ctrl+K)" aria-label="Buscar en todo el panel" autocomplete="off"><div id="bus-res" hidden></div></div>
+  <span id="save-state" class="save-state" role="status"></span>
 </header>
 <main id="view"></main>
 <div id="print-area"></div>
 <div id="toast"></div>
-<script src="lib/supabase.min.js?v=202612221200"></script>
-<script src="config.js?v=202612221200"></script>
-<script src="vault.js?v=202612221200"></script>
-<script src="app.js?v=202612221200"></script>
-<script src="ciclo.js?v=202612221200"></script>
-<script src="extraer.js?v=202612221200"></script>
-<script src="crm.js?v=202612221200"></script>
+<script src="lib/supabase.min.js?v=202612241200"></script>
+<script src="config.js?v=202612241200"></script>
+<script src="vault.js?v=202612241200"></script>
+<script src="app.js?v=202612241200"></script>
+<script src="ciclo.js?v=202612241200"></script>
+<script src="extraer.js?v=202612241200"></script>
+<script src="crm.js?v=202612241200"></script>
+<script src="ferias.js?v=202612241200"></script>
+<script src="emails.js?v=202612241200"></script>
+<script src="inicio.js?v=202612241200"></script>
 </body>
 </html>

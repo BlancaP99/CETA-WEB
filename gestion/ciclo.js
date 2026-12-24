@@ -38,6 +38,7 @@ function printDoc(html, title) {
 const CETA_TEXTO = 'Compañía Española de Técnica Aeronáutica (CETA, S.A.) se especializa en la comercialización y promoción de marcas, productos y servicios aeronáuticos de defensa y seguridad. Además, ofrecemos servicios de gestión del ciclo de vida de equipos aeronáuticos, conforme a nuestra Política de Calidad detallada en nuestra página web (www.ceta.aero). Como cliente o proveedor, te instamos a revisar minuciosamente estas condiciones antes de utilizar los servicios de CETA. Al optar por nuestros servicios, aceptas los términos y condiciones mencionados. Agradecemos tu atención y confianza en nuestra empresa.';
 function migrate(d) {
   d.proveedores ||= []; d.tarifas ||= []; d.ofertas ||= []; d.pedidos ||= [];
+  d.ferias ||= []; d.campanas ||= []; d.bajas ||= []; d.firmas ||= [];
   d.prefs = Object.assign({ cambio: 1.08, margen: 20, comercial: '' }, d.prefs);
   const c = d.emisores.find(e => e.id === 'ceta');
   if (c) { c.telefono ||= '(+34) 911 400 181'; c.fax ??= '(+34) 911 400 182'; c.email ||= 'ceta@ceta.aero'; c.textoOferta ??= CETA_TEXTO; }

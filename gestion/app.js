@@ -48,19 +48,21 @@ let base = null;
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 const pick = (b, o, t) => same(t, b) ? o : same(o, b) ? t : o;
 const isList = v => Array.isArray(v) && v.every(x => x && typeof x === 'object' && 'id' in x);
-function mergeList(b = [], o = [], t = []) {
+/* Ferias y emails los llevan varias personas a la vez: si dos tocan la misma, se juntan campo a campo y tarea a tarea. */
+const POR_DENTRO = ['ferias', 'campanas'];
+function mergeList(b = [], o = [], t = [], dentro = false) {
   const B = new Map(b.map(x => [x.id, x])), T = new Map(t.map(x => [x.id, x])), O = new Set(o.map(x => x.id));
   const out = [];
-  for (const x of o) { const bx = B.get(x.id), tx = T.get(x.id); if (tx) out.push(pick(bx, x, tx)); else if (!bx || !same(x, bx)) out.push(x); }
+  for (const x of o) { const bx = B.get(x.id), tx = T.get(x.id); if (tx) out.push(dentro && bx && !same(x, bx) && !same(tx, bx) ? merge3(bx, x, tx, true) : pick(bx, x, tx)); else if (!bx || !same(x, bx)) out.push(x); }
   for (const x of t) if (!O.has(x.id)) { const bx = B.get(x.id); if (!bx || !same(x, bx)) out.push(x); }
   return out;
 }
-function merge3(b, o, t) {
+function merge3(b, o, t, dentro = false) {
   const out = {};
   for (const k of new Set([...Object.keys(o), ...Object.keys(t)])) {
     const bv = b?.[k], ov = o[k], tv = t[k];
     let v;
-    if ((isList(ov) || ov === undefined) && (isList(tv) || tv === undefined)) v = mergeList(bv, ov, tv);
+    if ((isList(ov) || ov === undefined) && (isList(tv) || tv === undefined)) v = mergeList(bv, ov, tv, dentro || POR_DENTRO.includes(k));
     else if (k === 'drafts') v = merge3(bv || {}, ov || {}, tv || {});
     else if (ov === undefined) v = same(tv, bv) ? undefined : tv;
     else v = pick(bv, ov, tv);
@@ -232,12 +234,13 @@ function printInvoice(f) {
 }
 
 /* ---------------- vistas ---------------- */
-let view = 'ofertas';
+let view = 'inicio', curCliente = '';
 const PARENT = { editor: 'facturas', oferta: 'ofertas', pedido: 'pedidos', empresas: 'ajustes' };
 /* Al recargar la página se vuelve a la misma pantalla (y a la misma oferta, pedido o pestaña de noticias). */
 function guardarVista() {
   try {
-    sessionStorage.setItem('ceta-vista', JSON.stringify({ v: view, of: typeof curOferta !== 'undefined' ? curOferta : '', pd: typeof curPedido !== 'undefined' ? curPedido : '', nt: newsTab }));
+    sessionStorage.setItem('ceta-vista', JSON.stringify({ v: view, of: typeof curOferta !== 'undefined' ? curOferta : '', pd: typeof curPedido !== 'undefined' ? curPedido : '', nt: newsTab,
+      fe: curFeria, ft: feriaTab, cm: curCamp, et: emailTab }));
   } catch {}
 }
 function vistaGuardada() {
@@ -245,20 +248,27 @@ function vistaGuardada() {
   if (s.nt) newsTab = s.nt;
   if (s.v === 'oferta') { if ((db.ofertas || []).some(o => o.id === s.of)) curOferta = s.of; else return 'ofertas'; }
   if (s.v === 'pedido') { if ((db.pedidos || []).some(p => p.id === s.pd)) curPedido = s.pd; else return 'pedidos'; }
-  return s.v && (VIEWS[s.v] || PARENT[s.v]) ? s.v : 'ofertas';
+  if (s.et) emailTab = s.et;
+  if (s.v === 'feria') { if (feriaDe(s.fe)) { curFeria = s.fe; feriaTab = s.ft || 'resumen'; } else return 'ferias'; }
+  if (s.v === 'campana') { if (campana(s.cm)) curCamp = s.cm; else return 'emails'; }
+  return s.v && (VIEWS[s.v] || PARENT[s.v]) ? s.v : 'inicio';
 }
 function go(v) {
   view = v;
   guardarVista();
-  document.querySelectorAll('.topbar nav button').forEach(b => b.classList.toggle('active', b.dataset.view === (PARENT[v] || v)));
+  document.querySelectorAll('.side nav button').forEach(b => {
+    const on = b.dataset.view === (PARENT[v] || v);
+    b.classList.toggle('active', on); on ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current');
+  });
+  menuMovil(false);
   window.scrollTo(0, 0);
   render();
 }
-document.querySelectorAll('.topbar nav button').forEach(b => b.onclick = () => go(b.dataset.view));
+document.querySelectorAll('.side nav button').forEach(b => b.onclick = () => go(b.dataset.view));
 
 /* ciclo.js añade aquí ofertas, pedidos, tarifas y proveedores */
 const VIEWS = { editor: renderEditor, facturas: renderFacturas, empresas: renderEmpresas, clientes: renderClientes, noticias: renderNoticias, ajustes: renderAjustes };
-function render() { (VIEWS[view] || VIEWS.facturas)(); }
+function render() { (VIEWS[view] || VIEWS.inicio)(); }
 
 /* ----- editor ----- */
 function renderEditor() {
@@ -482,8 +492,10 @@ function renderClientes() {
     <div class="sectionbar"><h2>Clientes</h2><div class="actions"><button class="btn" id="ex-open">📄 Sacar datos de facturas u ofertas antiguas</button><button class="btn primary" id="add-cl">+ Añadir cliente</button></div></div>
     ${typeof clientesTabs === 'function' ? clientesTabs('fichas') : ''}
     <div id="ex-box"></div>
-    <div class="grid2">${db.clientes.map(c => `
-      <div class="card" data-cl="${c.id}">
+    ${db.clientes.length > 5 ? '<div class="filters"><input id="cl-q" placeholder="Buscar cliente…" aria-label="Buscar cliente" style="flex:1"></div>' : ''}
+    <div class="fichas">${[...db.clientes].sort((a, b) => !!a.nombre - !!b.nombre || a.nombre.localeCompare(b.nombre)).map(c => `
+      <details class="card ficha" data-cl="${c.id}" ${c.id === curCliente || !c.nombre ? 'open' : ''}>
+        <summary><b>${esc(c.nombre || 'Cliente nuevo')}</b><span class="hint">${esc([c.cif, c.ciudad, c.email].filter(Boolean).join(' · '))}</span></summary>
         <div class="field"><label>Razón social</label><input data-f="nombre" value="${esc(c.nombre)}"></div>
         <div class="row"><div><label>CIF / NIF</label><input data-f="cif" value="${esc(c.cif)}"></div><div><label>Email</label><input data-f="email" value="${esc(c.email)}"></div></div>
         <div class="field"><label>Dirección</label><input data-f="direccion" value="${esc(c.direccion)}"></div>
@@ -491,16 +503,22 @@ function renderClientes() {
         <div class="row"><div><label>Referencia habitual (contrato, pedido…)</label><input data-f="referencia" value="${esc(c.referencia)}"></div><div><label>IVA habitual %</label><input data-f="iva" type="number" step="any" value="${esc(c.iva ?? 21)}"></div></div>
         <div class="field"><label>Usuario final habitual (para los pedidos a proveedores)</label><textarea data-f="usuarioFinal" rows="2">${esc(c.usuarioFinal || '')}</textarea></div>
         <div class="actions"><button class="btn primary small" data-guardar>Guardar</button><button class="btn ghost small" data-delcl>Eliminar cliente</button></div>
-      </div>`).join('') || '<div class="empty">Sin clientes todavía.</div>'}</div>`;
+      </details>`).join('') || '<div class="empty">Sin clientes todavía.</div>'}</div>`;
   if (typeof exRender === 'function') exRender();
   const v = $('#view');
   const cl = el => cliente(el.closest('[data-cl]')?.dataset.cl);
-  v.oninput = ev => { const c = cl(ev.target), k = ev.target.dataset.f; if (c && k) { c[k] = k === 'iva' ? +ev.target.value || 0 : ev.target.value; save(); } };
+  v.oninput = ev => {
+    if (ev.target.id === 'cl-q') {
+      const q = norm(ev.target.value);
+      return v.querySelectorAll('[data-cl]').forEach(d => { const c = cliente(d.dataset.cl); d.hidden = !norm([c.nombre, c.cif, c.email, c.ciudad].join(' ')).includes(q); });
+    }
+    const c = cl(ev.target), k = ev.target.dataset.f; if (c && k) { c[k] = k === 'iva' ? +ev.target.value || 0 : ev.target.value; save(); } };
   v.onchange = null;
   v.onclick = ev => {
     const t = ev.target;
     if (t.id === 'ex-open') { ex.open = true; exRender(); return; }
     if (t.id === 'add-cl') { db.clientes.unshift({ id: uid(), nombre: '', cif: '', direccion: '', cp: '', ciudad: '', pais: 'España', email: '', referencia: '', iva: 21, usuarioFinal: '' }); save(); renderClientes(); $('[data-cl] input').focus(); }
+    const sum = t.closest('summary'); if (sum) curCliente = sum.parentElement.open ? '' : sum.parentElement.dataset.cl;
     if (t.dataset.delcl !== undefined) {
       const c = cl(t);
       if (db.facturas.some(f => f.clienteId === c.id)) return toast('Tiene facturas: no se puede eliminar');
@@ -524,7 +542,7 @@ function renderAjustes() {
         <p><b>${esc(Vault.userEmail())}</b></p>
         <p class="hint">Para que entre otra persona: créale un usuario en Supabase (Authentication → Users → Add user) y añade su correo a la tabla <b>miembros</b>. Supabase guarda además una copia por hora durante 90 días.</p>
         <div class="actions" style="margin-top:14px">
-          <button class="btn" id="aj-copy">Descargar copia de seguridad</button>
+          <button class="btn" id="aj-copy">Descargar copia de seguridad</button><span class="hint">Los archivos subidos a Ferias no van en esta copia.</span>
         </div>
       </div>
       <div class="card">

@@ -16,9 +16,9 @@ async function crmCargar() {
   crmAviso();
 }
 function crmAviso() {
-  const b = document.querySelector('.topbar nav [data-view="clientes"]');
+  const b = document.querySelector('.side nav [data-view="clientes"]');
   const n = (crm.lista || []).filter(c => c.estado === 'nuevo' && c.tipo === 'contacto').length;
-  b.innerHTML = 'Clientes' + (n ? ` <span class="nav-n">${n}</span>` : '');
+  b.querySelector('.nav-n').textContent = n || '';
 }
 function crmFin() { crm = { lista: null, error: '', q: '', estado: '', tipo: '', abierto: 0 }; crmAviso(); }
 /* Cada minuto mira si han llegado formularios nuevos (sin molestar a quien está escribiendo). */
@@ -26,7 +26,7 @@ async function crmMirar() {
   if (!db || document.hidden) return;
   const antes = JSON.stringify(crm.lista);
   await crmCargar();
-  if (!db || view !== 'clientes' || antes === JSON.stringify(crm.lista)) return;
+  if (!db || !['clientes', 'inicio'].includes(view) || antes === JSON.stringify(crm.lista)) return;
   refreshSoon();
 }
 setInterval(crmMirar, 60000);

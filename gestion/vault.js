@@ -93,6 +93,15 @@ const Vault = (() => {
     },
     async borrarContacto(id) { ok(await sb.from('contactos').delete().eq('id', id)); },
 
+    /* ---------- documentos de las ferias (almacén privado) ---------- */
+    async subirDoc(ruta, file) {
+      const r = await sb.storage.from('documentos').upload(ruta, file, { contentType: file.type || 'application/octet-stream' });
+      if (r.error && /bucket not found/i.test(r.error.message)) throw new Error('Falta un paso: crear el almacén en Supabase (archivo supabase/documentos.sql).');
+      ok(r);
+    },
+    async urlDoc(ruta) { return ok(await sb.storage.from('documentos').createSignedUrl(ruta, 300)).signedUrl; },
+    async borrarDocs(rutas) { ok(await sb.storage.from('documentos').remove(rutas)); },
+
     exportCopy(obj) {
       const a = document.createElement('a');
       a.href = URL.createObjectURL(new Blob([JSON.stringify(obj, null, 1)], { type: 'application/json' }));
