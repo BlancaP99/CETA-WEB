@@ -1323,7 +1323,7 @@
     },
     {
       "id": "2026-12-21-taiwan-apuesta-por-los-drones-para-su-defensa-972-millones-de-dolares",
-      "estado": "borrador",
+      "estado": "publicada",
       "fuente": "Revista Defensa",
       "url": "http://www.defensa.com/africa-asia-pacifico/taiwan-apuesta-drones-para-defensa-972-millones-dolares-mas-80",
       "fechaOriginal": "2026-12-21",
@@ -1350,7 +1350,9 @@
         ],
         "de": "e60b9bd2a781"
       },
-      "creada": "2026-12-21T14:31:54.146Z"
+      "creada": "2026-12-21T14:31:54.146Z",
+      "publicada": "2026-12-24T10:38:38.971Z",
+      "slug": "taiwan-destina-972-millones-de-dolares-a-drones-con-mas-del-80-para"
     },
     {
       "id": "2026-12-21-lockheed-martin-integrara-22-sistemas-de-armas-en-el-cerebro-de-la-def",
