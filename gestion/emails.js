@@ -49,9 +49,9 @@ function destinatarios(c) {
   const m = new Map(), a = c.audiencia || {};
   const pon = (email, nombre, empresa, de) => { for (const e of correosDe(email)) if (!m.has(e) && !estaBaja(e)) m.set(e, { email: e, nombre: nombre || '', empresa: empresa || '', de }); };
   if (a.feria) feriaDe(c.feriaId)?.contactos.forEach(x => pon(x.email, x.nombre, x.empresa, 'Feria'));
-  if (a.web) (crm.lista || []).filter(x => x.tipo === 'contacto' && x.estado !== 'descartado').forEach(x => pon(x.email, x.nombre, x.empresa, 'Formulario'));
+  if (a.web) (crm.lista || []).filter(x => x.tipo === 'contacto' && !['descartado', 'spam'].includes(x.estado)).forEach(x => pon(x.email, x.nombre, x.empresa, 'Formulario'));
   if (a.clientes) db.clientes.forEach(x => pon(x.email, '', x.nombre, 'Cliente'));
-  if (a.newsletter) (crm.lista || []).filter(x => x.tipo === 'newsletter' && x.estado !== 'descartado').forEach(x => pon(x.email, '', '', 'Boletín'));
+  if (a.newsletter) (crm.lista || []).filter(x => x.tipo === 'newsletter' && !['descartado', 'spam'].includes(x.estado)).forEach(x => pon(x.email, '', '', 'Boletín'));
   pon(c.extra, '', '', 'Añadido');
   return [...m.values()];
 }

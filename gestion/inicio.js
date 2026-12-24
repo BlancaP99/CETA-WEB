@@ -9,7 +9,7 @@ function porHacer() {
   const hoy = today(), l = [];
   const pon = (fecha, tipo, txt, sub, ir) => l.push({ fecha: fecha || '', tipo, txt, sub, ir });
   (crm.lista || []).filter(c => c.estado === 'nuevo' && c.tipo === 'contacto').forEach(c => pon(c.creado.slice(0, 10), 'Web', `Responder a ${c.nombre || c.email}`, c.asunto, () => abrirContacto(c.id)));
-  (crm.lista || []).filter(c => c.estado !== 'nuevo' && c.seguimiento && c.seguimiento <= hoy && !['cliente', 'descartado'].includes(c.estado)).forEach(c => pon(c.seguimiento, 'Cliente', `Seguimiento de ${c.nombre || c.email}`, c.notas, () => abrirContacto(c.id)));
+  (crm.lista || []).filter(c => c.estado !== 'nuevo' && c.seguimiento && c.seguimiento <= hoy && !['cliente', 'descartado', 'spam'].includes(c.estado)).forEach(c => pon(c.seguimiento, 'Cliente', `Seguimiento de ${c.nombre || c.email}`, c.notas, () => abrirContacto(c.id)));
   db.ofertas.forEach(o => { const e = etapa(o); if (e[1] === 'rojo') pon(o.fecha, 'Oferta', `${o.numero} · ${cliente(o.clienteId)?.nombre || ''}`, e[0], () => abrirOferta(o.id)); });
   db.facturas.filter(f => f.estado !== 'cobrada' && f.vencimiento && f.vencimiento < hoy).forEach(f => pon(f.vencimiento, 'Factura', `Reclamar ${f.numero} · ${cliente(f.clienteId)?.nombre || ''}`, `${eur(totals(f).total)} · vencida`, () => abrirFactura(f.id)));
   db.ferias.filter(feriaEnMarcha).forEach(f => f.tareas.filter(t => !t.hecha && t.fecha && t.fecha <= addDays(hoy, 14)).forEach(t => pon(t.fecha, 'Feria', t.txt || 'Tarea', f.nombre, () => abrirFeria(f.id, 'tareas'))));
@@ -66,7 +66,7 @@ function buscarTodo(q) {
   db.facturas.forEach(f => pon('Factura', f.numero, cliente(f.clienteId)?.nombre || '', f.referencia, () => abrirFactura(f.id)));
   db.campanas.forEach(c => pon('Email', c.nombre, c.asunto, '', () => abrirCampana(c.id)));
   db.proveedores.forEach(p => pon('Proveedor', p.nombre, '', '', () => go('proveedores')));
-  (crm.lista || []).forEach(c => pon('Contacto web', c.nombre || c.email, c.empresa, c.email + ' ' + c.asunto, () => abrirContacto(c.id)));
+  (crm.lista || []).filter(c => c.estado !== 'spam').forEach(c => pon('Contacto web', c.nombre || c.email, c.empresa, c.email + ' ' + c.asunto, () => abrirContacto(c.id)));
   db.ferias.forEach(f => f.contactos.forEach(c => pon('Contacto de feria', c.nombre || c.email, c.empresa, c.email + ' ' + f.nombre, () => abrirFeria(f.id, 'contactos'))));
   return out.slice(0, 12);
 }

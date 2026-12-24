@@ -1,7 +1,7 @@
 /* CETA · Gestión — Clientes → "Contactos de la web".
    Todo lo que llega por los formularios de ceta.aero (contacto y boletín), con su seguimiento.
    Va en su propia tabla de Supabase (supabase/contactos.sql), no con el resto de datos del panel. */
-const CRM_ESTADOS = { nuevo: ['Nuevo', 'rojo'], contactado: ['Contactado', 'azul'], en_curso: ['En curso', 'naranja'], cliente: ['Cliente', 'verde'], descartado: ['Descartado', 'gris'] };
+const CRM_ESTADOS = { nuevo: ['Nuevo', 'rojo'], contactado: ['Contactado', 'azul'], en_curso: ['En curso', 'naranja'], cliente: ['Cliente', 'verde'], descartado: ['Descartado', 'gris'], spam: ['Spam', 'gris'] };
 const CRM_TIPOS = { contacto: 'Formulario de contacto', newsletter: 'Newsletter' };
 let crm = { lista: null, error: '', q: '', estado: '', tipo: '', abierto: 0 };
 
@@ -34,15 +34,15 @@ setInterval(crmMirar, 60000);
 const crmFecha = iso => new Date(iso).toLocaleString('es-ES', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' });
 function crmFiltrados() {
   const w = norm(crm.q).split(/\s+/).filter(Boolean);
-  return (crm.lista || []).filter(c => (!crm.estado || c.estado === crm.estado) && (!crm.tipo || c.tipo === crm.tipo)
+  return (crm.lista || []).filter(c => (crm.estado ? c.estado === crm.estado : c.estado !== 'spam') && (!crm.tipo || c.tipo === crm.tipo)
     && w.every(x => norm([c.nombre, c.empresa, c.email, c.telefono, c.asunto, c.mensaje, c.notas].join(' ')).includes(x)));
 }
 function crmTabla() {
   const l = crmFiltrados();
-  if (!l.length) return `<div class="card empty">${crm.lista.length ? 'Nada con ese filtro.' : 'Todavía no ha llegado ningún formulario.'}</div>`;
+  if (!l.length) return `<div class="card empty">${crm.estado === 'spam' ? 'No hay spam.' : crm.lista.length ? 'Nada con ese filtro.' : 'Todavía no ha llegado ningún formulario.'}</div>`;
   return `<table class="list crm"><thead><tr><th>Fecha</th><th>Contacto</th><th>Origen</th><th>Asunto</th><th>Próximo paso</th><th>Estado</th></tr></thead><tbody>
     ${l.map(c => {
-      const tarde = c.seguimiento && c.seguimiento < today() && !['cliente', 'descartado'].includes(c.estado);
+      const tarde = c.seguimiento && c.seguimiento < today() && !['cliente', 'descartado', 'spam'].includes(c.estado);
       return `<tr data-c="${c.id}" class="crm-row ${c.id === crm.abierto ? 'sel' : ''}">
         <td>${crmFecha(c.creado)}</td><td><button class="crm-name" data-abrir>${esc(c.nombre || c.email)}</button><div class="hint">${esc([c.empresa, c.nombre ? c.email : ''].filter(Boolean).join(' · '))}</div></td>
         <td class="hint">${CRM_TIPOS[c.tipo]}</td><td>${esc(c.asunto)}</td>
@@ -61,7 +61,7 @@ function crmTabla() {
             <div><label>Próximo paso (fecha)</label><input type="date" data-cf="seguimiento" value="${c.seguimiento || ''}"></div></div>
           <div class="field"><label>Notas de seguimiento</label><textarea data-cf="notas" rows="5" placeholder="Qué se ha hablado, qué hay que enviar…">${esc(c.notas)}</textarea></div>
           <div class="actions"><a class="btn primary small" href="mailto:${encodeURIComponent(c.email)}${c.asunto ? '?subject=' + encodeURIComponent('Re: ' + c.asunto) : ''}">Responder por email</a>
-            <button class="btn small" data-ficha>Crear ficha para facturar</button><button class="btn ghost small" data-borrar>Borrar</button></div>
+            <button class="btn small" data-ficha>Crear ficha para facturar</button><button class="btn small" data-spam>${c.estado === 'spam' ? 'No es spam' : 'Es spam'}</button><button class="btn ghost small" data-borrar>Borrar</button></div>
         </div></div></td></tr>` : ''}`; }).join('')}
   </tbody></table>`;
 }
@@ -81,7 +81,7 @@ async function renderContactos() {
     v.onclick = ev => { if (ev.target.id === 'crm-re') { crm.error = ''; renderContactos(); } };
     return;
   }
-  const n = e => crm.lista.filter(c => !e || c.estado === e).length;
+  const n = e => crm.lista.filter(c => e ? c.estado === e : c.estado !== 'spam').length;
   v.innerHTML = cab + `
     <div class="filters tabs crm-f">${[['', 'Todos'], ...Object.entries(CRM_ESTADOS).map(([k, x]) => [k, x[0]])].map(([k, t]) => `<button class="pill ${crm.estado === k ? 'on' : ''}" data-est="${k}">${t} (${n(k)})</button>`).join('')}</div>
     <div class="filters"><input id="crm-q" placeholder="Buscar por nombre, empresa, email o mensaje…" value="${esc(crm.q)}" style="flex:1">
@@ -104,6 +104,11 @@ async function renderContactos() {
     if (t.id === 'crm-csv') return crmCSV();
     const c = de(t); if (!c) return;
     if (t.dataset.ficha !== undefined) return crmFicha(c);
+    if (t.dataset.spam !== undefined) {
+      const e = c.estado === 'spam' ? 'nuevo' : 'spam';
+      try { await Vault.cambiarContacto(c.id, { estado: e }); c.estado = e; crm.abierto = 0; crmAviso(); renderContactos(); toast(e === 'spam' ? 'A Spam. Lo que envíe ese correo irá ahí directamente' : 'Vuelve a Nuevo'); } catch (x) { toast(x.message); }
+      return;
+    }
     if (t.dataset.borrar !== undefined) {
       if (!confirm(`¿Borrar para siempre a ${c.nombre || c.email}? No se puede recuperar.`)) return;
       try { await Vault.borrarContacto(c.id); crm.lista = crm.lista.filter(x => x !== c); crmAviso(); renderContactos(); } catch (e) { toast(e.message); }
