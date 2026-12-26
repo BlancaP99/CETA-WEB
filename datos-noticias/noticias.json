@@ -526,7 +526,29 @@
     "http://www.defensa.com/otan-y-europa/cv90-para-republica-checa-suspende-pruebas-minas-ied-blindado",
     "http://www.defensa.com/espana/ejercito-aire-espacio-sustituira-veteranos-aviones-bonanza-2029",
     "http://www.defensa.com/otan-y-europa/alemania-compra-elbit-cohetes-extra-150-km-fabricara-tambien-sin",
-    "http://www.defensa.com/industria/hanwha-presenta-siete-blindados-nuevos-tigon-misiles-taipers-k21"
+    "http://www.defensa.com/industria/hanwha-presenta-siete-blindados-nuevos-tigon-misiles-taipers-k21",
+    "https://www.infodefensa.com/texto-diario/mostrar/6145828/buque-estadounidense-visto-frente-cuba-base-expedicionaria-flotante-90000-toneladas-hizo-escala-malaga-2024",
+    "https://www.infodefensa.com/texto-diario/mostrar/6145796/ejercito-chile-integra-equipos-aselsan-leopard-2a4-fortalece-comunicaciones-montana-2026",
+    "https://www.infodefensa.com/texto-diario/mostrar/6145744/teniente-coronel-quintana-asume-centro-entrenamiento-combate-acorazado-ejercito-chile",
+    "https://www.infodefensa.com/texto-diario/mostrar/6145727/fuerza-submarinos-armada-chile-reconoce-personal-e-incorpora-nuevos-especialistas",
+    "https://www.infodefensa.com/texto-diario/mostrar/6145726/t-40-newen-sistemas-aereos-no-tripulados-marcan-principales-hitos-enaer-2026",
+    "https://www.infodefensa.com/texto-diario/mostrar/6145286/2026-guyana-surinam-avanzaron-instruccion-desarrollo-capacidades-defensa",
+    "https://www.infodefensa.com/texto-diario/mostrar/6145171/armada-argentina-recibe-tercer-avion-patrulla-maritima-p-3c-orion-adquirido-noruega",
+    "https://www.infodefensa.com/texto-diario/mostrar/6144545/2026-ano-peru-finalmente-tomo-decision-adquirio-aviones-caza-nuevos-fuerza-aerea",
+    "https://www.infodefensa.com/texto-diario/mostrar/6144190/congreso-honduras-aprueba-unanimidad-ascenso-154-militares",
+    "https://www.infodefensa.com/texto-diario/mostrar/6139432/286-ecuador-ecuador-emplea-helicopteros-fennec-aero-evacuacion-55-personas",
+    "https://www.infodefensa.com/texto-diario/mostrar/6145639/eeuu-apuesta-operaciones-ciberneticas-ofensivas-ia-nueva-estrategia-militar-situa-china-como-principal-amenaza",
+    "https://www.infodefensa.com/texto-diario/mostrar/6145503/turquia-pone-vuelo-kaan-1-prototipo-acerca-caza-quinta-generacion-produccion-serie",
+    "https://www.infodefensa.com/texto-diario/mostrar/6145500/cara-cruz-rearme-espanol-ano-entregas-centenar-vcr-8x8-dron-sirtap",
+    "https://www.infodefensa.com/texto-diario/mostrar/6143182/plan-buques-medios-aereos-armada-asuman-vigilancia-maritima-estrecho-frente-narcotrafico",
+    "https://www.infodefensa.com/texto-diario/mostrar/6142172/sms-busca-mantener-vivo-proyecto-espanol-hydef-interceptor-contra-misiles-hipersonicos-no-da-perdida-financiacion-comision-europea",
+    "https://www.infodefensa.com/texto-diario/mostrar/6139850/ejercito-aire-licita-12-tractores-pesados-remolcar-aviones-a400m-a310-a330-mrtt-ante-antiguedad-existentes",
+    "https://www.ejercitos.org/guerra-de-ucrania-dia-1766-fin-de-la-primera-tregua/",
+    "http://www.defensa.com/espana/n-8x8-dragon-supera-100-entregas-2026-indra-multiplica-2-5-ritmo",
+    "http://www.defensa.com/opinion/cumbre-shenzen-versus-yalta",
+    "http://www.defensa.com/espana/eurofighter-gobierno-reajusta-hasta-2035-devolucion-4-461-sin",
+    "http://www.defensa.com/defensa-naval/intermarine-leonardo-firmaron-acuerdo-para-suministrar-sexto",
+    "http://www.defensa.com/otan-y-europa/alemania-encarga-75-leopard-2-a8-mas-eleva-198-flota-carro-mas"
   ],
   "items": [
     {
@@ -2162,6 +2184,130 @@
         "de": "474022f7bf6c"
       },
       "creada": "2026-12-25T13:16:30.119Z"
+    },
+    {
+      "id": "2026-12-26-la-cara-y-la-cruz-del-rearme-espanol-en-el-ano-de-las-entregas-del-cen",
+      "estado": "borrador",
+      "fuente": "Infodefensa",
+      "url": "https://www.infodefensa.com/texto-diario/mostrar/6145500/cara-cruz-rearme-espanol-ano-entregas-centenar-vcr-8x8-dron-sirtap",
+      "fechaOriginal": "2026-12-26",
+      "tituloOriginal": "La cara y la cruz del rearme español en el año de las entregas: del centenar de VCR 8x8 al dron Sirtap",
+      "imagen": "https://www.infodefensa.com/images/showid/8079051",
+      "titulo": "Balance de 2026 en Defensa: el VCR 8x8 Dragón supera las 100 entregas y el Sirtap sigue sin volar",
+      "entradilla": "El año marcado por el Ministerio de Defensa para convertir los Programas Especiales de Modernización en material en servicio se cierra con avances en vehículos, helicópteros y drones ligeros, pero con varios hitos aplazados a 2027, según el análisis de Infodefensa.",
+      "cuerpo": [
+        "A comienzos de 2026, tras aprobar inversiones milmillonarias en Programas Especiales de Modernización (PEM), el Ministerio de Defensa encargó a la industria una prioridad clara: entregar. Doce meses después, el balance que publica Infodefensa muestra programas que han ganado ritmo y otros que terminan el ejercicio con retrasos.",
+        "Entre los avances destaca el VCR 8x8 Dragón, que ha cumplido el objetivo de incorporar 100 vehículos al Ejército de Tierra (104 en total) para sustituir a los BMR. La flota de NH90 ha alcanzado las 38 unidades repartidas entre los tres ejércitos, el Ejército del Aire y del Espacio ha recibido su tercer A330 MRTT y los últimos PC-21, y el C295 ha registrado sus primeras entregas, con tres aviones de vigilancia marítima para Canarias y dos de transporte. En el ámbito naval, Navantia botó en Ferrol la F-112 Roger de Lauria, segunda fragata F-110, antes de lo previsto. El nuevo Eurofighter Halcón y el prototipo del Tigre MkIII realizaron además sus primeros vuelos.",
+        "En sistemas no tripulados, el Ejército de Tierra ha avanzado sin contratiempos en la incorporación de pequeños sistemas, entre ellos los microdrones X10D y los drones Mini Vector. En cambio, el Sirtap de Airbus, destinado a dotar de capacidad de vigilancia y reconocimiento al Ejército de Tierra y al Ejército del Aire y del Espacio, cierra 2026 sin haber realizado su primer vuelo.",
+        "Varias entregas se desplazan a 2027: el submarino S-82 Narciso Monturiol, dos A400M, el primer MH-60R, el último Chinook CH-47F de las Famet, la nueva embarcación de apoyo a buceadores de la Armada y los primeros Eurofighter Halcón. Siguen sin solución definitiva el Vehículo de Apoyo de Cadenas (VAC), el lanzacohetes Silam, bloqueado por el veto a la tecnología israelí, y el nuevo misil contracarro."
+      ],
+      "relevancia": 4,
+      "motivo": "Ofrece una visión de conjunto de la modernización de las Fuerzas Armadas españolas e incluye la incorporación de pequeños UAS en el Ejército de Tierra y el retraso del Sirtap, temas de interés directo para los clientes de CETA.",
+      "en": {
+        "titulo": "Spain's 2026 defence review: VCR 8x8 Dragón passes 100 deliveries while Sirtap has yet to fly",
+        "entradilla": "The year in which the Ministry of Defence set out to turn its Special Modernisation Programmes into equipment in service ends with progress on vehicles, helicopters and light drones, but with several milestones postponed to 2027, according to Infodefensa's analysis.",
+        "cuerpo": [
+          "At the start of 2026, having approved multi-billion investments in Special Modernisation Programmes (PEM), the Ministry of Defence gave industry a clear priority: deliver. Twelve months on, the review published by Infodefensa shows some programmes gathering pace and others ending the year behind schedule.",
+          "Among the successes is the VCR 8x8 Dragón, which met its target of delivering 100 vehicles to the Spanish Army (104 in total) to replace the BMR. The NH90 fleet has reached 38 units across the three services, the Air and Space Force has received its third A330 MRTT and the last of its PC-21s, and the C295 has recorded its first deliveries, with three maritime surveillance aircraft for the Canary Islands and two transport aircraft. In the naval domain, Navantia launched the F-112 Roger de Lauria, the second F-110 frigate, in Ferrol ahead of schedule. The new Eurofighter Halcón and the Tigre MkIII prototype also made their first flights.",
+          "In unmanned systems, the Spanish Army has made smooth progress in fielding small systems, including X10D micro-drones and Mini Vector drones. By contrast, Airbus's Sirtap, intended to provide surveillance and reconnaissance capability to the Army and the Air and Space Force, ends 2026 without having made its first flight.",
+          "Several deliveries slip to 2027: the S-82 Narciso Monturiol submarine, two A400Ms, the first MH-60R, the Famet's final CH-47F Chinook, the Navy's new diver support boat and the first Eurofighter Halcón aircraft. The Tracked Support Vehicle (VAC), the Silam rocket launcher, blocked by the veto on Israeli technology, and the new anti-tank missile all remain without a definitive solution."
+        ],
+        "de": "a71c5e6b59eb"
+      },
+      "creada": "2026-12-26T12:36:49.495Z"
+    },
+    {
+      "id": "2026-12-26-sms-busca-mantener-vivo-el-proyecto-espanol-hydef-de-interceptor-contr",
+      "estado": "borrador",
+      "fuente": "Infodefensa",
+      "url": "https://www.infodefensa.com/texto-diario/mostrar/6142172/sms-busca-mantener-vivo-proyecto-espanol-hydef-interceptor-contra-misiles-hipersonicos-no-da-perdida-financiacion-comision-europea",
+      "fechaOriginal": "2026-12-26",
+      "tituloOriginal": "SMS busca mantener vivo el proyecto español Hydef de interceptor contra misiles hipersónicos y no da por perdida aún la financiación de la Comisión Europea",
+      "imagen": "https://www.infodefensa.com/images/showid/8153875",
+      "titulo": "SMS busca dar continuidad al interceptor hipersónico Hydef tras perder el concurso europeo Eatmi 2",
+      "entradilla": "La empresa española Sistemas de Misiles de España (SMS) estudia vías para aprovechar el trabajo realizado en Hydef después de que el Fondo Europeo de Defensa eligiera la propuesta Hydis, liderada por MBDA, y no da aún por perdida la financiación de la Comisión Europea.",
+      "cuerpo": [
+        "El consorcio encabezado por MBDA ha sido seleccionado en la convocatoria competitiva Eatmi 2 del Fondo Europeo de Defensa (EDF) para desarrollar el futuro interceptor europeo contra misiles hipersónicos y balísticos. Su propuesta, Hydis, recibirá 100 millones de euros de financiación comunitaria para avanzar en el diseño y la demostración del sistema, tras una evaluación con expertos independientes y la participación de los Estados miembros en el Comité del Programa. En la misma convocatoria competía Hydef (European Hypersonic Defence Interceptor), coordinado por SMS, sociedad participada por Sener, Escribano Mechanical & Engineering, GMV e Instalaza, con la dirección técnica de la alemana Diehl Defence.",
+        "Según informa Infodefensa, aún no hay nada decidido sobre el futuro de Hydef, que ya había obtenido anteriormente 100 millones de euros de la Unión Europea y en el que han participado empresas de España, Alemania, Bélgica, Noruega y Polonia. Fuentes vinculadas al proyecto consideran poco probable que España asuma en solitario un desarrollo de este tipo, pero creen que existen opciones para no perder el esfuerzo industrial. Entre ellas figura el apoyo institucional, siguiendo el precedente del programa FCAS, y el papel de socios como Alemania, Polonia o Noruega; en particular, una decisión alemana de seguir adelante cambiaría por completo el alcance de la iniciativa.",
+        "La prioridad de SMS es preservar las tecnologías desarrolladas y mantener la cadena de suministro europea creada en torno al consorcio, que reúne a más de 40 socios de 16 países. La compañía subraya además que su futuro no depende de un solo programa: trabaja en otros proyectos europeos y nacionales, aspira a sentar las bases de una familia de misiles nacionales tomando como referencia la rapidez de la industria turca, y quiere convertirse en la empresa de referencia en España para el sostenimiento y el apoyo logístico integrado de misiles, evitando que tengan que enviarse a Estados Unidos o Alemania para su mantenimiento.",
+        "SMS afirma que no se considera competidora de los grandes fabricantes, sino un actor neutral cuyo objetivo es atraer tecnología, conocimiento y capacidad industrial para las Fuerzas Armadas españolas, y se muestra dispuesta a firmar acuerdos en España con empresas como Diehl, Raytheon o la propia MBDA."
+      ],
+      "relevancia": 2,
+      "motivo": "Es una noticia relevante para la industria de defensa española, pero trata de misiles interceptores y no guarda relación directa con los sistemas no tripulados ni con los fabricantes que representa CETA.",
+      "en": {
+        "titulo": "SMS seeks to keep Hydef hypersonic interceptor alive after losing the European Eatmi 2 competition",
+        "entradilla": "Spanish company Sistemas de Misiles de España (SMS) is exploring ways to build on the work carried out under Hydef after the European Defence Fund chose the MBDA-led Hydis proposal, and has not yet given up on European Commission funding.",
+        "cuerpo": [
+          "The consortium led by MBDA has been selected in the European Defence Fund (EDF) Eatmi 2 competitive call to develop the future European interceptor against hypersonic and ballistic missiles. Its proposal, Hydis, will receive 100 million euros of EU funding to progress the design and demonstration of the system, following an evaluation supported by independent experts and involving Member States in the Programme Committee. Competing in the same call was Hydef (European Hypersonic Defence Interceptor), coordinated by SMS, a company owned by Sener, Escribano Mechanical & Engineering, GMV and Instalaza, with technical leadership from Germany's Diehl Defence.",
+          "According to Infodefensa, nothing has yet been decided on the future of Hydef, which had previously obtained 100 million euros from the European Union and has involved companies from Spain, Germany, Belgium, Norway and Poland. Sources linked to the project consider it unlikely that Spain could take on a development of this kind alone, but believe there are options to avoid losing the industrial effort. These include institutional support, following the precedent of the FCAS programme, and the role of partners such as Germany, Poland or Norway; in particular, a German decision to press ahead would completely change the scope of the initiative.",
+          "SMS's priority is to preserve the technologies developed and sustain the European supply chain built around the consortium, which brings together more than 40 partners from 16 countries. The company also stresses that its future does not depend on a single programme: it is working on other European and national projects, aims to lay the foundations for a family of national missiles, taking the speed of Turkish industry as a reference, and wants to become Spain's leading company for missile sustainment and integrated logistics support, so that missiles no longer need to be sent to the United States or Germany for maintenance.",
+          "SMS states that it does not see itself as a competitor to the major manufacturers, but as a neutral player whose aim is to bring technology, know-how and industrial capability to the Spanish Armed Forces, and says it is willing to sign agreements in Spain with companies such as Diehl, Raytheon or MBDA itself."
+        ],
+        "de": "f8411e337bf5"
+      },
+      "creada": "2026-12-26T12:37:09.122Z"
+    },
+    {
+      "id": "2026-12-26-eurofighter-el-gobierno-reajusta-hasta-2035-la-devolucion-de-4-461-mil",
+      "estado": "borrador",
+      "fuente": "Revista Defensa",
+      "url": "http://www.defensa.com/espana/eurofighter-gobierno-reajusta-hasta-2035-devolucion-4-461-sin",
+      "fechaOriginal": "2026-12-26",
+      "tituloOriginal": "Eurofighter: el Gobierno reajusta hasta 2035 la devolución de 4.461 millones sin gasto adicional",
+      "imagen": "https://www.defensa.com/adjuntos/fichero_48271_20261222.jpg",
+      "titulo": "El Gobierno redistribuye hasta 2035 la devolución de 4.461 millones de euros del programa Eurofighter",
+      "entradilla": "Una adenda al convenio entre Industria y CEDIEF adapta el calendario de reembolso de los préstamos del Eurofighter a la reprogramación de pagos de Defensa, sin gasto adicional, e introduce el sistema de pagos en formalización ya empleado en el NH90.",
+      "cuerpo": [
+        "El Consejo de Ministros ha aprobado una adenda, la décima actualización del convenio de prefinanciación del programa Eurofighter, que reparte entre 2025 y 2035 la devolución de 4.461 millones de euros en préstamos para ajustarla al nuevo calendario financiero del programa tramitado por el Ministerio de Defensa. La medida no supone gasto adicional.",
+        "La adenda incorpora además el sistema de pagos en formalización, aplicado anteriormente en el programa de helicópteros NH90. Este procedimiento permite compensar las cantidades que deben reembolsarse mediante descuentos contables en los pagos que Defensa realiza a CEDIEF, evitando así movimientos de tesorería innecesarios. CEDIEF es la agrupación de interés económico formada al 50% por Airbus Defence and Space e ITP Aero para canalizar esta financiación, en virtud del convenio firmado con Industria en diciembre de 1997.",
+        "Los anticipos son préstamos a interés cero que financian las fases iniciales de desarrollo industrial y tecnológico antes de que Defensa pague las adquisiciones, el modelo habitual en los grandes programas de armamento. Según la publicación, el ajuste llega en un momento de fuerte actividad en torno al Eurofighter: el Real Decreto 1014/2026 destina 4.080 millones a CEDIEF para la modernización y desarrollo evolutivo del Eurofighter y el programa Halcón, y Defensa prepara un programa de unos 10.000 millones para modernizar y sostener los 70 aviones del Ejército del Aire y del Espacio.",
+        "A ello se suma la adquisición de 45 Eurofighter Halcón en dos programas por 6.600 millones de euros: 20 aviones Tranche 4 del Halcón I, el primero de los cuales llegará en 2027 a la Base Aérea de Los Llanos (Albacete), y 25 en versión Tranche 4+ del Halcón II, con entregas desde 2030. Los 15 Programas Especiales de Modernización de este año suman unos 32.000 millones de euros en compromisos de gasto, lo que hace especialmente relevante el calendario de pagos entre Defensa e Industria."
+      ],
+      "relevancia": 2,
+      "motivo": "Es una noticia esencialmente financiera y administrativa sobre aviones de combate tripulados, útil como contexto de la financiación de programas de Defensa en España pero sin relación directa con los sistemas no tripulados que comercializa CETA.",
+      "en": {
+        "titulo": "Spanish Government spreads repayment of €4,461 million in Eurofighter programme loans out to 2035",
+        "entradilla": "An addendum to the agreement between the Ministry of Industry and CEDIEF aligns the Eurofighter loan repayment schedule with the Ministry of Defence's payment reprogramming, at no additional cost, and introduces the offsetting payment system already used on the NH90.",
+        "cuerpo": [
+          "The Council of Ministers has approved an addendum, the tenth update to the Eurofighter programme pre-financing agreement, which spreads the repayment of €4,461 million in loans between 2025 and 2035 to match the programme's new financial schedule processed by the Ministry of Defence. The measure involves no additional expenditure.",
+          "The addendum also introduces the 'payments in formalisation' system previously applied to the NH90 helicopter programme. This procedure allows amounts due for repayment to be offset through accounting deductions from the payments the Ministry of Defence makes to CEDIEF, thereby avoiding unnecessary cash movements. CEDIEF is the economic interest grouping owned 50/50 by Airbus Defence and Space and ITP Aero to channel this funding, under the agreement signed with the Ministry of Industry in December 1997.",
+          "The advances are zero-interest loans that fund the early stages of industrial and technological development before the Ministry of Defence pays for the acquisitions, the usual model for major armament programmes. According to the publication, the adjustment comes at a time of intense activity around the Eurofighter: Royal Decree 1014/2026 allocates €4,080 million to CEDIEF for the modernisation and evolutionary development of the Eurofighter and the Halcón programme, and the Ministry of Defence is preparing a programme of around €10,000 million to modernise and sustain the Spanish Air and Space Force's 70 aircraft.",
+          "This is in addition to the acquisition of 45 Eurofighter Halcón aircraft under two programmes worth €6,600 million: 20 Tranche 4 aircraft under Halcón I, the first of which will arrive in 2027 at Los Llanos Air Base (Albacete), and 25 Tranche 4+ aircraft under Halcón II, with deliveries from 2030. This year's 15 Special Modernisation Programmes total some €32,000 million in spending commitments, which makes the payment schedule between Defence and Industry particularly important."
+        ],
+        "de": "24368ccdd6db"
+      },
+      "creada": "2026-12-26T12:37:35.586Z"
+    },
+    {
+      "id": "2026-12-26-el-8x8-dragon-supera-las-100-entregas-en-2026-indra-multiplica-por-2-5",
+      "estado": "borrador",
+      "fuente": "Revista Defensa",
+      "url": "http://www.defensa.com/espana/n-8x8-dragon-supera-100-entregas-2026-indra-multiplica-2-5-ritmo",
+      "fechaOriginal": "2026-12-26",
+      "tituloOriginal": "El 8x8 Dragón supera las 100 entregas en 2026: Indra multiplica por 2,5 el ritmo y el Ejército de Tierra ya suma 145 vehículos",
+      "imagen": "https://www.defensa.com/adjuntos/fichero_48288_20261223.jpeg",
+      "titulo": "El programa 8x8 Dragón supera las 100 entregas en 2026 y el Ejército de Tierra suma ya 145 vehículos",
+      "entradilla": "Según Indra, TESS Defence ha entregado 104 vehículos 8x8 Dragón en 2026, frente a 41 en 2025, lo que supone multiplicar por 2,5 el ritmo anual de entregas al Ejército de Tierra.",
+      "cuerpo": [
+        "Indra atribuye la aceleración del programa 8x8 Dragón al refuerzo de la gobernanza y de la colaboración entre los socios desde que asumió su dirección en junio de 2025. Las entregas se han repartido a lo largo del año en varios lotes, el último entregado el día anterior a la publicación del dato, y la cifra final supera la previsión inicial de la compañía, que esperaba rebasar los 90 vehículos. Con ello, el acumulado del programa alcanza las 145 unidades.",
+        "En noviembre se completó además la entrega de unidades de las ocho variantes del vehículo, agrupadas en cuatro versiones: Zapadores, Infantería, Puesto de Mando y Observador Avanzado. Julio Sánchez-Rico, director general de TESS Defence, considera que este hito demuestra la versatilidad de su arquitectura modular común. Por su parte, Frank Torres, nuevo presidente de TESS Defence y director general de Operaciones de Indra Group, agradeció el trabajo de socios, colaboradores y proveedores, reconoció que aún queda camino por recorrer y confirmó que las entregas continuarán en 2027.",
+        "El compromiso con el Ministerio de Defensa es suministrar 348 unidades antes de que acabe 2028, correspondientes a la primera fase de producción, por lo que restan 203 vehículos. Cumplirlo exige mantener un ritmo cercano a las 100 unidades anuales, similar al alcanzado en 2026. La situación contrasta con la de enero de 2024, cuando la ministra Margarita Robles expresó al consorcio su preocupación por la falta de avances y pidió acelerar la producción y las entregas de grupo motopropulsor, torres y software del sistema de misión.",
+        "Vinculado al Dragón, Indra ha presentado el primer prototipo de vehículo lanzapuentes sobre ruedas, capaz de desplegar un puente de 26 metros en menos de 15 minutos para el paso de vehículos de hasta 80 toneladas. La compañía entregará entre 2027 y 2030 un total de 32 vehículos lanzapuentes, 32 vehículos auxiliares y 64 puentes, y ha firmado con Rheinmetall un acuerdo marco para incorporar más de 200 camiones HX, familia en la que se basará el VLPR."
+      ],
+      "relevancia": 2,
+      "motivo": "Es un programa terrestre relevante para la defensa española, pero no guarda relación directa con los sistemas aéreos no tripulados ni con los fabricantes que representa CETA.",
+      "en": {
+        "titulo": "8x8 Dragón programme passes 100 deliveries in 2026, bringing the Spanish Army's fleet to 145 vehicles",
+        "entradilla": "According to Indra, TESS Defence delivered 104 8x8 Dragón vehicles in 2026, compared with 41 in 2025, representing a 2.5-fold increase in the annual delivery rate to the Spanish Army.",
+        "cuerpo": [
+          "Indra attributes the acceleration of the 8x8 Dragón programme to stronger governance and closer cooperation between the partners since it took over leadership in June 2025. Deliveries were spread across several batches throughout the year, the latest handed over the day before the figure was published, and the final total exceeds the company's earlier forecast of more than 90 vehicles. This brings the programme's cumulative total to 145 units.",
+          "In November, deliveries of units covering all eight variants of the vehicle were also completed, grouped into four versions: Engineers, Infantry, Command Post and Forward Observer. Julio Sánchez-Rico, managing director of TESS Defence, considers this milestone a demonstration of the versatility of its common modular architecture. Frank Torres, newly appointed chairman of TESS Defence and chief operating officer of Indra Group, thanked partners, collaborators and suppliers for their work, acknowledged that there is still a way to go and confirmed that deliveries will continue in 2027.",
+          "The commitment to the Ministry of Defence is to supply 348 units before the end of 2028, corresponding to the first production phase, leaving 203 vehicles still to be delivered. Meeting this target requires sustaining a rate of around 100 units a year, similar to that achieved in 2026. The situation contrasts with January 2024, when Defence Minister Margarita Robles expressed her concern to the consortium over the lack of progress and called for faster production and quicker deliveries of the powerpack, turrets and mission system software.",
+          "Linked to the Dragón, Indra has unveiled the first prototype of a wheeled bridge-laying vehicle, capable of deploying a 26-metre bridge in under 15 minutes for vehicles weighing up to 80 tonnes. Between 2027 and 2030 the company will deliver a total of 32 bridge-laying vehicles, 32 auxiliary vehicles and 64 bridges, and it has signed a framework agreement with Rheinmetall to acquire more than 200 HX trucks, the family on which the VLPR will be based."
+        ],
+        "de": "fe7d6e7b3259"
+      },
+      "creada": "2026-12-26T12:37:57.750Z"
     }
   ],
   "fuentes": [
@@ -2204,8 +2350,8 @@
       "tipo": "diaria",
       "estado": "error",
       "creada": "2026-12-18T21:42:24.891Z",
-      "revisada": "2026-12-25T13:15:13.194Z",
-      "error": "400 messages.0: user messages must have non-empty content (request_id: req_011CiNWH6QsMeRE1yfCpz6KU, path: /v1/messages, type: invalid_request_error)",
+      "revisada": "2026-12-26T12:36:27.208Z",
+      "error": "400 messages.0: user messages must have non-empty content (request_id: req_011CiQM8Z6w9hcbTzpQXBAue, path: /v1/messages, type: invalid_request_error)",
       "ultimas": "10 artículos nuevos, 1 interesantes"
     },
     {
@@ -2215,8 +2361,8 @@
       "tipo": "diaria",
       "estado": "error",
       "creada": "2026-12-18T21:42:24.891Z",
-      "revisada": "2026-12-25T13:15:13.464Z",
-      "error": "400 messages.0: user messages must have non-empty content (request_id: req_011CiNWH7oxKv9dSavJbGu8N, path: /v1/messages, type: invalid_request_error)",
+      "revisada": "2026-12-26T12:36:27.469Z",
+      "error": "400 messages.0: user messages must have non-empty content (request_id: req_011CiQM8aHsU6aJqdwqz8Ykv, path: /v1/messages, type: invalid_request_error)",
       "ultimas": "21 artículos nuevos, 1 interesantes"
     },
     {
@@ -2226,8 +2372,8 @@
       "tipo": "diaria",
       "estado": "error",
       "creada": "2026-12-18T21:42:24.891Z",
-      "revisada": "2026-12-25T13:15:14.249Z",
-      "error": "400 messages.0: user messages must have non-empty content (request_id: req_011CiNWHBA85xUQAYd6DZfWF, path: /v1/messages, type: invalid_request_error)",
+      "revisada": "2026-12-26T12:36:28.539Z",
+      "error": "400 messages.0: user messages must have non-empty content (request_id: req_011CiQM8eshrvY3TVNDx5qfV, path: /v1/messages, type: invalid_request_error)",
       "ultimas": "18 artículos nuevos, 1 interesantes"
     },
     {
@@ -2237,9 +2383,9 @@
       "tipo": "diaria",
       "estado": "ok",
       "creada": "2026-12-18T21:42:24.891Z",
-      "revisada": "2026-12-25T13:15:50.330Z",
+      "revisada": "2026-12-26T12:37:09.122Z",
       "error": "",
-      "ultimas": "15 artículos nuevos, 2 interesantes"
+      "ultimas": "16 artículos nuevos, 2 interesantes"
     },
     {
       "id": "us36mefd",
@@ -2248,8 +2394,8 @@
       "tipo": "diaria",
       "estado": "error",
       "creada": "2026-12-18T21:42:24.891Z",
-      "revisada": "2026-12-25T13:15:50.689Z",
-      "error": "400 messages.0: user messages must have non-empty content (request_id: req_011CiNWKrmfeGRhSpHsKu6Xx, path: /v1/messages, type: invalid_request_error)",
+      "revisada": "2026-12-26T12:37:09.570Z",
+      "error": "400 messages.0: user messages must have non-empty content (request_id: req_011CiQMBfhtZ1taNeknQ7DaE, path: /v1/messages, type: invalid_request_error)",
       "ultimas": "3 artículos nuevos, 1 interesantes"
     },
     {
@@ -2257,10 +2403,10 @@
       "url": "https://www.defensenews.com/",
       "nombre": "Defense News",
       "tipo": "diaria",
-      "estado": "ok",
+      "estado": "error",
       "creada": "2026-12-18T21:42:24.891Z",
-      "revisada": "2026-12-25T13:15:52.024Z",
-      "error": "",
+      "revisada": "2026-12-26T12:37:09.786Z",
+      "error": "400 messages.0: user messages must have non-empty content (request_id: req_011CiQMBhDRsLo6wMUaEKMmM, path: /v1/messages, type: invalid_request_error)",
       "ultimas": "1 artículos nuevos, 0 interesantes"
     },
     {
@@ -2270,7 +2416,7 @@
       "tipo": "diaria",
       "estado": "ok",
       "creada": "2026-12-18T21:42:24.891Z",
-      "revisada": "2026-12-25T13:15:56.853Z",
+      "revisada": "2026-12-26T12:37:13.392Z",
       "error": "",
       "ultimas": "1 artículos nuevos, 0 interesantes"
     },
@@ -2281,9 +2427,9 @@
       "tipo": "diaria",
       "estado": "ok",
       "creada": "2026-12-18T21:42:24.891Z",
-      "revisada": "2026-12-25T13:16:30.119Z",
+      "revisada": "2026-12-26T12:37:57.750Z",
       "error": "",
-      "ultimas": "20 artículos nuevos, 2 interesantes"
+      "ultimas": "5 artículos nuevos, 2 interesantes"
     },
     {
       "id": "vgh5qiw4",
