@@ -63,7 +63,10 @@ async function api(method, url, body, extra = {}) {
 }
 
 // En el texto de LinkedIn estos caracteres tienen significado especial y hay que escaparlos.
-const escLI = s => String(s || '').replace(/[\\|{}@\[\]()<>#*_~]/g, c => '\\' + c);
+const escLI = s => String(s || '')
+  .replace(/[\\|{}@\[\]()<>#*_~]/g, c => '\\' + c)
+  // los #hashtags se convierten en hashtags de verdad de LinkedIn
+  .replace(/\\#([\p{L}\p{N}_]+)/gu, (m, tag) => `{hashtag|\\#|${tag.replace(/\\_/g, '_')}}`);
 
 async function subirImagen(url) {
   try {
