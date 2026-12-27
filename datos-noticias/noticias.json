@@ -1468,7 +1468,12 @@
       },
       "creada": "2026-12-21T14:31:54.146Z",
       "publicada": "2026-12-24T10:38:38.971Z",
-      "slug": "taiwan-destina-972-millones-de-dolares-a-drones-con-mas-del-80-para"
+      "slug": "taiwan-destina-972-millones-de-dolares-a-drones-con-mas-del-80-para",
+      "linkedin": {
+        "estado": "pendiente",
+        "texto": "Taiwán destina 972 millones de dólares a drones, con más del 80% para sistemas de ataque\n\nLa Oficina de Armamento taiwanesa ha lanzado una convocatoria de drones FPV, lanzabombas, sistemas suicidas y aparatos de vigilancia costera. La mayor partida corresponde a 495 drones kamikaze de corto y medio alcance.",
+        "pedida": "2026-12-27T18:34:15.422Z"
+      }
     },
     {
       "id": "2026-12-21-lockheed-martin-integrara-22-sistemas-de-armas-en-el-cerebro-de-la-def",
