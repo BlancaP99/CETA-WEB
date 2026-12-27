@@ -3,7 +3,7 @@ EN_ES = {
 # --- ingeniería ---
 "AEROSPACE ENGINEERING SERVICES": "SERVICIOS DE INGENIERÍA AEROESPACIAL",
 "AEROSPACE DESIGN & ENGINEERING": "DISEÑO E INGENIERÍA AEROESPACIAL",
-"Approved Design Organization PART-21J (EASA) DOA 21J.635 and Military Design Organization ES.PERAM21/1389/20 for the design and certification of technical upgrades and STCs on board airplanes and helicopters.": "Organización de Diseño aprobada PART-21J (EASA) DOA 21J.635 y Organización de Diseño Militar ES.PERAM21/1389/20 para el diseño y la certificación de modificaciones técnicas y STC a bordo de aviones y helicópteros.",
+"Approved Design Organization PART-21J (EASA) DOA 21J.635 and Military Design Organization ES.PERAM21J/1389/20 for the design and certification of technical upgrades and STCs on board airplanes and helicopters.": "Organización de Diseño aprobada PART-21J (EASA) DOA 21J.635 y Organización de Diseño Militar ES.PERAM21J/1389/20 para el diseño y la certificación de modificaciones técnicas y STC a bordo de aviones y helicópteros.",
 "Design and Certification visual": "Imagen de diseño y certificación",
 "Design and Certification": "Diseño y certificación",
 "Aerospace design & engineering details": "Detalles de diseño e ingeniería aeroespacial",

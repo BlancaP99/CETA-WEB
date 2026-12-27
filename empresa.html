@@ -3,7 +3,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-  <script src="i18n.js?v=e184e6fd"></script>
+  <script src="i18n.js?v=aadc742e"></script>
   <script src="formularios.js?v=2"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Company | CETA</title>
@@ -305,6 +305,11 @@ body {
 .t-cert .full {margin:10px 0 12px;font-size:16px;line-height:1.35;color:#fff}
 .t-cert .ref {margin:0 0 10px;font-size:14px;letter-spacing:.5px;color:#eaf3ff}
 .t-cert .note {margin:0;font-size:14px;line-height:1.55;color:rgba(255,255,255,.85)}
+/* certificado (miniatura) debajo de cada título */
+.cert-doc {display:inline-flex;flex-direction:column;align-items:center;gap:6px;margin-top:14px;color:#eaf3ff;font-size:13px;text-decoration:none}
+.cert-doc img {width:110px;height:auto;border-radius:4px;border:1px solid rgba(255,255,255,.25);background:#fff;box-shadow:0 4px 14px rgba(0,0,0,.3);transition:transform .2s}
+.cert-doc:hover img {transform:scale(1.04)}
+.cert-doc:hover span {text-decoration:underline}
 /* 2026 */
 .t-future {padding:34px 22px 30px;gap:16px}
 .t-future .t-h {
@@ -780,12 +785,14 @@ body {
               <p class="full" lang="en">Design Organisation Approval</p>
               <p class="ref">EASA Part 21J · DOA 21J.635</p>
               <p class="note"><span class="i18n-es" lang="es">Aprobación de organización de diseño civil, según la normativa de la Agencia de la Unión Europea para la Seguridad Aérea (EASA).</span><span class="i18n-en" lang="en">Civil design organisation approval, under the rules of the European Union Aviation Safety Agency (EASA).</span></p>
+              <a class="cert-doc" href="CERTIFICATES/DOA_EASA_21J635.pdf" target="_blank" rel="noopener"><img src="CERTIFICATES/DOA_EASA_21J635.jpg" alt="EASA DOA 21J.635 approval certificate" loading="lazy"><span><span class="i18n-es" lang="es">Ver certificado</span><span class="i18n-en" lang="en">View certificate</span></span></a>
             </div>
             <div class="t-cert">
               <div class="acr">MDOA</div>
               <p class="full" lang="en">Military Design Organisation Approval</p>
-              <p class="ref">PERAM 21J · ES.PERAM21/1389/20</p>
+              <p class="ref">PERAM 21J · ES.PERAM21J/1389/20</p>
               <p class="note"><span class="i18n-es" lang="es">Aprobación de organización de diseño militar, según la Publicación Española de Requisitos de Aeronavegabilidad Militar (PERAM) y la Dirección General de Armamento y Material (DGAM).</span><span class="i18n-en" lang="en">Military design organisation approval, under the Spanish military airworthiness requirements (PERAM) and the Directorate General of Armament and Materiel (DGAM).</span></p>
+              <a class="cert-doc" href="CERTIFICATES/MDOA_PERAM21J_1389.pdf" target="_blank" rel="noopener"><img src="CERTIFICATES/MDOA_PERAM21J_1389.jpg" alt="PERAM 21J military design organisation approval certificate" loading="lazy"><span><span class="i18n-es" lang="es">Ver certificado</span><span class="i18n-en" lang="en">View certificate</span></span></a>
             </div>
           </div>
         </div>
@@ -798,9 +805,7 @@ body {
           <div class="big">2026</div>
         </div>
         <div class="t-body t-future">
-          <h3 class="t-h"><span class="i18n-es" lang="es">El futuro es no tripulado</span><span class="i18n-en" lang="en">The future is unmanned</span></h3>
-          <p class="t-p"><span class="i18n-es" lang="es">Desde 1961 hemos visto cambiar las alas, los motores y los instrumentos. Lo que no cambia es el motivo por el que volamos: ver más lejos y que todos vuelvan a casa.</span><span class="i18n-en" lang="en">Since 1961 we have watched wings, engines and instruments change. What never changes is why we fly: to see further, and to bring everyone home.</span></p>
-          <p class="t-p"><span class="i18n-es" lang="es">Mañana la aeronave volará sola. La responsabilidad, nunca.</span><span class="i18n-en" lang="en">Tomorrow the aircraft will fly alone. Responsibility never will.</span></p>
+          <h3 class="t-h"><span class="i18n-es" lang="es">El futuro de la aviación es no tripulado</span><span class="i18n-en" lang="en">The future of aviation is uncrewed</span></h3>
         </div>
         <div class="t-media">
           <div class="t-photos">
