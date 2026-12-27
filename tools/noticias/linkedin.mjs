@@ -55,7 +55,8 @@ async function api(method, url, body, extra = {}) {
     if (!r.ok) {
       const t = await r.text();
       if (r.status === 401) throw new Error('El token de LinkedIn ha caducado o no es válido: hay que renovarlo (LINKEDIN_TOKEN).');
-      if (r.status === 403) throw new Error('LinkedIn no da permiso para publicar en la página de empresa (revisa que el token tenga w_organization_social y que la cuenta sea administradora de la página).');
+      if (r.status === 403 && url.includes('organizationAcls')) throw new Error('Falta el número de la página de CETA: añade el secreto LINKEDIN_ORG_ID en GitHub (el token no puede buscarlo solo).');
+      if (r.status === 403) throw new Error(`LinkedIn no da permiso para publicar en la página de empresa (revisa que el token tenga w_organization_social y que la cuenta sea administradora de la página). Detalle: ${t.slice(0, 200)}`);
       throw new Error(`LinkedIn respondió ${r.status}: ${t.slice(0, 300)}`);
     }
     return r;
