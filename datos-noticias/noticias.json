@@ -548,7 +548,32 @@
     "http://www.defensa.com/opinion/cumbre-shenzen-versus-yalta",
     "http://www.defensa.com/espana/eurofighter-gobierno-reajusta-hasta-2035-devolucion-4-461-sin",
     "http://www.defensa.com/defensa-naval/intermarine-leonardo-firmaron-acuerdo-para-suministrar-sexto",
-    "http://www.defensa.com/otan-y-europa/alemania-encarga-75-leopard-2-a8-mas-eleva-198-flota-carro-mas"
+    "http://www.defensa.com/otan-y-europa/alemania-encarga-75-leopard-2-a8-mas-eleva-198-flota-carro-mas",
+    "https://www.infodefensa.com/texto-diario/mostrar/6146147/capitan-gendarmeria-francia-gradua-curso-cop-e-intervencion-rural-carabineros-chile",
+    "https://www.infodefensa.com/texto-diario/mostrar/6146146/comando-operaciones-navales-25-anos-planificando-conduciendo-poder-armada-chile",
+    "https://www.infodefensa.com/texto-diario/mostrar/6146145/famae-amplia-2026-capacidades-industriales-nuevos-desarrollos-armamento-sistemas-no-tripulados",
+    "https://www.infodefensa.com/texto-diario/mostrar/6146143/armada-chile-bota-lpd-93-magallanes-moderniza-fragata-lynch-participa-rimpac-pacific-dragon-2026",
+    "https://www.infodefensa.com/texto-diario/mostrar/6145209/fuerzas-armadas-seguridad-argentinas-mantienen-asistencia-crecida-parana",
+    "https://www.infodefensa.com/texto-diario/mostrar/6144519/ejercito-brasileno-ejercito-mexicano-realizan-curso-internacional-ciberdefensa-naciones-amigas-desarrollado-ciudad-mexico",
+    "https://www.infodefensa.com/texto-diario/mostrar/6144516/salvador-realiza-nuevo-relevo-parte-militares-desplegados-haiti",
+    "https://www.infodefensa.com/texto-diario/mostrar/6139625/289-colombia-gobernacion-cauca-entrega-dron-orkid-260-vtol-ejercito-misiones-vigilancia",
+    "https://www.infodefensa.com/texto-diario/mostrar/6139618/centroamerica-apostado-nuevas-adquisiciones-operaciones-extranjero-durante-2026",
+    "https://www.infodefensa.com/texto-diario/mostrar/6146125/saes-invertira-169-millones-cartagena-triplicar-capacidad-industrial-programas-s80-f110",
+    "https://www.infodefensa.com/texto-diario/mostrar/6146050/polonia-denuncia-entrada-dron-ruso-espacio-aereo-desviado-interferencias-ucranianas",
+    "https://www.infodefensa.com/texto-diario/mostrar/6146048/finlandia-no-descarta-ningun-escenario-derribar-misil-ruso-kh-101-penetro-espacio-aereo-mientras-polonia-denuncia-nuevas-incursiones",
+    "https://www.infodefensa.com/texto-diario/mostrar/6145951/k-crusher-nueva-arma-antidron-polonia-interceptor-ultraligero-guiado-ia-alcanza-160-km-h",
+    "https://www.infodefensa.com/texto-diario/mostrar/6145941/pensamiento-magico-estrategico-necesita-espana-agencia-compras-defensa",
+    "https://www.infodefensa.com/texto-diario/mostrar/6143166/nasa-reclama-proteccion-fuerza-espacial-eeuu-futura-base-lunar",
+    "https://www.infodefensa.com/texto-diario/mostrar/6141623/corea-sur-produce-sistema-combate-individual-permite-compartir-cada-soldado-ve-mira-arma",
+    "https://www.infodefensa.com/texto-diario/mostrar/6140458/patria-fabricara-e-integrara-torres-nuevos-vehiculos-combate-cv90-finlandeses-junto-bae-systems",
+    "https://www.army-technology.com/news/rfcore-3d-aesa-radar-south-korea/",
+    "https://www.defensenews.com/news/2026/12/26/us-navy-ship-spotted-off-cuba-as-fears-of-military-strike-mount/",
+    "http://www.defensa.com/espana/casco-ascod-resiste-minas-sin-blindaje-anadido-asi-protege",
+    "http://www.defensa.com/america-latina/juan-ponce-leon-descubrio-florida-ee-uu",
+    "http://www.defensa.com/africa-asia-pacifico/pequena-fuerza-aerea-myanmar-incorpora-modelo-antonov-an-2",
+    "http://www.defensa.com/industria/the-peach-propone-drones-aereos-ultra-bajo-coste-para-usarlos",
+    "http://www.defensa.com/otan-y-europa/defensa-operacional-territorio-frances-gendarmeria-nacional-50",
+    "http://www.defensa.com/espana/sam-am-ap-antes-comprometer-3-400-millones-espana-debe-responder"
   ],
   "items": [
     {
@@ -2308,6 +2333,159 @@
         "de": "fe7d6e7b3259"
       },
       "creada": "2026-12-26T12:37:57.750Z"
+    },
+    {
+      "id": "2026-12-27-el-k-crusher-la-nueva-arma-antidron-de-polonia-un-interceptor-ultralig",
+      "estado": "borrador",
+      "fuente": "Infodefensa",
+      "url": "https://www.infodefensa.com/texto-diario/mostrar/6145951/k-crusher-nueva-arma-antidron-polonia-interceptor-ultraligero-guiado-ia-alcanza-160-km-h",
+      "fechaOriginal": "2026-12-27",
+      "tituloOriginal": "El K-Crusher, la nueva arma antidrón de Polonia: un interceptor ultraligero guiado por IA que alcanza 160 km/h",
+      "imagen": "https://www.infodefensa.com/images/showid/8287677",
+      "titulo": "Polonia contrata 2.000 interceptores antidrón K-Crusher guiados por IA para proteger a sus unidades terrestres",
+      "entradilla": "La Agencia de Armamento polaca ha firmado con Reakto Drone Services un contrato de unos 40 millones de zlotys para adquirir 200 sistemas Mały Łowik, con entregas previstas a partir de 2027.",
+      "cuerpo": [
+        "Polonia ha cerrado un contrato de alrededor de 40 millones de zlotys (unos 9 millones de euros) para dotar a sus Fuerzas Armadas del sistema antidrón Mały Łowik, desarrollado por la empresa nacional Reakto Drone Services. El acuerdo, firmado con la Agencia de Armamento, incluye 200 sistemas que suman en total 2.000 drones interceptores K-Crusher, cuyas primeras entregas están previstas para 2027. El Ministerio de Defensa no ha detallado todavía qué unidades los recibirán ni el calendario de distribución.",
+        "El núcleo del sistema es el K-Crusher, un vehículo aéreo no tripulado de lanzamiento manual, o mediante el dispositivo ADR-15, que incorpora reconocimiento electroóptico de objetivos y guiado autónomo asistido por inteligencia artificial, de modo que el operador no tiene que dirigir manualmente toda la interceptación. Según el secretario de Estado Cezary Tomczyk, cada interceptor pesa menos de un kilogramo, alcanza hasta 160 km/h y carece de cabeza de combate: neutraliza el dron enemigo por colisión física.",
+        "Tomczyk describió el sistema como la última línea de defensa del combatiente individual, pensado para ofrecer protección próxima a las unidades terrestres frente a drones empleados tanto en reconocimiento como en ataque. El concepto se distingue de otras soluciones antidrón basadas en misiles, cañones o interferencias electrónicas.",
+        "Reakto Drone Services forma parte de Reakto P.S.A., con sede en Cracovia, y trabaja en plataformas no tripuladas, sensores y software para defensa, seguridad pública e infraestructuras críticas. El contrato se suma a otras adquisiciones recientes de sistemas no tripulados por parte de Polonia, como los vehículos terrestres Goblin de Macro-System, y refleja la apuesta del país por la industria nacional en sus programas de modernización."
+      ],
+      "relevancia": 4,
+      "motivo": "Contrato relevante de interceptores antidrón ligeros y autónomos en un país OTAN, una tendencia de interés directo para clientes de defensa en España y para el ámbito C-UAS en el que opera CETA.",
+      "en": {
+        "titulo": "Poland orders 2,000 AI-guided K-Crusher counter-drone interceptors to protect its ground units",
+        "entradilla": "The Polish Armament Agency has signed a contract worth around 40 million zlotys with Reakto Drone Services for 200 Mały Łowik systems, with deliveries expected from 2027.",
+        "cuerpo": [
+          "Poland has concluded a contract worth around 40 million zlotys (some 9 million euros) to equip its Armed Forces with the Mały Łowik counter-drone system, developed by domestic company Reakto Drone Services. The agreement, signed with the Armament Agency, covers 200 systems comprising a total of 2,000 K-Crusher interceptor drones, with first deliveries planned for 2027. The Ministry of Defence has not yet specified which units will receive them or the distribution schedule.",
+          "At the heart of the system is the K-Crusher, a hand-launched unmanned aerial vehicle, which can also be launched using the ADR-15 device. It features electro-optical target recognition and autonomous guidance assisted by artificial intelligence, so the operator does not need to steer the whole interception manually. According to Secretary of State Cezary Tomczyk, each interceptor weighs less than one kilogram, reaches speeds of up to 160 km/h and carries no warhead: it neutralises the hostile drone through physical collision.",
+          "Tomczyk described the system as the last line of defence for the individual soldier, intended to provide close protection for ground units against drones used for both reconnaissance and attack. The concept differs from other counter-drone solutions based on missiles, guns or electronic jamming.",
+          "Reakto Drone Services is part of Kraków-based Reakto P.S.A. and works on unmanned platforms, sensors and software for defence, public security and critical infrastructure. The contract adds to other recent Polish acquisitions of unmanned systems, such as Macro-System's Goblin ground vehicles, and reflects the country's commitment to its domestic industry in its modernisation programmes."
+        ],
+        "de": "8408aacc0fce"
+      },
+      "creada": "2026-12-27T12:49:02.425Z"
+    },
+    {
+      "id": "2026-12-27-polonia-denuncia-la-entrada-de-un-dron-ruso-en-su-espacio-aereo-tras-s",
+      "estado": "borrador",
+      "fuente": "Infodefensa",
+      "url": "https://www.infodefensa.com/texto-diario/mostrar/6146050/polonia-denuncia-entrada-dron-ruso-espacio-aereo-desviado-interferencias-ucranianas",
+      "fechaOriginal": "2026-12-27",
+      "tituloOriginal": "Polonia denuncia la entrada de un dron ruso en su espacio aéreo tras ser desviado por las interferencias ucranianas",
+      "imagen": "https://www.infodefensa.com/images/showid/7979925",
+      "titulo": "Polonia denuncia la entrada de un dron ruso desviado, según sus primeras conclusiones, por la guerra electrónica ucraniana",
+      "entradilla": "Un sistema aéreo no tripulado de origen ruso permaneció unos dos minutos y medio en el espacio aéreo polaco el 26 de diciembre y cayó cerca de Mietkie-Kolonia, en el sureste del país, sin causar daños.",
+      "cuerpo": [
+        "El aparato recorrió aproximadamente 20 kilómetros en territorio polaco antes de estrellarse en las proximidades de Mietkie-Kolonia, a unos 13 kilómetros al sur de Hrubieszów. El Mando Operativo de las Fuerzas Armadas polacas situó la incursión a las 18:24 GMT y, según sus primeras conclusiones, la entrada se debió probablemente a las interferencias de los sistemas ucranianos de guerra electrónica. El ministro de Defensa, Władysław Kosiniak-Kamysz, indicó que el dron fue seguido desde el primer momento por los sistemas de vigilancia y que cayó lejos de zonas habitadas, sin daños personales ni materiales.",
+        "Efectivos del Ejército, la Gendarmería Militar y la Policía aseguraron la zona y examinan los restos. Las autoridades no han identificado todavía el modelo, el punto de lanzamiento ni su objetivo, ni han precisado qué sistema de guerra electrónica pudo afectar a su vuelo. El Centro de Seguridad del Gobierno (RCB) envió alertas de amenaza aérea a los móviles de residentes de varias zonas del voivodato de Subcarpacia, incluida Rzeszów, y el Mando Operativo desplegó medios de defensa aérea.",
+        "El episodio ilustra un efecto indirecto de la guerra electrónica en el conflicto: las medidas que Ucrania emplea para degradar la navegación por satélite y los enlaces de los drones rusos pueden desviarlos hacia países vecinos. El incidente coincide con la entrada en el espacio aéreo finlandés, el 23 de diciembre, de un misil de crucero ruso Kh-101 que fue derribado por un F/A-18 Hornet, y sobre cuyo posible desvío involuntario Helsinki no descarta ningún escenario."
+      ],
+      "relevancia": 4,
+      "motivo": "Ilustra el impacto real de la guerra electrónica sobre los UAS y la necesidad de vigilancia y defensa antidrón en el flanco oriental de la OTAN, temas de interés directo para clientes de defensa en España.",
+      "en": {
+        "titulo": "Poland reports incursion by Russian drone that initial findings say was diverted by Ukrainian electronic warfare",
+        "entradilla": "An unmanned aerial system of Russian origin remained in Polish airspace for around two and a half minutes on 26 December and came down near Mietkie-Kolonia, in the south-east of the country, causing no damage.",
+        "cuerpo": [
+          "The aircraft travelled roughly 20 kilometres over Polish territory before crashing near Mietkie-Kolonia, about 13 kilometres south of Hrubieszów. The Operational Command of the Polish Armed Forces placed the incursion at 18:24 GMT and, according to its initial findings, the entry was probably caused by interference from Ukrainian electronic warfare systems. Defence Minister Władysław Kosiniak-Kamysz said the drone had been tracked from the outset by surveillance systems and fell far from inhabited areas, with no injuries or material damage.",
+          "Army, Military Gendarmerie and Police personnel secured the area and are examining the wreckage. The authorities have not yet identified the model, the launch point or its intended target, nor specified which electronic warfare system may have affected its flight. The Government Security Centre (RCB) sent air threat alerts to the mobile phones of residents in several parts of the Subcarpathian Voivodeship, including Rzeszów, and the Operational Command deployed air defence assets.",
+          "The episode illustrates an indirect effect of electronic warfare in the conflict: the measures Ukraine uses to degrade satellite navigation and the links of Russian drones can divert them towards neighbouring countries. The incident coincides with the entry into Finnish airspace on 23 December of a Russian Kh-101 cruise missile, which was shot down by an F/A-18 Hornet and whose possible unintentional diversion Helsinki has not ruled out, while keeping all scenarios open."
+        ],
+        "de": "17b7797aa004"
+      },
+      "creada": "2026-12-27T12:49:15.685Z"
+    },
+    {
+      "id": "2026-12-26-rfcore-to-supply-3d-aesa-radar-for-south-korean",
+      "estado": "borrador",
+      "fuente": "Army Technology",
+      "url": "https://www.army-technology.com/news/rfcore-3d-aesa-radar-south-korea/",
+      "fechaOriginal": "2026-12-26",
+      "tituloOriginal": "RFCORE to supply 3D AESA radar for South Korean",
+      "imagen": "https://www.army-technology.com/wp-content/uploads/sites/3/2026/12/Radar.jpg",
+      "titulo": "RFCORE suministrará su radar 3D AESA antidrones para un programa surcoreano de defensa de fronteras",
+      "entradilla": "La empresa surcoreana RFCORE ha obtenido un contrato para aportar los radares de detección de su sistema 3D AESA a un programa nacional de defensa fronteriza liderado por Hanwha Systems, orientado a contrarrestar pequeños UAV.",
+      "cuerpo": [
+        "RFCORE, desarrollador surcoreano de radares para sistemas contra aeronaves no tripuladas (C-UAS), suministrará su radar propio 3D AESA de detección de drones a un programa nacional de defensa de fronteras dirigido por Hanwha Systems. La compañía aportará los radares de detección principales de un sistema C-UAS integrado concebido para hacer frente a las amenazas de pequeños vehículos aéreos no tripulados.",
+        "Con este contrato, RFCORE entra en el ámbito de la seguridad fronteriza militar, que se suma a sus despliegues civiles en aeropuertos, puertos y centrales eléctricas de Corea del Sur. Según la empresa, el acuerdo refuerza su posición tanto en el mercado civil como en el de defensa del país, y la exigencia operativa derivada de la tensión militar en la península coreana avala la idoneidad de sus equipos para aplicaciones de nivel militar.",
+        "La compañía explica que desarrolla y fabrica sus radares mediante un proceso verticalmente integrado que abarca el diseño de radiofrecuencia, las antenas de barrido electrónico, el procesado de señal y el software del sistema, lo que, a su juicio, le permite controlar las tecnologías clave y sostener una producción a escala con un suministro estable.",
+        "RFCORE prevé además buscar oportunidades en Oriente Medio, Europa, Asia-Pacífico y Norteamérica, en colaboración con contratistas de defensa, integradores de sistemas y proveedores de soluciones de seguridad extranjeros. Fundada en 2000 y con sede en Bundang (Seongnam), la empresa forma parte de Nblr Technology Group y cuenta con unos 190 empleados."
+      ],
+      "relevancia": 3,
+      "motivo": "Noticia del ámbito C-UAS de interés sectorial y con intención de expansión a Europa, aunque no implica a fabricantes representados por CETA ni al mercado español.",
+      "en": {
+        "titulo": "RFCORE to supply its 3D AESA counter-drone radar for a South Korean border defence programme",
+        "entradilla": "South Korean company RFCORE has secured a contract to provide the detection radars of its 3D AESA system for a national border defence programme led by Hanwha Systems, aimed at countering small UAVs.",
+        "cuerpo": [
+          "RFCORE, a South Korean developer of radars for counter-unmanned aircraft systems (C-UAS), will supply its proprietary 3D AESA drone detection radar to a national border defence programme led by Hanwha Systems. The company will provide the core detection radars for an integrated C-UAS system designed to address threats from small unmanned aerial vehicles.",
+          "With this contract, RFCORE moves into the military border security segment, adding to its civilian deployments at airports, seaports and power plants across South Korea. According to the company, the award strengthens its position in both the civil and defence markets in the country, and the operational demands arising from the military standoff on the Korean Peninsula support the suitability of its equipment for defence-grade applications.",
+          "The company explains that it develops and manufactures its radars through a vertically integrated process covering RF design, phased-array antennas, signal processing and system software, which, in its view, gives it control over core technologies and supports scaled production with consistent supply.",
+          "RFCORE also plans to pursue opportunities in the Middle East, Europe, Asia-Pacific and North America, working with overseas defence contractors, system integrators and security solution providers. Founded in 2000 and headquartered in Bundang (Seongnam), the company is part of Nblr Technology Group and has around 190 employees."
+        ],
+        "de": "daa7f595cb1b"
+      },
+      "creada": "2026-12-27T12:49:29.749Z"
+    },
+    {
+      "id": "2026-12-27-drones-aereos-de-carton-y-ultra-bajo-coste-para-ser-usados-como-blanco",
+      "estado": "borrador",
+      "fuente": "Revista Defensa",
+      "url": "http://www.defensa.com/industria/the-peach-propone-drones-aereos-ultra-bajo-coste-para-usarlos",
+      "fechaOriginal": "2026-12-27",
+      "tituloOriginal": "Drones aéreos de cartón y ultra bajo coste para ser usados como blancos y señuelos",
+      "imagen": "https://www.defensa.com/adjuntos/fichero_48281_20261222.jpg",
+      "titulo": "La coreana The Peach propone drones de cartón de muy bajo coste para su uso como blancos y señuelos",
+      "entradilla": "La empresa surcoreana The Peach ofrece la familia PapyDrone, sistemas aéreos no tripulados con fuselaje de cartón prensado de grado aeronáutico, que se entregan en kit y tienen un precio de entre 1.000 y 1.500 dólares por unidad en lotes.",
+      "cuerpo": [
+        "The Peach, compañía de Corea del Sur fundada hace seis años, ha desarrollado una gama de UAS de coste ultra bajo cuyo fuselaje está hecho básicamente de cartón prensado de grado aeronáutico, con posibles refuerzos de madera y cables para accionar las superficies de control. Según Revista Defensa, la empresa plantea estos aparatos como sistemas prácticamente consumibles, orientados sobre todo a funciones de blanco aéreo y señuelo, en un entorno en el que los diseños actuales pueden quedar obsoletos con rapidez. Los drones se suministran en forma de kit para que el usuario los monte, y la compañía ya ha exportado pequeños lotes a potenciales clientes para su evaluación.",
+        "Además de la estructura de materiales anisotrópicos, la oferta integra propulsores comerciales de fácil adquisición, sistemas de control compatibles con diversas interfaces de comunicación y transmisión de vídeo basada en WebRTC visualizable en plataformas GCS. La aviónica de control de vuelo, navegación y procesado de datos de los sensores se concentra en una tarjeta sencilla y ligera.",
+        "El modelo PapyDrone-800, de menos de un kilo de peso, puede llevar una carga de pago de cerca de medio kilo y volar solo o en enjambre. Con un motor de hélice delantero y batería, alcanza unos 110 km/h, ofrece unos 30 minutos de autonomía y una distancia operativa de unos 30 km. Se lanza a mano, se monta en unos treinta minutos, opera con vientos de hasta 15 m/s y está disponible en versión de blanco aéreo y en otra con firma radar aumentada para simular distintas amenazas.",
+        "El PapyDrone-2700, de 1,25 metros de longitud y 2,7 metros de envergadura, pesa 8 kg y requiere catapulta para su lanzamiento. Ofrece misiones de hasta 100 minutos a una velocidad de crucero de unos 60 km/h y puede transportar hasta 3 kg, por lo que The Peach le atribuye potencial para simular objetivos, actuar como señuelo para activar sensores o defensas adversarias e incluso para tareas logísticas."
+      ],
+      "relevancia": 3,
+      "motivo": "Muestra la tendencia hacia blancos y señuelos aéreos consumibles de muy bajo coste, de interés para las Fuerzas Armadas, aunque se trata de un fabricante que CETA no representa.",
+      "en": {
+        "titulo": "South Korea's The Peach offers ultra-low-cost cardboard drones for use as targets and decoys",
+        "entradilla": "South Korean company The Peach offers the PapyDrone family, unmanned aerial systems with airframes made of aviation-grade pressed cardboard, supplied as kits and priced at between 1,000 and 1,500 dollars per unit when bought in batches.",
+        "cuerpo": [
+          "The Peach, a South Korean company founded six years ago, has developed a range of ultra-low-cost UAS whose airframes are made essentially of aviation-grade pressed cardboard, with optional wooden reinforcements and cables to actuate the control surfaces. According to Revista Defensa, the company sees these aircraft as practically expendable systems, aimed mainly at aerial target and decoy roles, in an environment where current designs may quickly become obsolete. The drones are supplied as kits for the user to assemble, and the company has already exported small batches to potential customers for evaluation.",
+          "Alongside the anisotropic structural materials, the offering incorporates readily available commercial propulsion units, control systems compatible with a variety of communication interfaces and WebRTC-based video transmission that can be viewed on GCS platforms. The avionics for flight control, navigation and sensor data processing are housed on a simple, lightweight board.",
+          "The PapyDrone-800, weighing under a kilogram, can carry a payload of around half a kilo and fly alone or in swarms. Powered by a front-mounted propeller motor and a battery, it reaches around 110 km/h, offers roughly 30 minutes of endurance and an operating range of about 30 km. It is hand-launched, can be assembled in around thirty minutes, operates in winds of up to 15 m/s and is available in an aerial target version and another with an enhanced radar signature to simulate different threats.",
+          "The PapyDrone-2700, 1.25 metres long with a 2.7-metre wingspan, weighs 8 kg and requires a catapult for launch. It offers missions of up to 100 minutes at a cruising speed of around 60 km/h and can carry up to 3 kg, which is why The Peach sees potential for it in simulating targets, acting as a decoy to trigger enemy sensors or defences, and even in logistics tasks."
+        ],
+        "de": "0e3218850b25"
+      },
+      "creada": "2026-12-27T12:50:00.624Z"
+    },
+    {
+      "id": "2026-12-26-sam-am-ap-antes-de-comprometer-3-400-millones-espana-debe-responder-a",
+      "estado": "borrador",
+      "fuente": "Revista Defensa",
+      "url": "http://www.defensa.com/espana/sam-am-ap-antes-comprometer-3-400-millones-espana-debe-responder",
+      "fechaOriginal": "2026-12-26",
+      "tituloOriginal": "SAM AM/AP: antes de comprometer 3.400 millones, España debe responder a una pregunta",
+      "imagen": "https://www.defensa.com/adjuntos/fichero_48268_20261222.jpg",
+      "titulo": "Revista Defensa pide comparar alternativas antes de comprometer 3.400 millones en el programa SAM AM/AP",
+      "entradilla": "Un artículo de opinión publicado en Revista Defensa plantea que el próximo Gobierno debería disponer de una evaluación comparativa del programa SAM AM/AP, destinado a sustituir al sistema Hawk del Ejército de Tierra, antes de que la inversión sea irreversible.",
+      "cuerpo": [
+        "El Consejo de Ministros autorizó el 10 de noviembre un contrato de 3.396.694.214,88 euros, repartido en diez anualidades, para el programa SAM AM/AP, que debe dotar al Ejército de Tierra de una nueva capacidad de defensa aérea de altas prestaciones en sustitución del veterano Hawk. El autor sostiene que no se trata de retrasar una capacidad urgente, sino de asegurar que España obtiene la máxima capacidad militar, logística e industrial por ese importe.",
+        "Como referencia, el texto menciona el IRIS-T SLM de Diehl Defence, una de las alternativas consideradas, ya producido en serie y probado en combate. Cita que Eslovenia adjudicó un sistema completo por 146,82 millones de euros y que Bulgaria ha manejado cifras cercanas a 180 millones por unidad de fuego, aunque reconoce que esos contratos no son directamente trasladables al caso español. A su juicio, la diferencia de coste debería explicarse identificando qué elementos adicionales financia, como radares nacionales, mando y control, transferencia tecnológica o sostenimiento.",
+        "El artículo subraya además que el Ejército del Aire y del Espacio ya emplea el misil IRIS-T en sus EF-18 y Eurofighter, que el 6 de octubre de 2026 se autorizaron 104,3 millones de euros adicionales para adquirir y modernizar estos misiles y que España participa con Alemania, Suecia e Italia en el desarrollo del IRIS-T Block II. Según el autor, la propuesta industrial de Diehl Defence, que contempla capacidades locales de ensamblaje, ensayo, reparación y sostenimiento, podría servir a toda la familia IRIS-T, mientras que incorporar otra familia de misiles supondría una segunda cadena logística.",
+        "Dado que España acaba de celebrar elecciones generales y la investidura se prevé para enero, el artículo considera que la nueva Administración debería poder revisar la decisión con respuestas claras sobre coste, número de sistemas y misiles, calendario, riesgo técnico, coste de ciclo de vida y sinergias con los sistemas en servicio."
+      ],
+      "relevancia": 2,
+      "motivo": "Es un artículo de opinión sobre un gran programa español de defensa aérea, de interés general para el sector, pero sin relación con los sistemas no tripulados ni con los fabricantes que representa CETA.",
+      "en": {
+        "titulo": "Revista Defensa calls for a comparison of alternatives before committing €3.4bn to the SAM AM/AP programme",
+        "entradilla": "An opinion piece published in Revista Defensa argues that the next Spanish Government should have a comparative assessment of the SAM AM/AP programme, intended to replace the Spanish Army's Hawk system, before the investment becomes irreversible.",
+        "cuerpo": [
+          "On 10 November the Council of Ministers authorised a contract worth €3,396,694,214.88, spread over ten annual instalments, for the SAM AM/AP programme, which is to provide the Spanish Army with a new high-performance air defence capability to replace the ageing Hawk. The author maintains that the aim is not to delay an urgently needed capability, but to ensure that Spain obtains the greatest possible military, logistical and industrial capability for that sum.",
+          "As a reference, the article cites Diehl Defence's IRIS-T SLM, one of the alternatives considered, which is already in series production and combat-proven. It notes that Slovenia awarded a complete system for €146.82 million and that Bulgaria has discussed figures of around €180 million per fire unit, while acknowledging that these contracts cannot be applied directly to the Spanish case. In the author's view, the cost difference should be explained by identifying the additional elements it funds, such as national radars, command and control, technology transfer or sustainment.",
+          "The article also highlights that the Spanish Air and Space Force already uses the IRIS-T missile on its EF-18 and Eurofighter aircraft, that a further €104.3 million was authorised on 6 October 2026 to acquire and modernise these missiles, and that Spain is taking part with Germany, Sweden and Italy in the development of IRIS-T Block II. According to the author, Diehl Defence's industrial proposal, which includes local assembly, testing, repair and sustainment capabilities, could serve the whole IRIS-T family, whereas introducing a different missile family would mean a second logistics chain.",
+          "Given that Spain has just held a general election and the investiture is expected in January, the article argues that the new Administration should be able to review the decision with clear answers on cost, the number of systems and missiles, timescales, technical risk, life-cycle cost and synergies with systems already in service."
+        ],
+        "de": "ed687775af90"
+      },
+      "creada": "2026-12-27T12:50:19.270Z"
     }
   ],
   "fuentes": [
@@ -2350,8 +2528,8 @@
       "tipo": "diaria",
       "estado": "error",
       "creada": "2026-12-18T21:42:24.891Z",
-      "revisada": "2026-12-26T12:36:27.208Z",
-      "error": "400 messages.0: user messages must have non-empty content (request_id: req_011CiQM8Z6w9hcbTzpQXBAue, path: /v1/messages, type: invalid_request_error)",
+      "revisada": "2026-12-27T12:48:44.766Z",
+      "error": "400 messages.0: user messages must have non-empty content (request_id: req_011CiSFsqPyk2APsbaFfjYJf, path: /v1/messages, type: invalid_request_error)",
       "ultimas": "10 artículos nuevos, 1 interesantes"
     },
     {
@@ -2361,8 +2539,8 @@
       "tipo": "diaria",
       "estado": "error",
       "creada": "2026-12-18T21:42:24.891Z",
-      "revisada": "2026-12-26T12:36:27.469Z",
-      "error": "400 messages.0: user messages must have non-empty content (request_id: req_011CiQM8aHsU6aJqdwqz8Ykv, path: /v1/messages, type: invalid_request_error)",
+      "revisada": "2026-12-27T12:48:45.043Z",
+      "error": "400 messages.0: user messages must have non-empty content (request_id: req_011CiSFsrnpQ2vw12XY6r24i, path: /v1/messages, type: invalid_request_error)",
       "ultimas": "21 artículos nuevos, 1 interesantes"
     },
     {
@@ -2372,8 +2550,8 @@
       "tipo": "diaria",
       "estado": "error",
       "creada": "2026-12-18T21:42:24.891Z",
-      "revisada": "2026-12-26T12:36:28.539Z",
-      "error": "400 messages.0: user messages must have non-empty content (request_id: req_011CiQM8eshrvY3TVNDx5qfV, path: /v1/messages, type: invalid_request_error)",
+      "revisada": "2026-12-27T12:48:45.987Z",
+      "error": "400 messages.0: user messages must have non-empty content (request_id: req_011CiSFsvqehDfNtHF3JtdvS, path: /v1/messages, type: invalid_request_error)",
       "ultimas": "18 artículos nuevos, 1 interesantes"
     },
     {
@@ -2383,30 +2561,30 @@
       "tipo": "diaria",
       "estado": "ok",
       "creada": "2026-12-18T21:42:24.891Z",
-      "revisada": "2026-12-26T12:37:09.122Z",
+      "revisada": "2026-12-27T12:49:15.685Z",
       "error": "",
-      "ultimas": "16 artículos nuevos, 2 interesantes"
+      "ultimas": "17 artículos nuevos, 2 interesantes"
     },
     {
       "id": "us36mefd",
       "url": "https://www.army-technology.com/",
       "nombre": "Army Technology",
       "tipo": "diaria",
-      "estado": "error",
+      "estado": "ok",
       "creada": "2026-12-18T21:42:24.891Z",
-      "revisada": "2026-12-26T12:37:09.570Z",
-      "error": "400 messages.0: user messages must have non-empty content (request_id: req_011CiQMBfhtZ1taNeknQ7DaE, path: /v1/messages, type: invalid_request_error)",
-      "ultimas": "3 artículos nuevos, 1 interesantes"
+      "revisada": "2026-12-27T12:49:29.749Z",
+      "error": "",
+      "ultimas": "1 artículos nuevos, 1 interesantes"
     },
     {
       "id": "jqc7n4mx",
       "url": "https://www.defensenews.com/",
       "nombre": "Defense News",
       "tipo": "diaria",
-      "estado": "error",
+      "estado": "ok",
       "creada": "2026-12-18T21:42:24.891Z",
-      "revisada": "2026-12-26T12:37:09.786Z",
-      "error": "400 messages.0: user messages must have non-empty content (request_id: req_011CiQMBhDRsLo6wMUaEKMmM, path: /v1/messages, type: invalid_request_error)",
+      "revisada": "2026-12-27T12:49:31.434Z",
+      "error": "",
       "ultimas": "1 artículos nuevos, 0 interesantes"
     },
     {
@@ -2414,10 +2592,10 @@
       "url": "https://www.ejercitos.org/",
       "nombre": "Revista Ejércitos",
       "tipo": "diaria",
-      "estado": "ok",
+      "estado": "error",
       "creada": "2026-12-18T21:42:24.891Z",
-      "revisada": "2026-12-26T12:37:13.392Z",
-      "error": "",
+      "revisada": "2026-12-27T12:49:34.250Z",
+      "error": "400 messages.0: user messages must have non-empty content (request_id: req_011CiSFwVAfu5QwmnjWV9PgA, path: /v1/messages, type: invalid_request_error)",
       "ultimas": "1 artículos nuevos, 0 interesantes"
     },
     {
@@ -2427,9 +2605,9 @@
       "tipo": "diaria",
       "estado": "ok",
       "creada": "2026-12-18T21:42:24.891Z",
-      "revisada": "2026-12-26T12:37:57.750Z",
+      "revisada": "2026-12-27T12:50:19.270Z",
       "error": "",
-      "ultimas": "5 artículos nuevos, 2 interesantes"
+      "ultimas": "6 artículos nuevos, 2 interesantes"
     },
     {
       "id": "vgh5qiw4",
