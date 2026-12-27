@@ -3,7 +3,7 @@
 //
 // Necesita estos secretos en GitHub (Settings → Secrets and variables → Actions):
 //   LINKEDIN_TOKEN    token de acceso con permiso w_organization_social
-//   LINKEDIN_ORG_ID   número de la página de empresa (el de linkedin.com/company/<número>/admin)
+//   LINKEDIN_ORG_ID   (opcional) número de la página de empresa; si falta, se usa la página que administra la cuenta del token
 // Opcionales, para renovar el token solo: LINKEDIN_REFRESH_TOKEN, LINKEDIN_CLIENT_ID, LINKEDIN_CLIENT_SECRET
 //
 // Uso: node linkedin.mjs --cambios <archivo>   (los cambios se aplican luego con aplicar.mjs)
@@ -25,7 +25,7 @@ const cambios = { items: {} };
 const fin = () => { fs.writeFileSync(CAMBIOS, JSON.stringify(cambios, null, 1)); };
 if (!pendientes.length) { console.log('LinkedIn: nada pendiente'); fin(); process.exit(0); }
 
-const ORG = (process.env.LINKEDIN_ORG_ID || '').replace(/\D/g, '');
+let ORG = (process.env.LINKEDIN_ORG_ID || '').replace(/\D/g, '');
 let TOKEN = process.env.LINKEDIN_TOKEN || '';
 // Versión de la API de LinkedIn: la de hace dos meses (LinkedIn mantiene cada versión un año).
 const d = new Date(); d.setMonth(d.getMonth() - 2);
@@ -77,9 +77,20 @@ async function subirImagen(url) {
   } catch (e) { console.error('  imagen:', e.message); return ''; }
 }
 
+// Si no se ha indicado el número de la página, se busca la página de empresa que administra la cuenta del token.
+async function buscarPagina() {
+  const r = await api('GET', 'https://api.linkedin.com/rest/organizationAcls?q=roleAssignee&role=ADMINISTRATOR&state=APPROVED');
+  const ids = ((await r.json()).elements || []).map(e => String(e.organization || '').replace(/\D/g, '')).filter(Boolean);
+  console.log(`  Páginas que administra la cuenta del token: ${ids.join(', ') || 'ninguna'}`);
+  if (!ids.length) throw new Error('La cuenta de LinkedIn con la que se generó el token no es administradora de ninguna página de empresa.');
+  if (ids.length > 1) throw new Error(`La cuenta administra varias páginas (${ids.join(', ')}): pon el número de la de CETA en el secreto LINKEDIN_ORG_ID.`);
+  return ids[0];
+}
+
 for (const n of pendientes) {
   try {
-    if (!TOKEN || !ORG) throw new Error('LinkedIn todavía no está conectado (faltan LINKEDIN_TOKEN y LINKEDIN_ORG_ID en GitHub).');
+    if (!TOKEN) throw new Error('LinkedIn todavía no está conectado (falta LINKEDIN_TOKEN en GitHub).');
+    if (!ORG) ORG = await buscarPagina();
     const enlace = `https://${DOMINIO}/noticia-${n.slug || n.id}.html`;
     const texto = n.linkedin.texto?.trim() || `${n.titulo}\n\n${n.entradilla}`;
     const thumb = n.imagen ? await subirImagen(n.imagen) : '';
