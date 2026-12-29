@@ -1553,11 +1553,9 @@
       "publicada": "2026-12-24T10:38:38.971Z",
       "slug": "taiwan-destina-972-millones-de-dolares-a-drones-con-mas-del-80-para",
       "linkedin": {
-        "estado": "error",
+        "estado": "pendiente",
         "texto": "Taiwán destina 972 millones de dólares a drones, con más del 80% para sistemas de ataque\n\nLa Oficina de Armamento taiwanesa ha lanzado una convocatoria de drones FPV, lanzabombas, sistemas suicidas y aparatos de vigilancia costera. La mayor partida corresponde a 495 drones kamikaze de corto y medio alcance.",
-        "pedida": "2026-12-27T18:34:15.422Z",
-        "error": "LinkedIn no da permiso para publicar en la página de empresa (revisa que el token tenga w_organization_social y que la cuenta sea administradora de la página).",
-        "fecha": "2026-12-27T18:34:14.232Z"
+        "pedida": "2026-12-29T18:16:04.218Z"
       }
     },
     {
