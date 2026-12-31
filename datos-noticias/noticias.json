@@ -695,7 +695,42 @@
     "http://www.defensa.com/otan-y-europa/turquia-reanudara-produccion-helicoptero-t-70-black-hawk-tras",
     "http://www.defensa.com/defensa-naval/corea-sur-inicia-trabajos-para-dotarse-submarino-nuclear-ee-uu",
     "http://www.defensa.com/otan-y-europa/estados-unidos-reactiva-394-escuadron-bombarderos-para-poder-b",
-    "http://www.defensa.com/defensa-naval/dinamarca-dotara-dos-embarcaciones-operaciones-especiales-firma"
+    "http://www.defensa.com/defensa-naval/dinamarca-dotara-dos-embarcaciones-operaciones-especiales-firma",
+    "https://www.infodefensa.com/texto-diario/mostrar/6150695/ano-2026-diez-noticias-chile",
+    "https://www.infodefensa.com/texto-diario/mostrar/6150616/ejercito-chile-releva-infanteria-marina-cuatro-anos-despliegue-macrozona-sur",
+    "https://www.infodefensa.com/texto-diario/mostrar/6150549/chile-avanza-2026-construccion-buques-multiproposito-astilleros-extranjeros-presentan-opciones-fragatas",
+    "https://www.infodefensa.com/texto-diario/mostrar/6150535/chile-espana-amplian-cooperacion-militar-naval-e-industrial-durante-2026",
+    "https://www.infodefensa.com/texto-diario/mostrar/6150232/venezuela-2026-incursion-militar-3-enero-definio-agenda-ano",
+    "https://www.infodefensa.com/texto-diario/mostrar/6149040/ataque-rico-contra-pobre-caribe",
+    "https://www.infodefensa.com/texto-diario/mostrar/6148941/ataque-do-rico-contra-pobre",
+    "https://www.infodefensa.com/texto-diario/mostrar/6148907/argentina-recibe-415-millones-litros-combustible-ypf-campana-antartica",
+    "https://www.infodefensa.com/texto-diario/mostrar/6148676/296-ecuador-armada-ecuador-reincorpora-unsuper-king-air-350para-evacuaciones-aeromedicas-desde-galapagos",
+    "https://www.infodefensa.com/texto-diario/mostrar/6147367/buque-apoyo-logistico-bal-c-arriba-guatemala-mantenimiento-colombia",
+    "https://www.infodefensa.com/texto-diario/mostrar/6150618/informe-cia-concluye-drones-cubanos-no-podian-alcanzar-territorio-continental-estados-unidos-como-aseguro-trump",
+    "https://www.infodefensa.com/texto-diario/mostrar/6150594/royal-navy-no-descarta-sabotaje-grave-inundacion-nueva-fragata-hms-glasgow-podria-retrasar-hasta-ano-entrada-servicio",
+    "https://www.infodefensa.com/texto-diario/mostrar/6150537/royal-navy-invierte-40-millones-euros-modernizar-base-naval-gibraltar",
+    "https://www.infodefensa.com/texto-diario/mostrar/6150345/espana-asume-mando-cazaminas-otan-mediterraneo",
+    "https://www.infodefensa.com/texto-diario/mostrar/6150271/cuba-ahora",
+    "https://www.infodefensa.com/texto-diario/mostrar/6150264/desconocida-unidad-logistica-ejercito-aire-espacio-27000-metros-cuadrados-laboratorio-16-millones-articulos",
+    "https://www.infodefensa.com/texto-diario/mostrar/6149168/jose-rosell-ceo-s2-grupo-ciberespacio-necesitamos-soberanos-no-depender-otras-naciones",
+    "https://www.infodefensa.com/texto-diario/mostrar/6149052/italia-francia-reino-unido-refuerzan-defensa-antiaerea-buques-nuevas-pruebas-misiles",
+    "https://www.army-technology.com/news/finland-drones-radar-acquisition/",
+    "https://www.defensenews.com/global/2026/12/30/us-strike-on-cuba-gives-russia-justification-for-war-in-ukraine-former-us-ambassador-says/",
+    "https://www.defensenews.com/industry/techwatch/2026/12/30/socom-marines-get-autonomous-drone-killer-that-can-take-out-shaheds/",
+    "https://www.defensenews.com/industry/techwatch/2026/12/30/us-army-accepts-first-m1e3-abrams-prototype/",
+    "https://www.ejercitos.org/los-deberes-del-proximo-ministro-de-defensa/",
+    "https://www.ejercitos.org/guerra-de-ucrania-dia-1771-comienza-la-segunda-tregua/",
+    "http://www.defensa.com/opinion/cuba-principio-final-hegemonia-norteamericana",
+    "http://www.defensa.com/venezuela/armada-venezuela-reincorpora-servicio-remolcador-altura-ab-tras",
+    "http://www.defensa.com/chile/chile-marca-distancia-ataque-cuba-no-suscribe-declaracion-escudo",
+    "http://www.defensa.com/chile/armada-chile-desafios-2027-entre-llegada-nuevos-aviones-no",
+    "http://www.defensa.com/ecuador/beechcraft-king-air-350i-fuerza-aerea-ecuatoriana-estrella-deja",
+    "http://www.defensa.com/opinion/europa-del-rearme-la-seguridad",
+    "http://www.defensa.com/espana/obus-autopropulsado-autonomo-k9a3-evolucion-k9a2-escogido-espana",
+    "http://www.defensa.com/africa-asia-pacifico/banglades-dotara-seis-helicopteros-ataque-t129-atak-turkish",
+    "http://www.defensa.com/chile/ejercito-asume-resguardo-militar-arauco-biobio-tras-mas-cuatro",
+    "http://www.defensa.com/chile/fuerza-aerea-chile-gradua-nuevos-pilotos-guerra-curso-panteras",
+    "http://www.defensa.com/africa-asia-pacifico/china-apuesta-helicoptero-z-8d-para-impulsar-capacidades-navales"
   ],
   "items": [
     {
@@ -3166,6 +3201,161 @@
         "de": "fd0ea4fe4288"
       },
       "creada": "2026-12-30T13:50:39.072Z"
+    },
+    {
+      "id": "2026-12-31-un-informe-de-la-cia-concluye-que-los-drones-cubanos-no-podian-alcanza",
+      "estado": "borrador",
+      "fuente": "Infodefensa",
+      "url": "https://www.infodefensa.com/texto-diario/mostrar/6150618/informe-cia-concluye-drones-cubanos-no-podian-alcanzar-territorio-continental-estados-unidos-como-aseguro-trump",
+      "fechaOriginal": "2026-12-31",
+      "tituloOriginal": "Un informe de la CIA concluye que los drones cubanos no podían alcanzar territorio continental de Estados Unidos, como aseguró Trump",
+      "imagen": "https://www.infodefensa.com/images/showid/8288685",
+      "titulo": "Un informe de la CIA concluye que los drones cubanos no tenían alcance para llegar a territorio continental de EE. UU.",
+      "entradilla": "Según fuentes citadas por CNN, una evaluación de la CIA determina que Cuba no había desarrollado drones de largo alcance capaces de alcanzar Estados Unidos, lo que contradice los argumentos esgrimidos por el presidente Trump para justificar los ataques contra instalaciones en La Habana.",
+      "cuerpo": [
+        "La Agencia Central de Inteligencia (CIA) habría concluido, tras un análisis elaborado durante los dos últimos meses, que los drones de fabricación cubana carecían de la autonomía y las prestaciones necesarias para atacar el territorio continental estadounidense. La información fue adelantada por CNN el 30 de diciembre a partir de tres fuentes conocedoras de los informes, y dos funcionarios estadounidenses la confirmaron también a CBS News. Ni la CIA ni la Casa Blanca han hecho comentarios al respecto.",
+        "La evaluación no niega que Cuba estuviera ampliando su capacidad de fabricación de drones ni que contara con algunos sistemas de origen extranjero, pero señala que estaban concebidos principalmente para la defensa de la isla ante una posible incursión estadounidense. Según las mismas fuentes, Rusia habría enviado anteriormente algunos drones de ataque, mientras que la ayuda china se limitaría sobre todo a componentes comerciales y, posiblemente, a cierto conocimiento técnico; la implicación de Irán no está aclarada. Reuters informó además de que las agencias de inteligencia tampoco han hallado pruebas de un programa de misiles cubano capaz de alcanzar Estados Unidos.",
+        "Expertos consultados por Reuters indicaron que los aparatos mostrados en las imágenes difundidas por la Administración estadounidense presentan una construcción rudimentaria, con componentes comerciales en buena parte de origen chino, y no son comparables a los drones iraníes Shahed, por lo que tendrían limitaciones de autonomía, velocidad y carga explosiva. No obstante, advirtieron de que esas imágenes podrían no reflejar la totalidad de los medios disponibles en la isla.",
+        "Trump había presentado el programa cubano como una amenaza directa para Estados Unidos, argumento respaldado por el embajador ante Naciones Unidas, Mike Waltz. Sin embargo, la Administración no ha detallado qué pruebas motivaron los ataques, y legisladores demócratas como el congresista Jim Himes y el senador Mark Warner han cuestionado la existencia de una amenaza inminente. El Gobierno cubano, por su parte, niega que sus programas militares estuvieran dirigidos contra Estados Unidos."
+      ],
+      "relevancia": 2,
+      "motivo": "Noticia de carácter principalmente geopolítico sobre capacidades de drones de Cuba, sin relación directa con el mercado español ni con los fabricantes que representa CETA, aunque ilustra el papel de los UAS en las evaluaciones de amenaza.",
+      "en": {
+        "titulo": "CIA assessment concludes Cuban drones lacked the range to reach the continental United States",
+        "entradilla": "According to sources cited by CNN, a CIA assessment finds that Cuba had not developed long-range drones capable of reaching the United States, contradicting the case made by President Trump to justify strikes on facilities in Havana.",
+        "cuerpo": [
+          "Following an analysis carried out over the past two months, the Central Intelligence Agency (CIA) is reported to have concluded that Cuban-built drones lacked the endurance and performance needed to strike the continental United States. The story was first reported by CNN on 30 December, citing three sources familiar with the intelligence, and two US officials also confirmed it to CBS News. Neither the CIA nor the White House has commented.",
+          "The assessment does not dispute that Cuba was expanding its drone manufacturing capacity or that it had some foreign-sourced systems, but indicates that these were mainly intended to defend the island against a possible US incursion. According to the same sources, Russia had previously sent some attack drones, while Chinese assistance was largely limited to commercial components and possibly some technical know-how; Iran's involvement remains unclear. Reuters also reported that US intelligence agencies have found no evidence of a Cuban missile programme capable of reaching the United States.",
+          "Experts consulted by Reuters said the aircraft shown in images released by the US Administration appear rudimentary in construction, using commercial components largely of Chinese origin, and are not comparable to Iranian Shahed drones, suggesting limitations in endurance, speed and explosive payload. They cautioned, however, that the images may not represent the full range of assets available on the island.",
+          "Trump had portrayed the Cuban programme as a direct threat to the United States, a position backed by the US Ambassador to the United Nations, Mike Waltz. However, the Administration has not set out the evidence behind the strikes, and Democratic lawmakers such as Congressman Jim Himes and Senator Mark Warner have questioned whether there was an imminent threat. The Cuban Government, for its part, denies that its military programmes were aimed at the United States."
+        ],
+        "de": "b8c10946afaa"
+      },
+      "creada": "2026-12-31T14:00:42.784Z"
+    },
+    {
+      "id": "2026-12-31-italia-francia-y-reino-unido-refuerzan-la-defensa-antiaerea-de-sus-buq",
+      "estado": "borrador",
+      "fuente": "Infodefensa",
+      "url": "https://www.infodefensa.com/texto-diario/mostrar/6149052/italia-francia-reino-unido-refuerzan-defensa-antiaerea-buques-nuevas-pruebas-misiles",
+      "fechaOriginal": "2026-12-31",
+      "tituloOriginal": "Italia, Francia y Reino Unido refuerzan la defensa antiaérea de sus buques con nuevas pruebas de misiles",
+      "imagen": "https://www.infodefensa.com/images/showid/8291434",
+      "titulo": "Italia, Francia y Reino Unido prueban sus misiles antiaéreos embarcados Aster y Sea Ceptor",
+      "entradilla": "Las marinas de los tres países han realizado entre noviembre y diciembre lanzamientos de misiles Aster y Sea Ceptor desde tres buques de combate para verificar sus capacidades de defensa aérea frente a amenazas cada vez más variadas.",
+      "cuerpo": [
+        "La prueba más destacada la protagonizó el buque italiano Giovanni delle Bande Nere, de la clase Thaon di Revel, que interceptó un blanco balístico con dos misiles Aster lanzados en rápida sucesión. El ejercicio permitió comprobar la cadena de detección, seguimiento y enfrentamiento con el radar Dual Band de Leonardo, el sistema de combate SADOC y el sistema SAAM-ESD. La Marina Militare no ha confirmado el tipo de blanco ni la variante exacta del misil, aunque la prueba se ha vinculado a la familia Aster 30.",
+        "En Francia, la fragata FREMM Languedoc disparó un misil Aster 15 el 1 de diciembre frente a la costa de Var, en un ejercicio de adiestramiento confirmado por el Ministerio de las Fuerzas Armadas y apoyado por la DGA. Este buque ya empleó misiles de esta familia en diciembre de 2023 en el mar Rojo, cuando interceptó dos drones lanzados desde Yemen.",
+        "Por su parte, la Royal Navy anunció el 11 de diciembre que la fragata Type 23 HMS St Albans había efectuado su primer lanzamiento del sistema Sea Ceptor, basado en el misil CAMM de MBDA, durante su despliegue en el Atlántico Norte, el Ártico y el norte de Europa. El sistema ya está en servicio en otras unidades británicas.",
+        "Según Infodefensa, las tres pruebas reflejan la prioridad que las marinas europeas otorgan a la defensa aérea embarcada, a la luz de la experiencia en el mar Rojo y el mar Negro, donde drones y misiles han obligado a revisar procedimientos, la gestión de interceptores y su integración con los medios de vigilancia y alerta temprana."
+      ],
+      "relevancia": 2,
+      "motivo": "Noticia de defensa antiaérea naval europea sin relación directa con los sistemas no tripulados que comercializa CETA, aunque menciona la amenaza de los drones.",
+      "en": {
+        "titulo": "Italy, France and the UK test their Aster and Sea Ceptor shipborne air defence missiles",
+        "entradilla": "The navies of the three countries carried out launches of Aster and Sea Ceptor missiles from three combat vessels between November and December to verify their air defence capabilities against increasingly varied threats.",
+        "cuerpo": [
+          "The most notable test was carried out by the Italian vessel Giovanni delle Bande Nere, of the Thaon di Revel class, which intercepted a ballistic target with two Aster missiles fired in quick succession. The exercise verified the detection, tracking and engagement chain using Leonardo's Dual Band radar, the SADOC combat management system and the SAAM-ESD system. The Marina Militare has not confirmed the type of target or the exact missile variant, although the test has been linked to the Aster 30 family.",
+          "In France, the FREMM frigate Languedoc fired an Aster 15 missile on 1 December off the coast of Var, in a training exercise confirmed by the Ministry of the Armed Forces and supported by the DGA. The ship had already used missiles from this family in December 2023 in the Red Sea, when it intercepted two drones launched from Yemen.",
+          "Meanwhile, the Royal Navy announced on 11 December that the Type 23 frigate HMS St Albans had carried out its first launch of the Sea Ceptor system, based on MBDA's CAMM missile, during its deployment in the North Atlantic, the Arctic and northern Europe. The system is already in service on other British units.",
+          "According to Infodefensa, the three tests reflect the priority European navies place on shipborne air defence, in light of experience in the Red Sea and the Black Sea, where drones and missiles have forced a review of procedures, interceptor management and integration with surveillance and early warning assets."
+        ],
+        "de": "810613ae4baa"
+      },
+      "creada": "2026-12-31T14:00:56.187Z"
+    },
+    {
+      "id": "2026-12-30-finland-approves-85-radar-deal-after-russian-missile-airspace-breach",
+      "estado": "borrador",
+      "fuente": "Army Technology",
+      "url": "https://www.army-technology.com/news/finland-drones-radar-acquisition/",
+      "fechaOriginal": "2026-12-30",
+      "tituloOriginal": "Finland approves $85 radar deal after Russian missile airspace breach",
+      "imagen": "https://www.army-technology.com/wp-content/uploads/sites/3/2026/12/Finland-radar.jpg",
+      "titulo": "Finlandia aprueba la compra de radares antidrones a Robin Radar Systems por unos 80 millones de euros",
+      "entradilla": "El Ministerio de Defensa finlandés ha autorizado la adquisición de un sistema de radar contra drones de la empresa neerlandesa Robin Radar Systems, días después de derribar un misil de crucero ruso armado que penetró en su espacio aéreo.",
+      "cuerpo": [
+        "Finlandia ha dado luz verde a la adquisición de un sistema de radar contra drones por un importe aproximado de 80 millones de euros (unos 85 millones de dólares), suministrado por la compañía neerlandesa Robin Radar Systems. Según comunicó el Ministerio de Defensa el 29 de diciembre, la compra se enmarca en el programa de desarrollo del sistema de combate de defensa aérea del país y busca reforzar su capacidad para detectar y contrarrestar vehículos aéreos no tripulados.",
+        "El Gobierno finlandés no ha revelado el modelo ni sus especificaciones técnicas, aunque Army Technology apunta a que probablemente se trate del radar IRIS, el único radar militar 3D de defensa aérea del fabricante con experiencia en combate y capaz de seguir blancos en movimiento. De acuerdo con la empresa, este equipo de 29 kg ofrece cobertura de 360 grados con un alcance estándar de 5 km, ampliable hasta 12 km en modo de largo alcance, emplea tecnología micro-Doppler e inteligencia artificial para diferenciar drones pequeños de aves y puede operar en movimiento a velocidades de hasta 100 km/h en temperaturas extremas.",
+        "El ministro de Defensa, Antti Häkkänen, explicó que la adquisición forma parte de un amplio paquete de medidas para mejorar la capacidad de Finlandia frente a todas las amenazas aéreas modernas, que permitirá aumentar con rapidez la detección y neutralización de drones, y valoró positivamente poder contar con un proveedor europeo.",
+        "La decisión llega tras la interceptación, el 23 de diciembre, de un misil de crucero ruso armado en el espacio aéreo finlandés, que según lo publicado sería el primer derribo de un misil de crucero ruso sobre territorio de la OTAN. Vladímir Putin reconoció posteriormente el incidente, identificó el arma como un Kh-101 con cabeza de guerra de 400 kg y alcance de 2.800 km, y lo atribuyó a un fallo técnico. El presidente finlandés, Alexander Stubb, indicó que el país definirá nuevas medidas de seguridad a nivel nacional y junto a sus socios de la UE y la OTAN, mientras que Polonia informó de la entrada de un dron ruso en su espacio aéreo el 26 de diciembre."
+      ],
+      "relevancia": 3,
+      "motivo": "Ilustra el creciente gasto europeo en capacidades antidrones y la tensión en el flanco este de la OTAN, contexto relevante para los clientes de defensa de CETA, aunque no implica a sus fabricantes representados.",
+      "en": {
+        "titulo": "Finland approves purchase of counter-drone radars from Robin Radar Systems worth around €80m",
+        "entradilla": "The Finnish Ministry of Defence has authorised the acquisition of a counter-drone radar system from Dutch company Robin Radar Systems, days after shooting down an armed Russian cruise missile that entered its airspace.",
+        "cuerpo": [
+          "Finland has given the go-ahead to procure a counter-drone radar system worth approximately €80m (around $85m), to be supplied by the Dutch company Robin Radar Systems. According to a Ministry of Defence statement on 29 December, the purchase forms part of the country's air-defence combat system development programme and aims to strengthen its ability to detect and counter uncrewed aerial vehicles.",
+          "The Finnish government has not disclosed the model or its technical specifications, although Army Technology suggests it is likely to be the IRIS radar, the manufacturer's only combat-proven 3D military air-defence radar capable of tracking moving targets. According to the company, the 29kg system provides 360-degree coverage with a standard range of 5km, extendable to 12km in Long-Range Mode, uses micro-Doppler technology and artificial intelligence to distinguish small drones from birds, and can operate on the move at speeds of up to 100km/h in extreme temperatures.",
+          "Defence Minister Antti Häkkänen explained that the acquisition is part of a broad package of measures to improve Finland's capability against all modern air threats, which will allow a rapid increase in its ability to detect and counter drones, and welcomed the fact that the country can rely on a European supplier.",
+          "The decision follows the interception on 23 December of an armed Russian cruise missile in Finnish airspace, reported to be the first downing of a Russian cruise missile over NATO territory. Vladimir Putin later acknowledged the incident, identifying the weapon as a Kh-101 with a 400kg warhead and a range of 2,800km, and blamed a technical malfunction. Finnish President Alexander Stubb said the country would determine further security measures nationally and together with its EU and NATO partners, while Poland reported that a Russian drone had entered its airspace on 26 December."
+        ],
+        "de": "feae99a39857"
+      },
+      "creada": "2026-12-31T14:01:14.629Z"
+    },
+    {
+      "id": "2026-12-30-socom-marines-get-autonomous-drone-killer-that-can-take-out-shaheds",
+      "estado": "borrador",
+      "fuente": "Defense News",
+      "url": "https://www.defensenews.com/industry/techwatch/2026/12/30/socom-marines-get-autonomous-drone-killer-that-can-take-out-shaheds/",
+      "fechaOriginal": "2026-12-30",
+      "tituloOriginal": "SOCOM, Marines get autonomous drone killer that can take out Shaheds",
+      "imagen": "https://one.sightlinemg.com/wp-content/uploads/2026/12/1798063348693.jpeg?w=683",
+      "titulo": "Neros entrega su interceptor Bandit a SOCOM, al Cuerpo de Marines y a Ucrania",
+      "entradilla": "La empresa estadounidense Neros ha comenzado a enviar Bandit, un dron interceptor de bajo coste diseñado para neutralizar otros drones por colisión, incluidos los Shahed de ataque unidireccional.",
+      "cuerpo": [
+        "Neros, conocida por sus drones Archer de bajo coste empleados ampliamente por las fuerzas estadounidenses, ha anunciado que su nuevo producto, el interceptor Bandit, ya se está entregando a usuarios en Ucrania, al Mando de Operaciones Especiales de EE. UU. (SOCOM) y al Cuerpo de Marines. Según la compañía, el sistema ha pasado del diseño inicial a manos de los usuarios en menos de nueve meses. Neros no ha detallado el número de unidades ni la vía de contratación empleada.",
+        "Bandit está concebido para alcanzar y embestir drones hostiles hasta el Grupo 3 (de hasta 1.300 libras de peso). La empresa le atribuye una velocidad de hasta 300 km/h y un alcance de enfrentamiento de 15 km, suficientes para interceptar drones Shahed convencionales. Su consejero delegado, Soren Monroe-Anderson, ha señalado que para hacer frente a las versiones a reacción haría falta acercarse a los 400 km/h. El sistema se plantea tanto para la defensa de emplazamientos fijos como para unidades en movimiento que lo transportan en mochila.",
+        "La versión entregada, denominada P1, es la tercera iteración del diseño e incorpora mejoras derivadas de la experiencia de los usuarios: un mecanismo de ajuste de las cámaras para mejorar la aerodinámica, una cámara térmica para operaciones nocturnas y una reducción de tamaño y masa para ganar alcance y eficiencia. Bandit comparte buena parte de la arquitectura del Archer y un precio similarmente reducido; el coste unitario del Archer ronda, según diversas informaciones, los 2.000 dólares.",
+        "El coronel Charles Anklam, al frente del Counter Drone Team de los Marines, ha confirmado que tanto este equipo como el Attack Drone Team están recibiendo Bandit para evaluarlo. La adquisición se produce en pleno debate sobre la mejor manera de contrarrestar drones: el Ejército de EE. UU. ha comprado unos 13.000 interceptores MEROPS de Perennial Autonomy, a 15.000 dólares la unidad, mientras que algunos analistas, como Benjamin Jensen (CSIS), defienden sistemas más caros pero capaces de asumir otras misiones, como guerra electrónica o ISR."
+      ],
+      "relevancia": 3,
+      "motivo": "Noticia relevante sobre interceptores antidrón de bajo coste en servicio con fuerzas estadounidenses, aunque Neros no figura entre los fabricantes representados por CETA.",
+      "en": {
+        "titulo": "Neros delivers its Bandit interceptor to SOCOM, the Marine Corps and Ukraine",
+        "entradilla": "US company Neros has begun shipping Bandit, a low-cost interceptor drone designed to bring down other drones by collision, including Shahed one-way attack drones.",
+        "cuerpo": [
+          "Neros, known for its low-cost Archer drones widely used by US forces, has announced that its new product, the Bandit interceptor, is now being delivered to users in Ukraine, to US Special Operations Command (SOCOM) and to the US Marine Corps. According to the company, the system went from initial design to end users in less than nine months. Neros has not disclosed the number of units or the contracting route used.",
+          "Bandit is designed to overtake and ram hostile drones up to Group 3 (weighing up to 1,300 lb). The company credits it with a speed of up to 300 km/h and an engagement range of 15 km, sufficient to intercept standard Shahed drones. Its chief executive, Soren Monroe-Anderson, has noted that tackling jet-powered versions would require speeds closer to 400 km/h. The system is intended both for fixed-site defence and for manoeuvre units carrying it in backpacks.",
+          "The version being delivered, known as P1, is the third design iteration and includes improvements based on user feedback: an adjustment mechanism for the cameras to improve aerodynamics, a thermal camera for night operations, and reduced size and mass to increase range and efficiency. Bandit shares much of the Archer's architecture and a similarly low price point; the Archer's unit cost is reportedly around US$2,000.",
+          "Colonel Charles Anklam, head of the Marine Corps Counter Drone Team, has confirmed that both this team and the Attack Drone Team are receiving Bandit for evaluation. The acquisition comes amid an ongoing debate on how best to counter drones: the US Army has bought some 13,000 MEROPS interceptors from Perennial Autonomy at US$15,000 each, while some analysts, such as Benjamin Jensen (CSIS), argue for more expensive systems able to take on other missions, such as electronic warfare or ISR."
+        ],
+        "de": "e9725c3d2035"
+      },
+      "creada": "2026-12-31T14:01:31.180Z"
+    },
+    {
+      "id": "2026-12-31-los-deberes-del-proximo-ministro-de-defensa",
+      "estado": "borrador",
+      "fuente": "Revista Ejércitos",
+      "url": "https://www.ejercitos.org/los-deberes-del-proximo-ministro-de-defensa/",
+      "fechaOriginal": "2026-12-31",
+      "tituloOriginal": "Los deberes del próximo ministro de Defensa",
+      "imagen": "https://www.ejercitos.org/wp-content/uploads/2026/12/Los-deberes-del-proximo-ministro-de-Defensa.webp",
+      "titulo": "Revista Ejércitos analiza los retos que esperan al próximo ministro de Defensa",
+      "entradilla": "Un artículo de análisis publicado por Revista Ejércitos tras las elecciones del 29 de noviembre repasa los problemas presupuestarios, estratégicos y tecnológicos que heredará el próximo titular de Defensa.",
+      "cuerpo": [
+        "Según el análisis, el próximo ministro de Defensa podría disponer de más recursos económicos que sus predecesores, pero con menos margen para decidir su uso, y se encontrará con un número de problemas sin precedentes: dificultades de las Fuerzas Armadas para adaptarse a la aceleración científica y tecnológica, cuestiones de personal, la situación de la reserva voluntaria (RESVOL), programas en marcha que habría que replantear y escasez de técnicos en organismos clave.",
+        "El texto propone acometer una nueva Revisión Estratégica de la Defensa, recordando que la última data de 2003 y que la Directiva de Defensa Nacional vigente (2020) y la Estrategia de Seguridad Nacional (2021) son anteriores a la invasión rusa a gran escala de Ucrania. Señala a Rusia como amenaza para los aliados de España y dedica especial atención a Marruecos, su modernización militar y las acciones en la Zona Gris, así como a la inestabilidad del Sahel y al eje Baleares-Estrecho-Canarias. También plantea reforzar el Departamento de Seguridad Nacional para integrar la información de distintos organismos y operadores.",
+        "En el plano presupuestario, el artículo recoge que a finales de enero de 2026 la secretaria de Estado de Defensa, Amparo Valcarce, cifró en 68.000 millones de euros los compromisos de 79 programas hasta 2042, a los que el Consejo de Ministros del 10 de noviembre sumó otros 12.239,42 millones. El autor sugiere que el nuevo ministro presente a las Cortes en sus primeros cien días la situación real del Ministerio, incluido el coste de sostenimiento, y menciona el objetivo acordado en La Haya de alcanzar el 5 % del PIB en 2035, así como la propuesta de una ley de programación militar plurianual.",
+        "Por último, el análisis subraya que la automatización, la creciente transparencia del campo de batalla y el aumento de la letalidad, la velocidad y el alcance de las armas se refuerzan mutuamente, lo que obliga a repensar desde las adquisiciones hasta la ubicación y composición de bases y unidades."
+      ],
+      "relevancia": 3,
+      "motivo": "Es un análisis de opinión sobre política y presupuesto de defensa en España de interés general para los clientes de CETA, aunque no trata específicamente de sistemas no tripulados.",
+      "en": {
+        "titulo": "Revista Ejércitos analyses the challenges facing Spain's next Minister of Defence",
+        "entradilla": "An analysis piece published by Revista Ejércitos following the 29 November elections reviews the budgetary, strategic and technological problems the next Defence Minister will inherit.",
+        "cuerpo": [
+          "According to the analysis, the next Minister of Defence may have more funding than any predecessor but less room to decide how to spend it, and will face an unprecedented number of problems: the Armed Forces' difficulty in adapting to scientific and technological acceleration, personnel issues, the state of the voluntary reserve (RESVOL), ongoing programmes that need rethinking and a shortage of technical staff in key bodies.",
+          "The piece proposes undertaking a new Strategic Defence Review, noting that the last one dates from 2003 and that the current National Defence Directive (2020) and National Security Strategy (2021) both predate Russia's full-scale invasion of Ukraine. It identifies Russia as a threat to Spain's allies and pays particular attention to Morocco, its military modernisation and its grey-zone activity, as well as to instability in the Sahel and the Balearics-Strait-Canaries axis. It also calls for strengthening the Department of National Security so that it can integrate information from different bodies and operators.",
+          "On the budget, the article notes that at the end of January 2026 the Secretary of State for Defence, Amparo Valcarce, put the commitments of 79 programmes up to 2042 at 68,000 million euros, to which the Council of Ministers of 10 November added a further 12,239.42 million. The author suggests that within their first hundred days the new minister should present Parliament with the Ministry's real situation, including sustainment costs, and refers to the target agreed in The Hague of reaching 5% of GDP by 2035, as well as the proposal for a multi-year military programming law.",
+          "Finally, the analysis stresses that automation, the growing transparency of the battlefield and the increasing lethality, speed and range of weapons are mutually reinforcing, which requires rethinking everything from procurement to the location and composition of bases and units."
+        ],
+        "de": "8ddd99118bf9"
+      },
+      "creada": "2026-12-31T14:01:50.203Z"
     }
   ],
   "fuentes": [
@@ -3208,8 +3398,8 @@
       "tipo": "diaria",
       "estado": "error",
       "creada": "2026-12-18T21:42:24.891Z",
-      "revisada": "2026-12-30T13:48:59.774Z",
-      "error": "400 messages.0: user messages must have non-empty content (request_id: req_011CiY1u4RECEpJwBykArWJP, path: /v1/messages, type: invalid_request_error)",
+      "revisada": "2026-12-31T14:00:20.066Z",
+      "error": "400 messages.0: user messages must have non-empty content (request_id: req_011CiZva849cJy51Xt4EPeUe, path: /v1/messages, type: invalid_request_error)",
       "ultimas": "10 artículos nuevos, 1 interesantes"
     },
     {
@@ -3219,8 +3409,8 @@
       "tipo": "diaria",
       "estado": "error",
       "creada": "2026-12-18T21:42:24.891Z",
-      "revisada": "2026-12-30T13:49:00.043Z",
-      "error": "400 messages.0: user messages must have non-empty content (request_id: req_011CiY1u5pp1jRKie2yFQm6L, path: /v1/messages, type: invalid_request_error)",
+      "revisada": "2026-12-31T14:00:20.335Z",
+      "error": "400 messages.0: user messages must have non-empty content (request_id: req_011CiZva9SzSZMFXCmKFHJ1A, path: /v1/messages, type: invalid_request_error)",
       "ultimas": "21 artículos nuevos, 1 interesantes"
     },
     {
@@ -3230,8 +3420,8 @@
       "tipo": "diaria",
       "estado": "error",
       "creada": "2026-12-18T21:42:24.891Z",
-      "revisada": "2026-12-30T13:49:00.851Z",
-      "error": "400 messages.0: user messages must have non-empty content (request_id: req_011CiY1u9FwHRGHvPzLcKpvm, path: /v1/messages, type: invalid_request_error)",
+      "revisada": "2026-12-31T14:00:21.194Z",
+      "error": "400 messages.0: user messages must have non-empty content (request_id: req_011CiZvaD6GEyZRnU7wuAWU9, path: /v1/messages, type: invalid_request_error)",
       "ultimas": "18 artículos nuevos, 1 interesantes"
     },
     {
@@ -3241,9 +3431,9 @@
       "tipo": "diaria",
       "estado": "ok",
       "creada": "2026-12-18T21:42:24.891Z",
-      "revisada": "2026-12-30T13:49:17.177Z",
+      "revisada": "2026-12-31T14:00:56.187Z",
       "error": "",
-      "ultimas": "21 artículos nuevos, 1 interesantes"
+      "ultimas": "18 artículos nuevos, 2 interesantes"
     },
     {
       "id": "us36mefd",
@@ -3252,9 +3442,9 @@
       "tipo": "diaria",
       "estado": "ok",
       "creada": "2026-12-18T21:42:24.891Z",
-      "revisada": "2026-12-30T13:49:18.850Z",
+      "revisada": "2026-12-31T14:01:14.629Z",
       "error": "",
-      "ultimas": "1 artículos nuevos, 0 interesantes"
+      "ultimas": "1 artículos nuevos, 1 interesantes"
     },
     {
       "id": "jqc7n4mx",
@@ -3263,9 +3453,9 @@
       "tipo": "diaria",
       "estado": "ok",
       "creada": "2026-12-18T21:42:24.891Z",
-      "revisada": "2026-12-30T13:49:50.922Z",
+      "revisada": "2026-12-31T14:01:31.180Z",
       "error": "",
-      "ultimas": "5 artículos nuevos, 2 interesantes"
+      "ultimas": "3 artículos nuevos, 1 interesantes"
     },
     {
       "id": "v4nmtve9",
@@ -3274,9 +3464,9 @@
       "tipo": "diaria",
       "estado": "ok",
       "creada": "2026-12-18T21:42:24.891Z",
-      "revisada": "2026-12-30T13:50:04.290Z",
+      "revisada": "2026-12-31T14:01:50.204Z",
       "error": "",
-      "ultimas": "1 artículos nuevos, 1 interesantes"
+      "ultimas": "2 artículos nuevos, 1 interesantes"
     },
     {
       "id": "pn24fnho",
@@ -3285,9 +3475,9 @@
       "tipo": "diaria",
       "estado": "ok",
       "creada": "2026-12-18T21:42:24.891Z",
-      "revisada": "2026-12-30T13:50:39.072Z",
+      "revisada": "2026-12-31T14:01:54.127Z",
       "error": "",
-      "ultimas": "11 artículos nuevos, 2 interesantes"
+      "ultimas": "11 artículos nuevos, 0 interesantes"
     },
     {
       "id": "vgh5qiw4",
